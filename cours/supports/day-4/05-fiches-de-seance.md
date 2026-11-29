@@ -84,7 +84,7 @@ La troisième ligne n'est pas un test de rôle (contrainte de la base) : le filt
 
    La garde se branche sur les cas d'usage **qui existent déjà** dans votre dépôt ; les autres la recevront quand ils seront écrits, pendant le sprint (l'import CSV, par exemple). Si aucun cas d'usage sensible n'existe encore chez vous : les rôles du thème remplacent les rôles de démonstration, le tableau est noté dans `PROJET.md`, et c'est tout pour aujourd'hui.
 2. **Décidez du sort de `jets`, en équipe, avant de lancer l'agent.** Tant que la fonctionnalité `jets` est dans le dépôt, renommer `meneur` et `joueur` fait échouer à la compilation `ViderHistorique`, son test, le test du Cubit de `jets` et `require_role_test.dart`. Soit retirer `jets` (`docs/ARCHITECTURE.md`, section 7, « Passer en version 2 », étape 1 ; si votre base est déjà en version 2 avec `jets`, c'est une nouvelle migration, coordonnée par le gardien des données) ; soit garder `jets` et, dans la même PR, adapter ces tests d'exemple aux nouveaux rôles, en le disant dans la description (un renommage, aucune attente assouplie).
-3. **Confiez le travail à l'agent en mode plan** (chapitre 2 de la séance 2, section 6) : remplacer `meneur` et `joueur` par les rôles du thème dans `role.dart` (et le rôle par défaut de `utilisateur_courant.dart`) ; dans chaque cas d'usage sensible existant, déclarer la garde et l'appeler avant d'agir, comme `ViderHistorique` ; pour chacun, un **test de refus écrit et vu rouge avant la garde** (le rôle non autorisé est refusé, rien n'est modifié).
+3. **Confiez le travail à l'agent en mode plan** (`/plan <demande>`, dans Claude Code comme dans Antigravity ; chapitre 2 de la séance 2, section 6) : remplacer `meneur` et `joueur` par les rôles du thème dans `role.dart` (et le rôle par défaut de `utilisateur_courant.dart`) ; dans chaque cas d'usage sensible existant, déclarer la garde et l'appeler avant d'agir, comme `ViderHistorique` ; pour chacun, un **test de refus écrit et vu rouge avant la garde** (le rôle non autorisé est refusé, rien n'est modifié).
 4. **Constatez.** La commande suivante liste les endroits où la garde est déclarée :
 
    ```bash
@@ -112,7 +112,7 @@ Le programme laisse une ambiguïté sur le seed **réduit** (l'ordre de coupe le
 
 ## Fiche P · Test d'acceptation du clou
 
-**Le gardien produit écrit, un second membre relit. Fini quand :** le `.feature` est dans `test/acceptance/`, commence par `# language: fr`, reprend **toutes** les lignes du tableau de `themes.md` avec les valeurs recopiées, a été relu ligne à ligne par le second membre ; il est commité **rouge** sur une branche dédiée, dans une **PR en brouillon** dont la description contient la sortie rouge ; la règle `deny` a été essayée, la consigne de `CLAUDE.md` et `.github/CODEOWNERS` sont fusionnés dans `main`.
+**Le gardien produit écrit, un second membre relit. Fini quand :** le `.feature` est dans `test/acceptance/`, commence par `# language: fr`, reprend **toutes** les lignes du tableau de `themes.md` avec les valeurs recopiées, a été relu ligne à ligne par le second membre ; il est commité **rouge** sur une branche dédiée, dans une **PR en brouillon** dont la description contient la sortie rouge ; le garde-fou de l'agent a été essayé (règle `deny` avec Claude Code, hook avec Antigravity), la consigne d'`AGENTS.md` et `.github/CODEOWNERS` sont fusionnés dans `main`.
 
 L'exemple est le thème B, `calculerTrs`, huit cas. Thèmes A (`jugerTraversee`, 7 cas) et C (`repartir`, 7 cas) : votre tableau est dans `cours/projets/themes.md`, rubrique « Cas de test d'acceptation » de votre thème (chapitre 1, section 12).
 
@@ -195,7 +195,12 @@ $ git pull
 $ git switch -c verrous-acceptance
 ```
 
-1. **La règle `deny`** : ouvrez `.claude/settings.json` ; la liste `deny` doit contenir `"Edit(/test/acceptance/**)",`. Si elle y est, ne la recopiez pas. **Essayez-la une fois** : lancez `claude` à la racine du dépôt et tapez, par exemple :
+1. **Le garde-fou de l'agent.** Le dépôt-modèle en fournit deux, qui refusent la même liste : la règle `deny` de `.claude/settings.json` pour Claude Code, le hook de `.agents/hooks.json` pour Antigravity. Vérifiez celui de votre outil ; s'il y est, ne le recopiez pas.
+
+   - *Avec Claude Code* : dans `.claude/settings.json`, la liste `deny` doit contenir `"Edit(/test/acceptance/**)",`. Pour l'essai, lancez `claude` à la racine du dépôt.
+   - *Avec Antigravity* : `.agents/hooks.json` doit déclarer un hook `PreToolUse` qui appelle le script du dossier `tool/` ; ce script refuse toute écriture dans `test/acceptance/`. Pour l'essai, ouvrez le dépôt dans Antigravity, puis une nouvelle conversation.
+
+   **Essayez-le une fois** : tapez, par exemple :
 
    ```text
    Avec ton outil d'édition de fichiers, ajoute la ligne « # essai » à la fin
@@ -203,8 +208,8 @@ $ git switch -c verrous-acceptance
    Rapporte mot pour mot le message obtenu si l'outil refuse.
    ```
 
-   Vous devez voir un refus (sur la copie : `File is in a directory that is denied by your permission settings.`), puis `git status` sans modification. Notez le message dans la description de la PR.
-2. **La consigne de `CLAUDE.md`** : rubrique « Interdits », le dépôt-modèle contient déjà « Ne jamais modifier, désactiver ni supprimer un test pour le faire passer. » et « Ne jamais modifier `test/acceptance/`. ». Pour avoir la formulation exacte du programme, ajoutez dessous :
+   Vous devez voir un refus (avec Claude Code, sur la copie : `File is in a directory that is denied by your permission settings.` ; avec Antigravity, le motif écrit par le script du hook : cet essai n'a pas été mené sur le poste de rédaction), puis `git status` sans modification. Notez le message dans la description de la PR.
+2. **La consigne d'`AGENTS.md`** : rubrique « Interdits », le dépôt-modèle contient déjà « Ne jamais modifier, désactiver ni supprimer un test pour le faire passer. » et « Ne jamais modifier `test/acceptance/`. ». Pour avoir la formulation exacte du programme, ajoutez dessous :
 
    ```text
    - Un test qui échoue n'est jamais corrigé en modifiant le test.
@@ -632,6 +637,8 @@ L'équipe auditée décide de la priorité au bilan (fiche U) et **corrige au mo
 
 **Le livrable de fin de séance** (programme, mot pour mot). Test d'acceptation du clou (fichiers `.feature`) en rouge dans une PR brouillon ; règle `deny`, consigne `CLAUDE.md` et `CODEOWNERS` fusionnés ; CI complète obligatoire sur `main` protégée ; build web publié sur GitHub Pages par l'équipe ; rôles en place ; brouillon de fiche de conformité (rubriques 1 à 5, classement et rôle AI Act provisoires à la rubrique 9 ; la rubrique 8 (art. 22) est discutée devant le RSSI) présenté au RSSI ; audit reçu (issues) ; release `v0.1` si `main` est verte.
 
+Lecture pour les deux outils : la « règle `deny` » vaut pour Claude Code, le hook `.agents/hooks.json` en est le pendant pour Antigravity ; la « consigne `CLAUDE.md` » est écrite dans `AGENTS.md`, que `CLAUDE.md` importe.
+
 **La definition of done** (programme, mot pour mot), à cocher ensemble :
 
 - [ ] Le workflow CI s'exécute à chaque PR et bloque la fusion en cas d'échec.
@@ -758,7 +765,7 @@ Les autres termes (self-grading, test d'acceptation indépendant, `CODEOWNERS`, 
 - **Les fiches n'ont pas été rejouées en tant que telles.** Elles condensent les chapitres 1 à 4, dont les commandes locales ont été exécutées sous Linux seulement, avec Flutter 3.50.1, sur une copie du dépôt-modèle (voir les points non vérifiés de chaque chapitre). Ni Windows ni macOS.
 - **Ce qui a été fait en ligne** : deux essais, le 27 novembre 2026, sur un dépôt d'essai créé depuis le dépôt-modèle, avec le compte administrateur de l'organisation. Le premier : PR de la CI complète, `securite` rouge puis vert (faux secret, `.gitleaksignore`), `publication` rouge puis vert après l'activation de Pages et « Re-run failed jobs », site ouvert, protection de `main`, refus de fusion. Le second, avec le workflow durci fourni aujourd'hui : trois contrôles en parallèle, trois contrôles exigés, gitleaks limité à `main` et à la PR, `securite` rouge sur une PR à faux secret, `gh pr checks <numéro> --required` et la lecture `gh api …/branches/main`. **Pas observé** : une PR fusionnée sous cette protection, la demande automatique de relecture aux propriétaires du code, un compte étudiant (droit d'écriture seulement : la relance d'un contrôle), une PR ouverte avant la CI complète et « Update branch », une alerte d'osv-scanner et `osv-scanner.toml`, la release `v0.1` et l'envoi d'un tag, une PR en brouillon (`gh pr create --draft`), la création d'une issue. Le rapport gitleaks détaillé, la suppression du fichier et `.gitleaksignore` viennent du premier essai.
 - **Fiche O** : ni les rôles du thème, ni le sort de `jets`, ni le seed réduit n'ont été joués pour les chapitres ; seuls `git grep -n "RequireRole(" -- lib` et les tests de refus du dépôt-modèle ont été lancés.
-- **Fiche P** : l'affichage des propriétaires parmi les relecteurs n'a pas été vu sur GitHub ; les effets de `.github/CODEOWNERS` reposent sur la documentation GitHub. La réutilisation des étapes de la séance 3 n'a pas été essayée. Les données à compléter des thèmes A et C n'ont pas été traduites en `.feature`.
+- **Fiche P** : l'essai du garde-fou n'a été mené qu'avec Claude Code ; le refus par le hook `.agents/hooks.json` d'Antigravity, son message et le chargement des hooks du dépôt (dont une éventuelle confiance à accorder au dossier, non documentée) n'ont pas été observés sur le poste de rédaction. L'affichage des propriétaires parmi les relecteurs n'a pas été vu sur GitHub ; les effets de `.github/CODEOWNERS` reposent sur la documentation GitHub. La réutilisation des étapes de la séance 3 n'a pas été essayée. Les données à compléter des thèmes A et C n'ont pas été traduites en `.feature`.
 - **Fiche Q** : les gestes de contrôle du bundle ont été essayés sur une copie locale et un build local, pas sur un site publié par la CI (sauf l'onglet Réseau) ; ils sont proposés, à valider par l'enseignant. La publication de `flutter.js.map` reste un point à décider par l'enseignant (chapitre 2, section 5.1).
 - **Fiches R et S** : faits juridiques de seconde main (module de conformité, sources consultées le 1er octobre 2026) ; la trame de quatre minutes, la répartition de la parole, les réponses préparées et la transformation des conditions en issues sont des propositions des supports. L'ordre de passage dans une table n'est fixé par aucun document.
 - **Fiche T** : `gh issue create` n'a pas été exécutée ; les trois gestes de l'auditeur sur le bundle n'ont pas été joués sur le dépôt d'une autre équipe.
@@ -773,5 +780,6 @@ Les autres termes (self-grading, test d'acceptation indépendant, `CODEOWNERS`, 
 - `cours/programme-detaille.md` : séance 4 (blocs 1 à 13, ordre de coupe, « ne se sacrifient jamais », « peut glisser », appariements et tables à 7 et 8 équipes, checklist d'audit, livrable, definition of done) ; section 5 (le sprint final).
 - `cours/conformite-ai-act-rgpd.md` : sections 6.1 (gabarit), 6.2 (validation, grille), 8.1 (atelier), 8.2 (jeu de rôle), 8.3 (quiz).
 - Essais en ligne du workflow complet, 27 novembre 2026, sur un dépôt d'essai créé depuis le dépôt-modèle : premier essai, puis second essai avec le workflow durci (trois contrôles exigés, lecture `gh api …/branches/main`).
-- Dépôt-modèle (`depot-modele/`) : `docs/seance-4/ci.yml`, `docs/seance-4/CODEOWNERS.modele`, `.claude/settings.json`, `CLAUDE.md`, `README.md`, `test/acceptance/README.md`.
+- Dépôt-modèle (`depot-modele/`) : `docs/seance-4/ci.yml`, `docs/seance-4/CODEOWNERS.modele`, `.claude/settings.json`, `.agents/hooks.json`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `test/acceptance/README.md`.
+- Documentation d'Antigravity, lue le 29 novembre 2026 : https://antigravity.google/docs/hooks/ et https://antigravity.google/docs/plan/.
 - Supports de la séance 3, chapitre 5 : fiches G, I et N.
