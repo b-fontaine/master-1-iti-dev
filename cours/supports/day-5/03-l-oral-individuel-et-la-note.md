@@ -173,7 +173,7 @@ Vous n'ouvrez pas les fichiers : vous lisez leur **chemin**. Le chemin dit dans 
 | `test/acceptance/` | Les cas d'acceptation du clou (jamais modifiés par l'agent) |
 | `test/` (le reste) | Des tests unitaires, rangés comme `lib/` |
 | `drift_schemas/` | Un instantané du schéma : la PR contient une migration |
-| `docs/`, `README.md`, `JOURNAL.md`, `PROJET.md`, `CLAUDE.md` | De la documentation, la fiche de conformité, le contexte de l'agent |
+| `docs/`, `README.md`, `JOURNAL.md`, `PROJET.md`, `AGENTS.md` | De la documentation, la fiche de conformité, le contexte de l'agent |
 | `pubspec.yaml`, `pubspec.lock` | Une dépendance ajoutée |
 
 Pour chaque fichier de la liste, préparez **une phrase** : « ce fichier est dans la PR parce que… ». Un fichier que vous ne savez pas justifier est le point à travailler, avec l'auteur ou avec un coéquipier, avant la séance.
@@ -397,7 +397,7 @@ Le programme (section 7), mot pour mot. Les renvois « section 8 » sont ceux du
 |---|---|---|---|
 | **Fonctionnalité** | 3 | Le produit fonctionne en démonstration live et couvre le socle obligatoire (section 8) ; le clou niveau 1 est noté sur la **réussite des cas d'acceptation publiés** dans l'énoncé du thème (cas verts sur cas totaux), pas sur l'appréciation ; les user stories annoncées sont livrées | Démonstration, `PROJET.md`, résultat de `test/acceptance/` |
 | **Process git et équipe** | 2 | Commits petits et lisibles, PR relues, issues, branches courtes, pas de push direct, traçabilité des décisions ; TDD visible (commit de test avant le code) ; **deux cas d'erreur d'agent documentés** dans les PR (étiquette `erreur-agent`), contrôlés en soutenance | Dépôt GitHub |
-| **Harnais et tests** | 2 | `CLAUDE.md` utile et à jour, permissions (dont `test/acceptance/**` protégé), hooks, tests pertinents (unitaires, intégrité, scénarios BDD, acceptation), aucun test supprimé ou assoupli | Dépôt |
+| **Harnais et tests** | 2 | `AGENTS.md` utile et à jour, garde-fous de l'agent (permissions et hooks, dont `test/acceptance/**` protégé), tests pertinents (unitaires, intégrité, scénarios BDD, acceptation), aucun test supprimé ou assoupli | Dépôt |
 | **Données et conformité** | 3 | **1 point données** : modèle cohérent, contraintes, migrations rejouables, seed fictif reproductible, tests d'intégrité. **2 points conformité** : fiche de conformité complète et honnête (13 rubriques), justification du niveau de risque AI Act, mesures réellement présentes dans l'application (accès par rôle testé, mesures propres au thème, durée de conservation), le rôle AI Act (fournisseur ou déployeur) et la case de classement justifiés, **réponse du RSSI datée** et suites données aux conditions, limites d'usage écrites | Dépôt, `docs/fiche_conformite.md`, soutenance |
 | **Qualité, sécurité et livraison** | 3 | CI verte sur le tag, audit croisé traité (issues priorisées, constats corrigés ou justifiés), `README` testé à froid en moins de 10 minutes, aucun secret (contrôle en CI), build web publié sur GitHub Pages (ou plan B documenté), tests dédiés sur l'import CSV (obligatoire) et sur l'export CSV s'il est livré | Dépôt, CI, issues |
 | **Soutenance** | 1 | Clarté, respect du temps, démonstration maîtrisée, plan de secours, compilation des mesures (temps estimé, réel, retouches) | Soutenance |
@@ -415,7 +415,7 @@ Deux lectures de cette grille, qui sont des lectures des supports. **Une bonne p
 |---|---|---|
 | Fonctionnalité (3) | La démonstration en direct ; la ligne de résultat de `flutter test test/acceptance` (cas verts, cas rouges) ; les stories de `PROJET.md` | Chapitre 2, section 4 ; chapitre 1 de la séance 4, section 8.1 |
 | Process git et équipe (2) | Les onglets « Pull requests » et « Commits » du dépôt ; les deux PR étiquetées `erreur-agent` | Chapitre 1, section 4.7 ; chapitre 2, sections 6 et 7 |
-| Harnais et tests (2) | `CLAUDE.md`, les permissions, `test/acceptance/` protégé, les tests | Chapitre 1, section 4.3 ; chapitre 2, section 6 |
+| Harnais et tests (2) | `AGENTS.md` ; les garde-fous de l'outil de l'équipe (`.claude/settings.json` pour Claude Code, `.agents/hooks.json` pour Antigravity) et le refus constaté sur `test/acceptance/` ; les tests | Chapitre 1, section 4.3 ; chapitre 2, section 6 |
 | Données et conformité (3) | Migrations, seed et tests d'intégrité ; `docs/fiche_conformite.md` à 13 rubriques, avec la réponse datée du RSSI | Chapitre 1, section 4.5 ; chapitre 2, section 8 |
 | Qualité, sécurité et livraison (3) | La pastille verte sur le commit tagué ; les issues de l'audit croisé ; le `README` testé à froid ; le site publié | Chapitre 1, sections 4.2 et 6 |
 | Soutenance (1) | Le chronomètre respecté, le plan de secours, les mesures compilées | Chapitre 2, sections 5, 7 et 10 |

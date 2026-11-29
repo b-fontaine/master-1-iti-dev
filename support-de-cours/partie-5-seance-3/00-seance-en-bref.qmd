@@ -1,4 +1,4 @@
-<!-- source: cours/presentations/day-3/index.html, cours/presentations/day-3/notes.html · synchro: 2026-11-28 -->
+<!-- source: cours/presentations/day-3/index.html, cours/presentations/day-3/notes.html · synchro: 2026-11-29 -->
 
 # La séance 3 en bref {#sec-s3}
 
@@ -25,7 +25,7 @@ La séance suit quatre temps, puis se termine par une revue croisée entre équi
 | 3 · Le RGPD appliqué au projet | Le RGPD en une page ; vos droits ; test en 4 questions et qualification des données du thème ; début de la fiche de conformité | Fiche de conformité commitée (rubriques 1 à 5), relue par un coéquipier | @sec-rgpd-projet, fiche J |
 | 4 · Les données | Entités, relations, clés, contraintes ; drift et migrations versionnées ; modèle sur papier, tables, première migration, test d'intégrité | Modèle et migration fusionnés par une PR relue ; un test prouve qu'une insertion orpheline est rejetée | @sec-donnees, fiche K |
 | Revue croisée | Chaque équipe relit par commentaires une PR de l'équipe jumelée, l'auteur présent pour l'expliquer | Au moins une PR par équipe relue par une autre équipe | @sec-travailler-a-plusieurs, fiche L |
-| Bilan | `JOURNAL.md` et `CLAUDE.md` mis à jour, état de la fiche, vérification du livrable, consignes jusqu'à la séance 4 | État courant écrit, livrable vérifié | Fiche M |
+| Bilan | `JOURNAL.md` et `AGENTS.md` mis à jour, état de la fiche, vérification du livrable, consignes jusqu'à la séance 4 | État courant écrit, livrable vérifié | Fiche M |
 
 Le programme classe ces temps **Indispensable** (à ne pas sacrifier), sauf deux, classés **Important** (à garder sauf contrainte forte) : l'exposé sur git en équipe et le bilan. Dans le détail, le quiz éclair d'ouverture est **Pratique** (si le rythme le permet) et l'exercice de courriel de demande d'accès **Moins utile** (il peut rester en lecture).
 
@@ -60,7 +60,7 @@ L'équipe jumelée commente ; elle n'a pas d'accès en écriture. L'approbation 
 
 ### La première user story
 
-L'ordre compte : un **plan** demandé à l'agent en mode plan, et critiqué ; le **scénario** Gherkin en français, lisible par un non-développeur ; les **tests unitaires**, qui échouent d'abord ; le **code** qui les fait passer, puis le nettoyage ; enfin la **PR**, rédigée avec le modèle du dépôt. Le code se range dans les couches du squelette : le cas d'usage dans `domain`, un repository en mémoire derrière l'interface du domain (pas de base de données à ce stade), un Cubit testé. L'écran peut attendre.
+L'ordre compte : un **plan** demandé à l'agent sans rien modifier (`/plan`, dans les deux outils), et critiqué ; le **scénario** Gherkin en français, lisible par un non-développeur ; les **tests unitaires**, qui échouent d'abord ; le **code** qui les fait passer, puis le nettoyage ; enfin la **PR**, rédigée avec le modèle du dépôt. Le code se range dans les couches du squelette : le cas d'usage dans `domain`, un repository en mémoire derrière l'interface du domain (pas de base de données à ce stade), un Cubit testé. L'écran peut attendre.
 
 L'exemple suivi est celui du thème B : pour un quart de 480 minutes avec une pause de 30 minutes, une panne de 45 minutes et un changement de série de 15 minutes, le temps requis est de 450 minutes, le temps de marche de 390 minutes, la disponibilité de 86,7 %. Les thèmes A et C ont chacun leur première story et leur sous-règle isolée, données dans le `PROJET.md` de l'équipe (voir aussi @sec-themes).
 
@@ -83,14 +83,14 @@ Ce volet relève de la sensibilisation, pas de l'avis juridique : la validation 
 Les données survivent au code : on peut réécrire un écran, pas réinventer ce qui a été saisi. On dessine donc le modèle sur papier (entités, relations, contraintes) et on le fait valider avant de toucher au clavier. Dans le projet, les tables se déclarent en Dart avec drift, dans la couche `data`, et `build_runner` génère le code d'accès. Tout changement de schéma passe par une **migration versionnée** : on ne modifie jamais une base à la main.
 
 ::: {.callout-warning title="Deux pièges, une règle"}
-Premier piège : l'agent « corrige » un test en modifiant les données ; le test passe, la règle qu'il protégeait, non. Second piège : deux branches préparent chacune une migration vers la même version et entrent en conflit. La règle à ajouter à `CLAUDE.md` : une seule migration à la fois, coordonnée par le gardien des données. La manière de s'en sortir quand le conflit est déjà là est décrite plus loin : voir @sec-donnees-7-2.
+Premier piège : l'agent « corrige » un test en modifiant les données ; le test passe, la règle qu'il protégeait, non. Second piège : deux branches préparent chacune une migration vers la même version et entrent en conflit. La règle à ajouter à `AGENTS.md` : une seule migration à la fois, coordonnée par le gardien des données. La manière de s'en sortir quand le conflit est déjà là est décrite plus loin : voir @sec-donnees-7-2.
 :::
 
 Le seed complet et la garde d'accès par rôle ne sont pas demandés en séance 3 ; la migration et le test d'intégrité, eux, ne se sacrifient jamais. Détails : @sec-donnees et la fiche K.
 
 ### Avant de partir, et jusqu'à la séance 4
 
-`JOURNAL.md` et `CLAUDE.md` sont mis à jour, l'état de la fiche de conformité est noté, le livrable est vérifié. Entre les séances 3 et 4, une seule tâche, facultative, de deux heures au plus par étudiant : terminer ce qui a glissé (seed complet, garde `RequireRole` avec son test de refus, PR ouvertes), ou, au choix, relire la fiche de conformité ou rédiger un courriel de demande d'accès. La séance 4 ne suppose pas le travail terminé : elle reprend ce qui n'a pas été fait. Voir la fiche M et @sec-pd-travail.
+`JOURNAL.md` et `AGENTS.md` sont mis à jour, l'état de la fiche de conformité est noté, le livrable est vérifié. Entre les séances 3 et 4, une seule tâche, facultative, de deux heures au plus par étudiant : terminer ce qui a glissé (seed complet, garde `RequireRole` avec son test de refus, PR ouvertes), ou, au choix, relire la fiche de conformité ou rédiger un courriel de demande d'accès. La séance 4 ne suppose pas le travail terminé : elle reprend ce qui n'a pas été fait. Voir la fiche M et @sec-pd-travail.
 
 ## Si le temps manque
 

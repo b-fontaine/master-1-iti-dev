@@ -98,13 +98,13 @@ Tout texte envoyé dans un prompt **part chez un tiers**, souvent hors de l'Unio
 
 ### 3.2 Ce que cela veut dire avec un agent de code
 
-Avec un agent comme Claude Code, le « prompt » n'est pas seulement la phrase que vous tapez. Pour vous répondre, l'agent lit des fichiers de votre dossier, lance des commandes et lit leur résultat : tout cela entre dans ce qu'il envoie au fournisseur du modèle. C'est la raison pour laquelle la configuration du projet lui **refuse la lecture de `.env`** (chapitre 2 de la séance 2, section 5) : un fichier que l'agent lit est un fichier qui sort.
+Avec un agent de code, Claude Code comme Antigravity, le « prompt » n'est pas seulement la phrase que vous tapez. Pour vous répondre, l'agent lit des fichiers de votre dossier, lance des commandes et lit leur résultat : tout cela entre dans ce qu'il envoie au fournisseur du modèle. C'est la raison pour laquelle les garde-fous du projet lui **refusent la lecture de `.env`**, pour les deux outils (`.claude/settings.json` pour Claude Code, `.agents/hooks.json` pour Antigravity ; le bac à sable du terminal d'Antigravity bloque aussi `.env` par défaut) (chapitre 2 de la séance 2, section 5) : un fichier que l'agent lit est un fichier qui sort.
 
 ```mermaid
 flowchart LR
     V["Vous<br>(la consigne)"] --> AG["Agent de code<br>sur votre poste"]
     F["Fichiers du dossier,<br>résultats de commandes"] --> AG
-    AG -->|"prompt complet"| FM["Fournisseur du modèle<br>(un tiers)"]
+    AG -->|"prompt complet"| FM["Fournisseur du modèle<br>(un tiers : Anthropic<br>ou Google)"]
     AG -->|"commit, push"| GH["Dépôt GitHub<br>public"]
     GH --> TOUS["Tout le monde"]
 ```
@@ -116,6 +116,13 @@ Dans un dépôt public, une donnée réelle est donc exposée **deux fois** : au
 - **Méfiez-vous des textes qui en contiennent d'autres** : un message d'erreur, un journal ou un courriel recopié peuvent porter des noms. Relisez avant de coller.
 - **Racontez sans nommer.** « Un opérateur a signalé que… » suffit ; un nom de collègue réel dans un prompt est une donnée personnelle.
 - **Un outil qu'on ajoute à l'agent est un tiers de plus.** Les plugins et serveurs MCP font entrer d'autres services (chapitre 2 de la séance 2, section 10).
+
+**Ce qui change selon le fournisseur.** Le tiers qui reçoit le prompt dépend de l'outil : **Anthropic** pour Claude Code, **Google** pour Antigravity. Si l'équipe utilise les deux outils, elle a deux fournisseurs, et chacun reçoit ce que lit son agent. Ce que l'on sait côté Antigravity, d'après ses conditions et sa documentation lues le 29 novembre 2026 :
+
+- on s'y connecte avec un **compte Google personnel** (18 ans au moins) ; selon la documentation, un compte géré par une organisation, comme un compte d'établissement, n'est pas un compte personnel. Le compte à utiliser en formation est à confirmer par l'enseignant ;
+- les conditions indiquent que Google utilise les « Interactions » avec le service pour améliorer ses produits ; un réglage « Enable Telemetry » existe dans les réglages du compte (Settings > Account). Ce qu'il couvre exactement n'est pas établi ici.
+
+Côté Claude Code, les conditions d'Anthropic n'ont pas été relues pour ce chapitre. Dans les deux cas, ce qui protège reste le même : rien de réel dans le dossier, rien de personnel dans un prompt (voir les « Points non vérifiés »).
 
 La rubrique 7 de la fiche (« Ce qui part dans les prompts ») vous demandera de **confirmer** que rien de personnel n'y part. Elle n'est pas à remplir aujourd'hui, mais c'est dès aujourd'hui que vous rendez cette confirmation vraie.
 
@@ -427,8 +434,9 @@ Une validation « go sous conditions » liste des actions datées ; sans répons
 
 - **Faits juridiques de seconde main.** Tous les articles, délais et définitions de ce chapitre sont repris du module de conformité du cours, sans relecture directe du texte du RGPD sur EUR-Lex pour ce chapitre.
 - **Statut du RGPD après les réformes en cours.** Le module signale qu'un omnibus numérique « données/RGPD », distinct de l'omnibus sur l'IA, existe et que son statut n'a pas été vérifié : rien dans ce chapitre n'affirme que le RGPD a été assoupli, et rien ne garantit qu'il n'a pas été modifié depuis la vérification du module (1er octobre 2026).
-- **Qualification du fournisseur du modèle.** Sous-traitant ou destinataire « selon le cas, à qualifier par le DPO » ; les garanties des transferts hors de l'Union (décision d'adéquation ou clauses types) sont **à vérifier fournisseur par fournisseur**, selon le module. Les conditions du fournisseur utilisé dans la formation (conservation, entraînement, localisation) n'ont pas été relues pour ce chapitre.
-- **Ce qu'un agent envoie au fournisseur.** La description de la section 3.2 (fichiers lus et résultats de commandes compris dans le prompt) décrit le fonctionnement général d'un agent de code ; elle n'a pas été mesurée sur le trafic réel de Claude Code.
+- **Qualification du fournisseur du modèle.** Sous-traitant ou destinataire « selon le cas, à qualifier par le DPO » ; les garanties des transferts hors de l'Union (décision d'adéquation ou clauses types) sont **à vérifier fournisseur par fournisseur**, selon le module. Les conditions d'Anthropic, fournisseur de Claude Code (conservation, entraînement, localisation), n'ont pas été relues pour ce chapitre.
+- **Conditions de Google pour Antigravity.** Conditions et documentation lues le 29 novembre 2026, à travers un outil qui résume : seul ce qui est écrit dans la section 3.2 en a été retenu. Restent à établir : la portée du réglage « Enable Telemetry » (et s'il couvre les fichiers lus par l'agent), la durée de conservation, la localisation des données et les garanties de transfert hors de l'Union, une éventuelle différence entre l'offre gratuite et une offre payante. La qualification de Google (sous-traitant ou destinataire) revient au DPO. Les libellés « Interactions » et « Enable Telemetry » sont à revérifier sur les pages avant d'être cités ailleurs.
+- **Ce qu'un agent envoie au fournisseur.** La description de la section 3.2 (fichiers lus et résultats de commandes compris dans le prompt) décrit le fonctionnement général d'un agent de code ; elle n'a été mesurée ni sur le trafic réel de Claude Code ni sur celui d'Antigravity.
 - **Décision automatisée.** Le fait qu'une intervention humaine purement formelle ne suffise pas est marqué « à vérifier sur les lignes directrices du CEPD » dans le module ; la portée exacte de l'art. 22 pour un sujet de projet (thème C) est aussi à vérifier.
 - **Droit à l'explication (AI Act, art. 86) et réclamation au titre de l'AI Act (art. 85)** : champ exact et autorité désignée en France, à vérifier selon le module.
 - **CSE.** L'information et la consultation des représentants du personnel pour un outil de mesure de l'activité (thème B, Code du travail, art. L. 2312-38) sont marquées « à vérifier » dans l'énoncé des thèmes (`cours/projets/themes.md`), d'où elles viennent.
@@ -453,3 +461,5 @@ Textes officiels cités par le module (non relus directement pour ce chapitre) :
 
 - RGPD, règlement (UE) 2016/679 : https://eur-lex.europa.eu/eli/reg/2016/679/oj
 - CNIL, exercer ses droits et réclamation : https://www.cnil.fr
+
+Antigravity, lu le 29 novembre 2026 : conditions d'utilisation (https://antigravity.google/terms), « Plans » (https://antigravity.google/docs/plans/), « FAQ » (https://antigravity.google/docs/faq/) et « Sandbox » (https://antigravity.google/docs/sandbox/).
