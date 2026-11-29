@@ -49,5 +49,10 @@ code{font-family:var(--mono);font-size:.9em;color:var(--indigo);background:rgba(
 .check .it{grid-template-columns:5rem 1fr;padding:1.6rem 2.8rem}
 .check .it>b{font-size:4.4rem}
 .check .it h3{font-size:3.3rem;font-weight:600}
+.check .it .cmd{font:700 .88em var(--mono);color:var(--indigo);white-space:nowrap}
+
+/* QR code du formulaire d'équipes : fond blanc et marge claire conservés, sinon il ne se lit plus de loin */
+.qr{flex:0 0 72rem;display:block;background:#fff;border-radius:2.6rem;padding:1.2rem;box-shadow:0 1.4rem 5rem rgba(40,50,120,.16)}
+.qr img{display:block;width:100%;height:auto}
 
 @media (max-aspect-ratio:5/4){.flow{flex-direction:column}.flow>span{transform:rotate(90deg)}.bricks{grid-template-columns:1fr 1fr}.side{flex:0 0 auto}.layer{grid-template-columns:1fr}}
