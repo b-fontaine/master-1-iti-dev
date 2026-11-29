@@ -115,7 +115,7 @@
 <section class="slide" data-id="story-chemin">
   <div class="label">De la story au code · dans cet ordre</div>
   <div class="flow step">
-    <div class="fn" style="font-size:3rem">Plan<small>mode plan · critiqué</small></div>
+    <div class="fn" style="font-size:3rem">Plan<small>/plan, sans rien modifier · critiqué</small></div>
     <span>→</span>
     <div class="fn" style="font-size:3rem">Scénario<small>.feature · en français</small></div>
     <span>→</span>
@@ -158,7 +158,7 @@
   <div class="label"><em>Atelier</em> Première user story · chacun sur sa branche, avec son agent</div>
   <div class="row grow" style="gap:4rem;align-items:flex-start">
     <div class="todo grow">
-      <div class="it"><b>1</b><div><h3>Demander un plan, le critiquer</h3><p>mode plan · la première story de PROJET.md · une seule sous-règle</p></div></div>
+      <div class="it"><b>1</b><div><h3>Demander un plan, le critiquer</h3><p>/plan, sans rien modifier · la première story de PROJET.md · une seule sous-règle</p></div></div>
       <div class="it"><b>2</b><div><h3>Le scénario <code>.feature</code> d'abord, en français</h3><p># language: fr · build_runner génère le test widget</p></div></div>
       <div class="it"><b>3</b><div><h3>Tests unitaires d'abord : rouge, vert, nettoyage</h3><p>use case · Cubit ou BLoC avec bloc_test et mocktail</p></div></div>
       <div class="it"><b>4</b><div><h3>Respecter les couches : domain, repository fake, get_it</h3><p>pas de base de données · l'écran peut attendre</p></div></div>
@@ -263,7 +263,7 @@
     <div class="card bad step"><span class="chip r" style="align-self:flex-start">piège 1</span><h3 class="mt" style="font-size:4.6rem">L'agent «&nbsp;corrige&nbsp;» un test en modifiant les données</h3><p class="mt" style="font-size:3rem">Le test passe ; la règle qu'il protégeait, non.</p></div>
     <div class="card bad step"><span class="chip r" style="align-self:flex-start">piège 2</span><h3 class="mt" style="font-size:4.6rem">Deux branches incrémentent chacune <code>schemaVersion</code></h3><p class="mt" style="font-size:3rem">Elles entrent en conflit.</p></div>
   </div>
-  <div class="card good mt step" style="align-items:center;text-align:center"><span class="cap">règle ajoutée à CLAUDE.md</span><h3 class="mt" style="font-size:5rem;margin-top:1.6rem">Une seule migration à la fois, coordonnée par le <span class="pos">gardien des données</span></h3></div>
+  <div class="card good mt step" style="align-items:center;text-align:center"><span class="cap">règle ajoutée à AGENTS.md</span><h3 class="mt" style="font-size:5rem;margin-top:1.6rem">Une seule migration à la fois, coordonnée par le <span class="pos">gardien des données</span></h3></div>
 </section>
 
 <section class="slide atelier" data-id="atelier-donnees">
@@ -312,7 +312,7 @@
       <div class="it step"><b>4</b><h3>Aucune donnée personnelle réelle ; fiche «&nbsp;données fictives&nbsp;», justifiée, relue</h3></div>
     </div>
     <div class="side step" style="flex:0 0 46rem">
-      <div class="rule info"><b>Fiche M</b><p>Bilan et livrable de fin de séance : <code>JOURNAL.md</code> et <code>CLAUDE.md</code> à jour.</p></div>
+      <div class="rule info"><b>Fiche M</b><p>Bilan et livrable de fin de séance : <code>JOURNAL.md</code> et <code>AGENTS.md</code> à jour.</p></div>
     </div>
   </div>
 </section>
@@ -320,7 +320,7 @@
 <section class="slide" data-id="consignes-fin">
   <div class="label">Avant de partir · et les douze jours qui viennent</div>
   <div class="cols c3" style="flex:0 0 auto;gap:4rem">
-    <div class="card hl step"><span class="chip i" style="align-self:flex-start">Aujourd'hui</span><h3 class="mt"><code>JOURNAL.md</code> et <code>CLAUDE.md</code> à jour</h3><p class="mt" style="font-size:3rem">Règles de données comprises. État de la fiche noté.</p><p class="cap mt">livrable vérifié avant de partir</p></div>
+    <div class="card hl step"><span class="chip i" style="align-self:flex-start">Aujourd'hui</span><h3 class="mt"><code>JOURNAL.md</code> et <code>AGENTS.md</code> à jour</h3><p class="mt" style="font-size:3rem">Règles de données comprises. État de la fiche noté.</p><p class="cap mt">livrable vérifié avant de partir</p></div>
     <div class="card step"><span class="chip i" style="align-self:flex-start">D'ici la séance 4</span><h3 class="mt">2 h au plus, facultatif</h3><p class="mt" style="font-size:3rem">Terminer ce qui a glissé : seed complet, garde <code>RequireRole</code>, rubriques 6 et 7, courriel de demande d'accès.</p><p class="cap mt">par étudiant</p></div>
     <div class="card step"><span class="chip i" style="align-self:flex-start">Ensuite</span><h3 class="mt">Séance 4 : mercredi 16&nbsp;déc.</h3><p class="mt" style="font-size:3rem">Fiche de conformité v1 : vendredi 18&nbsp;déc.</p><p class="cap mt">qualité · CI/CD · sécurité · AI&nbsp;Act · RSSI</p></div>
   </div>

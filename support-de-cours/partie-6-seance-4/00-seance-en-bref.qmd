@@ -1,4 +1,4 @@
-<!-- source: cours/presentations/day-4/index.html, cours/presentations/day-4/notes.html · synchro: 2026-11-28 -->
+<!-- source: cours/presentations/day-4/index.html, cours/presentations/day-4/notes.html · synchro: 2026-11-29 -->
 
 # La séance 4 en bref {#sec-s4}
 
@@ -35,7 +35,7 @@ Le programme classe **Indispensable** (à ne pas sacrifier) le test d'acceptatio
 **Livrable de fin de séance (identique pour les trois thèmes).**
 
 1. Test d'acceptation du clou (fichiers `.feature`) en rouge dans une PR en brouillon.
-2. Règle `deny`, consigne `CLAUDE.md` et `CODEOWNERS` fusionnés.
+2. Refus posé à l'agent, consigne `AGENTS.md` et `CODEOWNERS` fusionnés.
 3. CI complète obligatoire sur `main` protégée ; build web publié sur GitHub Pages par l'équipe.
 4. Rôles en place.
 5. Brouillon de fiche de conformité présenté au RSSI : rubriques 1 à 5, rubrique 9 provisoire ; la rubrique 8 (article 22) est discutée devant le RSSI.
@@ -64,7 +64,7 @@ Trois repères chiffrés, tous venus d'éditeurs d'outils d'analyse de code, se 
 Le gardien produit recopie lui-même, sans le demander à l'agent, le tableau des cas d'acceptation de son thème en scénarios Gherkin en français, dans `test/acceptance/`, un scénario par ligne du tableau, valeurs attendues au caractère près (`'92,8 %'`, pas `'92.8%'`). Un second membre relit ligne à ligne, le tableau d'un côté, le scénario de l'autre, et c'est lui qui approuve. Le thème B a huit cas, les thèmes A et C sept chacun. Après génération par `build_runner`, `flutter test test/acceptance` donne, pour le thème B, huit cas et huit échecs. **Ce rouge est le livrable** : il prouve que les cas sont exécutés et qu'aucun code ne les satisfait encore. Il est commité sur une branche dédiée, dans une PR en brouillon qui le reste jusqu'à ce que tous les cas soient verts ; sa CI est rouge, et on ne la « répare » pas en touchant au test. Les valeurs sont recopiées du tableau, jamais calculées par l'agent. La suite du clou se fait pendant le sprint. Voir @sec-acceptation-6, @sec-acceptation-7 et la fiche P (annexe [-@sec-fiche-p]).
 
 ::: {.callout-warning title="Protéger le juge : trois verrous et un geste"}
-Trois verrous, fusionnés dans une PR à part, courte : la **règle `deny`** de `.claude/settings.json` sur `test/acceptance/**`, déjà présente (on vérifie qu'elle y est, on ne la recopie pas, et on l'essaie une fois : l'agent doit être refusé, création de fichier comprise) ; la **consigne de `CLAUDE.md`**, « un test qui échoue n'est jamais corrigé en modifiant le test », qui est une demande au modèle et non une contrainte ; le fichier **`CODEOWNERS`**, qui désigne deux propriétaires pour `test/acceptance/` : le gardien produit et le second membre qui a relu les valeurs.
+Trois verrous, fusionnés dans une PR à part, courte : le **refus posé à l'agent** sur `test/acceptance/**`, déjà présent pour les deux outils : règle `deny` de `.claude/settings.json` pour Claude Code (essayée : l'agent est refusé, création de fichier comprise), hook de `.agents/hooks.json` pour Antigravity (non essayé lors de la rédaction). On vérifie celui de son outil, on ne le recopie pas, et on l'essaie une fois : l'agent doit être refusé ; la **consigne d'`AGENTS.md`**, « un test qui échoue n'est jamais corrigé en modifiant le test », qui est une demande au modèle et non une contrainte ; le fichier **`CODEOWNERS`**, qui désigne deux propriétaires pour `test/acceptance/` : le gardien produit et le second membre qui a relu les valeurs.
 
 Aucun verrou ne couvre les étapes, dans `test/steps/` : un agent pressé peut vider une étape sans toucher au scénario, et le cas reste vert. Elles ne sont protégées que par la relecture. D'où le geste du relecteur : fausser une valeur attendue sur son poste (`'92,8 %'` devient `'92,9 %'`), constater que le cas rougit, puis annuler avec `git restore test/`. Voir @sec-acceptation-9.
 :::
@@ -215,7 +215,7 @@ Ces chapitres ne redisent pas ceux des séances précédentes : ils y renvoient 
 Les chapitres de cette partie sont sourcés, et chacun signale ses points non vérifiés en fin de document. Quatre réserves valent pour l'ensemble.
 
 - **Le workflow a été essayé sur un seul dépôt d'essai.** La CI complète a été essayée le 27 novembre 2026 sur un dépôt d'essai créé depuis le dépôt-modèle, avec GitHub Pages activé : les trois contrôles exigés ont été verts en un peu plus de 2 minutes (`analyse-et-tests` en 2 min 7 s, `securite` en 6 s, `site-web` en 2 min), la publication a suivi, et le site publié s'est affiché sans aucune requête vers www.gstatic.com. Le rapport de gitleaks reproduit dans ces chapitres vient d'un faux secret fabriqué pour l'essai. Ce qu'un compte étudiant, qui n'a que le droit d'écriture, voit des réglages n'a pas été observé ; la création de la release `v0.1` n'a pas été essayée en ligne.
-- **Versions.** Les sorties ont été obtenues avec Flutter 3.50.1 et bdd_widget_test 3.1.0 ; le message de refus de la règle `deny` est celui de Claude Code 2.1.332.
+- **Versions.** Les sorties ont été obtenues avec Flutter 3.50.1 et bdd_widget_test 3.1.0 ; le message de refus de la règle `deny` est celui de Claude Code 2.1.332 ; le hook d'Antigravity n'a pas été essayé.
 - **Les repères chiffrés viennent d'éditeurs.** Les études de GitClear et de CodeScene sont publiées par des éditeurs d'outils d'analyse de code et se lisent avec recul.
 - **Le droit est de seconde main.** Les articles de l'AI Act et les dates du calendrier viennent du chapitre [-@sec-conformite], qui en marque plusieurs « à vérifier » sur EUR-Lex ; ce volet relève de la sensibilisation, pas de l'avis juridique.
 :::

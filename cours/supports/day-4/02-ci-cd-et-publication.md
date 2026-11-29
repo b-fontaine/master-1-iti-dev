@@ -686,7 +686,7 @@ D'après sa documentation, osv-scanner termine avec le code de sortie 1 quand il
 
 La règle du projet, elle, est fixée par le `README` du dépôt :
 
-- **`flutter pub upgrade` est interdit** (et refusé à l'agent par `.claude/settings.json`) : il changerait les bibliothèques verrouillées ;
+- **`flutter pub upgrade` est interdit** (et refusé à l'agent par les garde-fous du dépôt : `.claude/settings.json` pour Claude Code, `.agents/hooks.json` pour Antigravity) : il changerait les bibliothèques verrouillées ;
 - ajouter ou changer une dépendance se fait **par une PR dédiée, avec l'accord de l'équipe et de l'enseignant**.
 
 La première chose à faire est donc : **prévenir l'enseignant**, avec le nom de la bibliothèque et de l'étape rouge. Ne demandez pas à l'agent de « corriger la dépendance ». Un avis accepté peut se déclarer dans un fichier `osv-scanner.toml` d'après la documentation de l'outil ; ce cas n'a pas été essayé, et la décision revient à l'enseignant.

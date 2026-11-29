@@ -330,7 +330,7 @@ Parce que la modification ne serait faite **que là où vous l'avez faite**. Vot
 
 Le dépôt-modèle prévoit un seul geste manuel, et il n'est pas une migration : si votre base de développement est incohérente, on l'efface dans Chrome (outils de développement, onglet « Application », « Clear site data »). Cela vide **votre** base et elle seule ; les autres navigateurs gardent la leur (`docs/ARCHITECTURE.md`, section 7, « Dépannage »).
 
-La règle du dépôt-modèle, dans `CLAUDE.md` : « Toute modification d'une table drift = `schemaVersion` + 1 et la procédure de `docs/ARCHITECTURE.md` (section 7, migrations) ». Et dans les interdits : « Ne jamais modifier à la main `drift_schemas/` ni les fichiers `*.steps.dart` ».
+La règle du dépôt-modèle, dans `AGENTS.md` : « Toute modification d'une table drift = `schemaVersion` + 1 et la procédure de `docs/ARCHITECTURE.md` (section 7, migrations) ». Et dans les interdits : « Ne jamais modifier à la main `drift_schemas/` ni les fichiers `*.steps.dart` ».
 
 ### 5.3 La procédure, telle qu'elle a été jouée
 
@@ -538,7 +538,7 @@ Comment le repérer en relecture, sans lire le code en détail :
 - dans un test de refus, la donnée « interdite » a disparu (ici, le poste n° 99), ou l'attente est passée de « lève une erreur » à « réussit » ;
 - le titre du test (« refuse un quart orphelin ») ne correspond plus à ce que fait son corps.
 
-La règle est déjà dans `CLAUDE.md` : « Ne jamais modifier, désactiver ni supprimer un test pour le faire passer ». Le bon réflexe est de demander à l'agent **pourquoi** le test échoue avant de lui demander de le corriger. Si l'agent a proposé ce changement et que vous l'avez refusé, notez-le dans la rubrique « ce que j'ai refusé » de la PR : c'est un cas d'erreur de l'agent à documenter.
+La règle est déjà dans `AGENTS.md` : « Ne jamais modifier, désactiver ni supprimer un test pour le faire passer ». Le bon réflexe est de demander à l'agent **pourquoi** le test échoue avant de lui demander de le corriger. Si l'agent a proposé ce changement et que vous l'avez refusé, notez-le dans la rubrique « ce que j'ai refusé » de la PR : c'est un cas d'erreur de l'agent à documenter.
 
 ### 7.2 Deux branches, deux versions 2
 
@@ -574,7 +574,7 @@ Deux observations. « add/add » signifie que les deux branches ont **créé** l
 
 **Comment on s'en sort.** Principe : la version 2 est celle qui est déjà sur `main` ; la branche qui arrive en second devient la **version 3**. Concrètement, sur la branche en conflit, avec le gardien des données à côté :
 
-1. **Reprendre la version de `main` pour les quatre fichiers en conflit.** Les fichiers générés ne se fusionnent pas à la main (interdit de `CLAUDE.md`) ; on prend ceux de `main`, puis on regénère.
+1. **Reprendre la version de `main` pour les quatre fichiers en conflit.** Les fichiers générés ne se fusionnent pas à la main (interdit d'`AGENTS.md`) ; on prend ceux de `main`, puis on regénère.
 
    ```bash
    git checkout origin/main -- drift_schemas/base_de_donnees/drift_schema_v2.json lib/core/data/base_de_donnees.steps.dart test/core/data/migrations/base_de_donnees/generated/schema_v2.dart lib/core/data/base_de_donnees.dart
@@ -623,9 +623,9 @@ D'où la règle : **un instantané déjà fusionné dans `main` ne se supprime n
 
 **Encore mieux : ne pas en arriver là.** Quand le gardien des données sait qu'une migration est en cours, la seconde personne attend que la première PR soit fusionnée, met sa branche à jour, et fait directement la version 3. Le conflit n'a pas lieu.
 
-### 7.3 La règle à ajouter à `CLAUDE.md`
+### 7.3 La règle à ajouter à `AGENTS.md`
 
-Le programme demande d'ajouter cette règle à `CLAUDE.md`, au bilan de la séance (bloc 11), par une PR du gardien du harnais. Le texte ci-dessous est une **proposition des supports** ; votre équipe peut le reformuler, à condition de garder les trois idées. À placer dans la section « Règles » :
+Le programme demande d'ajouter cette règle à `AGENTS.md`, au bilan de la séance (bloc 11), par une PR du gardien du harnais. Le texte ci-dessous est une **proposition des supports** ; votre équipe peut le reformuler, à condition de garder les trois idées. À placer dans la section « Règles » :
 
 ```markdown
 - Une seule migration à la fois, coordonnée par le gardien des données : avant de
@@ -709,7 +709,7 @@ Le livrable de fin de séance, identique pour les trois thèmes, dit « modèle 
 - [ ] Sur une base en mémoire vide, le schéma se crée et la migration se rejoue sans erreur : `flutter test test/core/data/migrations` est vert.
 - [ ] Un test prouve qu'une insertion orpheline est rejetée, et qu'elle n'a rien écrit.
 - [ ] `dart run drift_dev make-migrations` relancé ne change rien (`git status` propre), `flutter analyze` ne dit rien, `flutter test` est vert.
-- [ ] Une seule migration à la fois : la règle est ajoutée à `CLAUDE.md`.
+- [ ] Une seule migration à la fois : la règle est ajoutée à `AGENTS.md`.
 - [ ] Les rubriques de la fiche de conformité touchées par le modèle sont notées en commentaire.
 - [ ] Aucune donnée personnelle réelle dans les tests ni dans les tables.
 
