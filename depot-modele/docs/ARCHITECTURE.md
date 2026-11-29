@@ -49,7 +49,8 @@ Les tests suivent **la même arborescence** sous `test/` : le test de `lib/featu
 - `test/scenarios/<fonctionnalite>/` : les scénarios `.feature` (BDD) ;
 - `test/steps/` : les étapes de tous les scénarios ;
 - `test/helpers/` : les fausses pièces partagées par les tests et `ouvrir_application.dart`, qui ouvre l'application sur une base en mémoire (un fichier d'aide ne se termine jamais par `_test.dart`, sinon `flutter test` le prend pour un test) ;
-- `test/acceptance/` : réservé aux cas d'acceptation de la séance 4, **modifié par des humains uniquement**.
+- `test/acceptance/` : réservé aux cas d'acceptation de la séance 4, **modifié par des humains uniquement** ;
+- `test/tool/` : les tests des scripts de `tool/`, dont le garde-fou de l'agent pour Antigravity (`tool/garde_fou_agent.dart`).
 
 ## 3. Question 2 : où enregistrer une pièce dans `get_it` ?
 
@@ -199,4 +200,4 @@ Une colonne ajoutée plus tard sera la version 3 : modifier la table, passer `sc
 - Pas de repository dans un Cubit ou un BLoC : uniquement des cas d'usage.
 - Pas d'import `package:flutter/material.dart` (déprécié depuis Flutter 3.50) : on importe `package:material_ui/material_ui.dart`.
 - Pas de donnée réelle, de secret ni de nom de personne, ni dans le code, ni dans les tests, ni dans le seed.
-- Pas de modification de `test/acceptance/` par l'agent ; pas de test désactivé ou assoupli.
+- Pas de modification de `test/acceptance/` par l'agent (ses outils d'écriture de fichiers y sont refusés : par `.claude/settings.json` avec Claude Code, par `.agents/hooks.json` avec Antigravity ; voir le README, « L'agent de code ») ; pas de test désactivé ou assoupli.
