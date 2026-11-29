@@ -1,4 +1,4 @@
-<!-- source: nouveau · synchro: 2026-11-27 -->
+<!-- source: nouveau · synchro: 2026-11-29 -->
 
 # Suivre le parcours en autonome {#sec-parcours-autonome}
 
@@ -17,8 +17,8 @@ Ce parcours est une adaptation du programme prévu pour 32 étudiants encadrés.
 ## Ce qu'il faut avoir
 
 - Un ordinateur portable personnel permettant d'installer des logiciels, une connexion internet et un compte GitHub gratuit.
-- Les outils de la séance 1 : git et GitHub, VS Code, un assistant de code (le programme utilise Claude Code, avec Claude Desktop) et Flutter (le SDK, avec une exécution dans Chrome). Docker, Rust et Antigravity sont facultatifs. Le chapitre [-@sec-s1-en-bref] donne la liste et l'ordre des installations.
-- Un accès à un assistant de code par IA. Dans la formation, il est fourni ; en autonomie, il est à prévoir par vos soins.
+- Les outils de la séance 1 : git et GitHub, VS Code, un agent de code (Claude Code, avec Claude Desktop, installé en séance 1, ou Antigravity, l'application de bureau de Google, pris en charge à partir de la séance 2) et Flutter (le SDK, avec une exécution dans Chrome). Docker et Rust sont facultatifs. Le chapitre [-@sec-s1-en-bref] donne la liste et l'ordre des installations.
+- Un accès à un agent de code. Dans la formation, les modalités sont fixées par l'enseignant ; en autonomie, l'accès est à prévoir par vos soins (Antigravity demande un compte Google personnel et ses quotas gratuits ne sont pas chiffrés).
 - Aucune compétence en programmation n'est requise.
 
 Pour situer l'effort, la formation compte 20 heures encadrées (cinq séances de 4 heures) et, entre la séance 4 et la séance 5, environ 15 à 20 heures de travail d'équipe pour le projet (@sec-programme).
@@ -31,7 +31,7 @@ Les supports de chaque séance se lisent dans l'ordre du livre. Les repères ci-
 |---|---|---|
 | 1. Cadrer | Lire le programme, puis parcourir le programme détaillé pour repérer les cinq séances, les rôles et le socle commun du projet | @sec-programme, @sec-programme-detaille |
 | 2. Comprendre et s'équiper (séance 1) | Vocabulaire et contexte d'abord : l'histoire du craft et celle de l'IA. Installations en parallèle, avec le guide Flutter et le chapitre sur les outils agentiques. Avant de pratiquer : le dojo guidé et la CI/CD. Les design patterns servent à relire le code du projet ; le craft depuis l'IA et l'IA embarquée nourrissent le projet | @sec-s1-en-bref, @sec-histoire-craft, @sec-histoire-ia, @sec-guide-flutter, @sec-outils-agentiques, @sec-pratique-craft-flutter, @sec-ci-cd, @sec-design-patterns, @sec-craft-ia, @sec-edge-ai |
-| 3. Remettre le poste en route et lancer le projet (séance 2) | Reprise du poste en dix minutes, puis git pas à pas, configuration de l'assistant et démarrage du dépôt de projet | @sec-s2-en-bref, @sec-git, @sec-configurer-claude-code, @sec-demarrer-projet |
+| 3. Remettre le poste en route et lancer le projet (séance 2) | Reprise du poste en dix minutes, puis git pas à pas, configuration de l'agent et démarrage du dépôt de projet | @sec-s2-en-bref, @sec-git, @sec-configurer-claude-code, @sec-demarrer-projet |
 | 4. Choisir un thème et se cadrer | Lire les trois énoncés, choisir un thème, rédiger `PROJET.md` | @sec-themes |
 | 5. Première règle, données, RGPD (séance 3) | Reprise du projet, première règle métier en TDD et en BDD avec l'assistant, RGPD appliqué au projet et début de la fiche de conformité, modèle de données, première migration et test d'intégrité | @sec-s3, @sec-travailler-a-plusieurs, @sec-premiere-user-story, @sec-rgpd-projet, @sec-donnees, @sec-conformite |
 | 6. Qualité, sécurité, règlement européen sur l'IA (séance 4) | Test d'acceptation écrit avant le code, intégration continue complète et publication de la version web, sécurité et audit d'un autre dépôt, règlement européen sur l'IA et validation de la fiche de conformité | @sec-s4, @sec-test-acceptation, @sec-ci-publication, @sec-securite-audit, @sec-ai-act-rssi, @sec-conformite |
@@ -59,7 +59,7 @@ La formation prévoit des équipes de 3 à 5 personnes, avec des rôles par thè
 
 - le gardien du produit et de la conformité (`PROJET.md`, cas d'acceptation, fiche de conformité) ;
 - le gardien des données (modèle, migrations, jeu de données fictif) ;
-- le gardien du harnais et de l'intégration continue (`CLAUDE.md`, permissions, workflow GitHub Actions).
+- le gardien du harnais et de l'intégration continue (`AGENTS.md`, garde-fous de l'agent : permissions et hooks, workflow GitHub Actions).
 
 Seul, vous les cumulez tous les trois ; à deux, répartissez-les et échangez-les d'un chapitre à l'autre. Comme la charge ne diminue pas avec la taille de l'équipe, prévoyez un temps de travail par personne plus long que les 4 à 5 heures par étudiant d'une équipe de quatre.
 

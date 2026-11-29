@@ -1,4 +1,4 @@
-<!-- source: README.md · synchro: 2026-11-28 -->
+<!-- source: README.md · synchro: 2026-11-29 -->
 
 # Le programme {#sec-programme}
 
@@ -54,9 +54,9 @@ Les assistants de programmation fondés sur l'intelligence artificielle changent
 | Travail d'équipe | du 16 décembre 2026 au mercredi 27 janvier 2027, avant-veille de la séance 5 (vacances du 19 décembre au 3 janvier comprises) | Finalisation du projet |
 | **S5** | ven. 29 janvier 2027, après-midi | Retouches finales et soutenance |
 
-**S1 · Comprendre et s'équiper.** Moitié théorie, moitié installations (à prévoir largement, compte tenu de l'effectif). Histoire du savoir-faire logiciel (*software craftsmanship*) en neuf jalons, de la crise du logiciel de 1968 à la livraison continue, en passant par le développement guidé par les tests, la conception pilotée par le domaine et le développement guidé par le comportement ; pourquoi la qualité compte ; notions de code (en Dart) et de développement guidé par les tests ; fonctionnement et limites des modèles d'IA et de leur cadre de contrôle ; intégration et déploiement continus en ligne ; première sensibilisation à la protection des données. Installations indispensables : environnement de développement (VS Code), gestion de versions (git et GitHub), assistant de code (Claude Code et Claude Desktop) et Flutter (SDK, exécution dans Chrome). Installations facultatives, utiles plus tard : Docker, Rust et Antigravity.
+**S1 · Comprendre et s'équiper.** Moitié théorie, moitié installations (à prévoir largement, compte tenu de l'effectif). Histoire du savoir-faire logiciel (*software craftsmanship*) en neuf jalons, de la crise du logiciel de 1968 à la livraison continue, en passant par le développement guidé par les tests, la conception pilotée par le domaine et le développement guidé par le comportement ; pourquoi la qualité compte ; notions de code (en Dart) et de développement guidé par les tests ; fonctionnement et limites des modèles d'IA et de leur cadre de contrôle ; intégration et déploiement continus en ligne ; première sensibilisation à la protection des données. Installations indispensables : environnement de développement (VS Code), gestion de versions (git et GitHub), assistant de code (Claude Code et Claude Desktop) et Flutter (SDK, exécution dans Chrome). Installations facultatives, utiles plus tard : Docker, Rust et Antigravity. À partir de la séance 2, Antigravity (Google) devient un second assistant de code pris en charge, au même titre que Claude Code.
 
-**S2 · Git, configurer son assistant, lancer le projet.** Séance de mise en pratique, huit semaines après la première : remise en route des postes, présentation des trois thèmes, puis constitution des équipes et attribution des thèmes en séance. Gestion de versions au clavier (enregistrements, branches, demandes de fusion, résolution de conflits). Configuration de l'assistant de code : consignes, droits d'accès, automatisations, extensions, connecteurs, agents spécialisés. Prise en main du dépôt de projet, créé par l'enseignant pendant la séance à partir de la liste des équipes, cadrage du besoin, première demande de fusion relue par un pair.
+**S2 · Git, configurer son assistant, lancer le projet.** Séance de mise en pratique, huit semaines après la première : remise en route des postes, présentation des trois thèmes, puis constitution des équipes et attribution des thèmes en séance. Gestion de versions au clavier (enregistrements, branches, demandes de fusion, résolution de conflits). Configuration de l'assistant de code (Claude Code ou Antigravity) : consignes, droits d'accès, automatisations, extensions, connecteurs, agents spécialisés. Prise en main du dépôt de projet, créé par l'enseignant pendant la séance à partir de la liste des équipes, cadrage du besoin, première demande de fusion relue par un pair.
 
 **S3 · Première règle métier, données et RGPD.** Deux jours après la séance 2. Première règle métier développée par les tests. Modélisation des données, contraintes d'intégrité, migrations de base de données (drift). RGPD : principes, bases légales, droits des personnes, décision automatisée, fournisseurs de modèles d'IA. Début de la fiche de conformité ; relecture croisée entre équipes.
 
@@ -94,7 +94,7 @@ Note sur 20 : 14 points collectifs et 6 points individuels.
 |---|---|
 | Fonctionnalité | 3 |
 | Process git et équipe (dont deux cas d'erreur de l'assistant documentés) | 2 |
-| Harnais et tests (cadre de contrôle de l'assistant et tests automatiques) | 2 |
+| Harnais et tests : `AGENTS.md` utile et à jour, garde-fous de l'agent (permissions et hooks, dont `test/acceptance/**` protégé), tests pertinents (unitaires, intégrité, scénarios BDD, acceptation), aucun test supprimé ou assoupli | 2 |
 | Données et conformité (fiche soumise au RSSI) | 3 |
 | Qualité, sécurité et livraison | 3 |
 | Soutenance | 1 |
@@ -105,7 +105,7 @@ Un bonus d'un point au plus (règle métier avancée facultative) peut s'ajouter
 
 ## Moyens nécessaires
 
-- **Étudiants** : un ordinateur portable personnel permettant d'installer des logiciels, une connexion internet et un compte GitHub gratuit. Le SDK Flutter est téléchargé chez soi avant la première séance ; Docker n'est pas requis. Les accès à un assistant de code par IA pour les 32 étudiants sont mis à disposition pour la durée de l'enseignement (comptes ou crédits nominatifs, modalités et financement précisés avant la première séance).
+- **Étudiants** : un ordinateur portable personnel permettant d'installer des logiciels, une connexion internet et un compte GitHub gratuit. Le SDK Flutter est téléchargé chez soi avant la première séance ; Docker n'est pas requis. Les accès à un assistant de code par IA pour les 32 étudiants sont mis à disposition pour la durée de l'enseignement (comptes ou crédits nominatifs, modalités et financement précisés avant la première séance). Deux assistants sont pris en charge à partir de la séance 2 : Claude Code et Antigravity (Google). Antigravity demande un compte Google personnel (18 ans au moins), ce que n'est pas un compte géré par une organisation, et son offre gratuite a un quota hebdomadaire que Google ne chiffre pas ; les modalités de son usage en formation sont fixées par l'enseignant.
 - **Salle** : une salle avec tables d'équipe, vidéoprojecteur, prises électriques pour 32 ordinateurs portables et réseau sans fil dimensionné pour 32 postes (téléchargements simultanés lors de la séance 1). La soutenance de la séance 5, le vendredi 29 janvier 2027 après-midi, se tient dans la même salle : les équipes passent l'une après l'autre.
 - **Encadrement** : l'enseignant est seul, sans assistant ; dans chaque équipe, un binôme d'entraide. Lors de la séance 4, il tient l'une des trois tables du passage devant le RSSI, et deux étudiants volontaires munis de la grille de décision tiennent les deux autres. Il est le seul évaluateur de la soutenance.
 - **RSSI** : le rôle est tenu par l'enseignant (simulation), lors de la séance 4 puis par un avis écrit rendu au plus tard une semaine avant la séance 5.
@@ -113,6 +113,8 @@ Un bonus d'un point au plus (règle métier avancée facultative) peut s'ajouter
 
 ## Termes utilisés
 
+- **Assistant de code (agent)** : programme d'IA qui lit, modifie et teste le projet à la demande de l'utilisateur ; deux sont pris en charge, Claude Code et Antigravity.
+- **`AGENTS.md`** : fichier de consignes du projet lu par l'assistant de code au début de chaque session (directement par Antigravity, par l'intermédiaire de `CLAUDE.md`, qui l'importe, pour Claude Code).
 - **Git, dépôt** : outil de gestion de l'historique et de partage du travail ; espace de stockage d'un projet.
 - **Demande de fusion** : proposition de modification relue par un pair avant intégration au projet.
 - **Intégration continue** : vérification automatique du projet à chaque modification.
