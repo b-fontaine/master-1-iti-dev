@@ -415,7 +415,7 @@ Deux lectures de cette grille, qui sont des lectures des supports. **Une bonne p
 |---|---|---|
 | Fonctionnalité (3) | La démonstration en direct ; la ligne de résultat de `flutter test test/acceptance` (cas verts, cas rouges) ; les stories de `PROJET.md` | Chapitre 2, section 4 ; chapitre 1 de la séance 4, section 8.1 |
 | Process git et équipe (2) | Les onglets « Pull requests » et « Commits » du dépôt ; les deux PR étiquetées `erreur-agent` | Chapitre 1, section 4.7 ; chapitre 2, sections 6 et 7 |
-| Harnais et tests (2) | `AGENTS.md` ; les garde-fous de l'outil de l'équipe (`.claude/settings.json` pour Claude Code, `.agents/hooks.json` pour Antigravity) et le refus constaté sur `test/acceptance/` ; les tests | Chapitre 1, section 4.3 ; chapitre 2, section 6 |
+| Harnais et tests (2) | `AGENTS.md` ; les garde-fous de l'outil de l'équipe (`.claude/settings.json` pour Claude Code, `.agents/hooks.json` pour Antigravity) et le refus constaté sur `test/acceptance/` ; les tests | Chapitre 1, section 4.3 (`AGENTS.md`) ; chapitre 2, section 6 ; pour les garde-fous : chapitre 2 de la séance 2, section 5, et chapitre 1 de la séance 4, section 9.1 |
 | Données et conformité (3) | Migrations, seed et tests d'intégrité ; `docs/fiche_conformite.md` à 13 rubriques, avec la réponse datée du RSSI | Chapitre 1, section 4.5 ; chapitre 2, section 8 |
 | Qualité, sécurité et livraison (3) | La pastille verte sur le commit tagué ; les issues de l'audit croisé ; le `README` testé à froid ; le site publié | Chapitre 1, sections 4.2 et 6 |
 | Soutenance (1) | Le chronomètre respecté, le plan de secours, les mesures compilées | Chapitre 2, sections 5, 7 et 10 |

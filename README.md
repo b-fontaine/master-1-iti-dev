@@ -115,7 +115,7 @@ Un bonus d'un point au plus (règle métier avancée facultative) peut s'ajouter
 ## Termes utilisés
 
 - **Assistant de code (agent)** : programme d'IA qui lit, modifie et teste le projet à la demande de l'utilisateur ; deux sont pris en charge, Claude Code et Antigravity.
-- **`AGENTS.md`** : fichier de consignes du projet lu par l'assistant de code au début de chaque session (directement par Antigravity, par l'intermédiaire de `CLAUDE.md`, qui l'importe, pour Claude Code).
+- **`AGENTS.md`** : fichier de consignes du projet lu par l'assistant de code au début de chaque session (Claude Code le lit par `CLAUDE.md`, qui l'importe ; Antigravity le lit directement).
 - **Git, dépôt** : outil de gestion de l'historique et de partage du travail ; espace de stockage d'un projet.
 - **Demande de fusion** : proposition de modification relue par un pair avant intégration au projet.
 - **Intégration continue** : vérification automatique du projet à chaque modification.

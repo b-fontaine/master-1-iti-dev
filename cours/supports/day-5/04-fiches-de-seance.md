@@ -44,7 +44,7 @@ Entre `v1.0-rc` et le début de la séance, le programme ne dit pas ce qui est p
 
 - [ ] **dépôt à jour** : les PR à livrer sont fusionnées dans `main` ; la pastille du dernier commit de `main` est verte.
 - [ ] **`README` d'installation** : testé à froid (étape 3), l'application démarre en moins de 10 minutes.
-- [ ] **`CLAUDE.md`** : les règles de l'agent sont dans `AGENTS.md`, que `CLAUDE.md` importe ; `AGENTS.md` est à jour, il décrit le projet tel qu'il est aujourd'hui, pas celui du 2 décembre, et `CLAUDE.md` commence toujours par la ligne `@AGENTS.md`.
+- [ ] **`AGENTS.md`** : les règles de l'agent y sont, et `CLAUDE.md` l'importe ; `AGENTS.md` est à jour, il décrit le projet tel qu'il est aujourd'hui, pas celui du 2 décembre, et `CLAUDE.md` commence toujours par la ligne `@AGENTS.md`.
 - [ ] **`docs/ARCHITECTURE.md` (une page : composants, modèle de données, décisions)** : on y trouve vos composants, votre modèle de données et vos décisions (forme à confirmer : chapitre 1, section 4.4).
 - [ ] **`docs/fiche_conformite.md` (avec réponse du RSSI)** : les 13 rubriques sont remplies ; la rubrique 13 porte la réponse datée (go, go sous conditions avec actions, ou no-go assumé avec les raisons) ; aucun nom civil, aucun courriel.
 - [ ] **`JOURNAL.md`** : l'« État courant » est réécrit à la date du rendu.
@@ -430,7 +430,7 @@ Le programme ne découpe ni la partie commune ni la transition : c'est votre ré
 | Temps | Ce que le programme y met | Ce que vous montrez (proposition) |
 |---|---|---|
 | 1. Démonstration en direct | « sur un scénario choisi par l'équipe » | L'application lancée par la voie choisie (version publiée, ou poste de l'équipe), avec des données fictives |
-| 2. « Sous le capot » | « harnais, une décision sur les données, un moment de l'historique git, mesures temps estimé et réel » | **Harnais** : une règle d'`AGENTS.md` ajoutée en cours de projet et la PR qui l'a ajoutée ; le refus de l'agent d'écrire dans `test/acceptance/` (règle `deny` de `.claude/settings.json` avec Claude Code, hook `.agents/hooks.json` avec Antigravity). **Décision** : ce qui a été décidé, ce qui a été écarté, pourquoi, et la preuve (la liste des tables dans `docs/ARCHITECTURE.md`, la rubrique 2 de la fiche, la ligne datée de `PROJET.md`). **Historique** : une PR et ses commits. **Mesures** : les lignes « Suivi » des PR, compilées |
+| 2. « Sous le capot » | « harnais, une décision sur les données, un moment de l'historique git, mesures temps estimé et réel » | **Harnais** : une règle d'`AGENTS.md` ajoutée en cours de projet et la PR qui l'a ajoutée ; le refus de l'agent d'écrire dans `test/acceptance/` (règle `deny` de `.claude/settings.json` avec Claude Code, hook `.agents/hooks.json` avec Antigravity) ; à défaut d'essai en direct, le message de refus noté dans la PR des verrous. **Décision** : ce qui a été décidé, ce qui a été écarté, pourquoi, et la preuve (la liste des tables dans `docs/ARCHITECTURE.md`, la rubrique 2 de la fiche, la ligne datée de `PROJET.md`). **Historique** : une PR et ses commits. **Mesures** : les lignes « Suivi » des PR, compilées |
 | 3. Point de conformité | « fiche, avis du RSSI, limites d'usage » | Les rubriques 9, 12 et 13 de `docs/fiche_conformite.md` ; les tests de refus verts ; la mesure propre à votre thème, à l'écran |
 
 Les tests de refus se lancent avec `flutter test --plain-name "refuse"` (fiche O de la séance 4) ; à voir, en dernière ligne : `All tests passed!`.

@@ -98,7 +98,7 @@ Tout texte envoyé dans un prompt **part chez un tiers**, souvent hors de l'Unio
 
 ### 3.2 Ce que cela veut dire avec un agent de code
 
-Avec un agent de code, Claude Code comme Antigravity, le « prompt » n'est pas seulement la phrase que vous tapez. Pour vous répondre, l'agent lit des fichiers de votre dossier, lance des commandes et lit leur résultat : tout cela entre dans ce qu'il envoie au fournisseur du modèle. C'est la raison pour laquelle les garde-fous du projet lui **refusent la lecture de `.env`**, pour les deux outils (`.claude/settings.json` pour Claude Code, `.agents/hooks.json` pour Antigravity ; le bac à sable du terminal d'Antigravity bloque aussi `.env` par défaut) (chapitre 2 de la séance 2, section 5) : un fichier que l'agent lit est un fichier qui sort.
+Avec un agent de code, Claude Code comme Antigravity, le « prompt » n'est pas seulement la phrase que vous tapez. Pour vous répondre, l'agent lit des fichiers de votre dossier, lance des commandes et lit leur résultat : tout cela entre dans ce qu'il envoie au fournisseur du modèle. C'est la raison pour laquelle les garde-fous du projet lui **refusent la lecture de `.env`**, pour les deux outils (`.claude/settings.json` pour Claude Code, `.agents/hooks.json` pour Antigravity ; le bac à sable du terminal d'Antigravity est décrit comme bloquant `.env`, mais il est désactivé sous le préréglage « Request Review » du cours, et la documentation ne dit pas si `.env` reste alors protégé) (chapitre 2 de la séance 2, section 5) : un fichier que l'agent lit est un fichier qui sort.
 
 ```mermaid
 flowchart LR

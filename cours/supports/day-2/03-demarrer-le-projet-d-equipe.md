@@ -8,7 +8,7 @@ Ce chapitre accompagne le troisième temps de la séance : vous quittez le dép�
 
 - Votre équipe se constitue **en début de séance**, après la présentation des trois thèmes ; elle a un **thème**, un **numéro** et des **gardiens** : un gardien n'est pas celui qui fait tout, c'est celui qui vérifie que c'est fait.
 - Le projet est rangé en **trois couches** (`presentation`, `domain`, `data`) et en **fonctionnalités** (une fonctionnalité, un dossier). Vous n'avez pas à savoir écrire ce code ; vous devez savoir **où il va**, parce que c'est ce que vous contrôlerez quand l'agent vous proposera quelque chose.
-- Deux fichiers fournis servent de premier contexte à l'agent et à vous : `AGENTS.md` (commandes, règles, interdits ; lu par Antigravity directement, par Claude Code à travers un `CLAUDE.md` d'une ligne) et `docs/ARCHITECTURE.md` (les couches et les conventions).
+- Deux fichiers fournis servent de premier contexte à l'agent et à vous : `AGENTS.md` (commandes, règles, interdits ; lu par Claude Code à travers un `CLAUDE.md` d'une ligne, par Antigravity directement) et `docs/ARCHITECTURE.md` (les couches et les conventions).
 - Un dépôt « tient debout » quand cinq commandes passent sur **chaque** poste : cloner, `flutter pub get`, `build_runner`, `flutter test`, `flutter run -d chrome`. Le projet demande **Flutter 3.50 ou plus récent** : `flutter upgrade` est permis pour y arriver, `flutter pub upgrade` est interdit.
 - `PROJET.md` est un **document de décision** : l'agent aide à rédiger, l'équipe décide. Les stories du socle sont obligatoires ; parmi les autres, vous en retenez trois à cinq pour commencer.
 - Toute modification passe par une **branche**, une **PR** rédigée avec le modèle du dépôt, une **relecture** par un coéquipier, puis une fusion. `main` refuse le reste, et vous le constaterez vous-mêmes.
@@ -181,7 +181,7 @@ Les extraits qui suivent sont recopiés du dépôt-modèle ; si votre équipe a 
 
 ### 5.1 `AGENTS.md`, lu ligne à ligne
 
-`AGENTS.md` est le fichier d'instructions commun aux deux agents de code. Antigravity le lit directement. Claude Code le lit à travers le `CLAUDE.md` voisin, qui ne contient qu'une ligne, `@AGENTS.md` : c'est un import, il n'y a rien d'autre à y lire.
+`AGENTS.md` est le fichier d'instructions commun aux deux agents de code. Claude Code le lit à travers le `CLAUDE.md` voisin, qui ne contient qu'une ligne, `@AGENTS.md` : c'est un import, il n'y a rien d'autre à y lire. Antigravity le lit directement.
 
 ```markdown
 # Projet d'équipe (Flutter, Clean Architecture)
@@ -218,7 +218,7 @@ Comment le lire :
 
 - **Commandes** : ce sont les vôtres aussi. Si vous ne deviez retenir qu'une section, ce serait celle-ci. La dernière (migrations) ne sert qu'à partir de la séance 3.
 - **Règles** : chacune se **vérifie**. Vous pouvez ouvrir un fichier de `domain/` et regarder ses premières lignes (les `import`) : si l'une mentionne `data` ou `presentation`, la règle est enfreinte. De même, le constructeur d'un Cubit ne doit recevoir que des cas d'usage, et aucun fichier ne doit importer `package:flutter/material.dart`.
-- **Interdits** : ce sont des **demandes** faites au modèle. Les plus graves sont doublées par une **contrainte** (chapitre 2 : une consigne est une demande, une permission est une contrainte). Pour Claude Code, ce sont les règles `deny` de `.claude/settings.json` : ouvrez ce fichier et repérez celles qui refusent la lecture de `.env`, l'écriture dans `test/acceptance/` et la commande `flutter pub upgrade`. Pour Antigravity, c'est le hook de `.agents/hooks.json`, qui fait appeler avant chaque action un script du dossier `tool/` écrit pour refuser la même liste. Si vous utilisez Antigravity, ajoutez aussi ces refus aux réglages de votre poste (chapitre 2, section 5.6) : d'après sa documentation, les règles Deny d'Antigravity ne voyagent pas avec le dépôt.
+- **Interdits** : ce sont des **demandes** faites au modèle. Les plus graves sont doublées par une **contrainte** (chapitre 2 : une consigne est une demande, une permission est une contrainte). Pour Claude Code, ce sont les règles `deny` de `.claude/settings.json` : ouvrez ce fichier et repérez celles qui refusent la lecture de `.env`, l'écriture dans `test/acceptance/` et la commande `flutter pub upgrade`. Pour Antigravity, c'est le hook de `.agents/hooks.json`, qui fait appeler, avant chaque commande, lecture ou écriture de fichier, un script du dossier `tool/` écrit pour refuser la même liste. Si vous utilisez Antigravity, ajoutez aussi ces refus aux réglages de votre poste (chapitre 2, section 5.6) : d'après sa documentation, les règles Deny d'Antigravity ne voyagent pas avec le dépôt.
 - **Avant de dire « c'est terminé »** : l'agent doit fournir une preuve, pas une affirmation. La liste exacte des commandes est dans le `README.md` : ce sont celles que la CI lance à chaque PR.
 
 Ce fichier vit : c'est la règle du jeu n° 9 (section 13). Quand l'équipe apprend quelque chose (« l'agent mélange les minutes et les secondes »), elle l'écrit dans `AGENTS.md`, par une PR, sous la responsabilité du gardien du harnais. Un seul fichier à modifier : les deux agents le lisent.
@@ -641,7 +641,7 @@ Si votre équipe n'a pas terminé l'initialisation aujourd'hui (première PR rel
 - **Pas de `flutter pub upgrade`, et pas de nouveau `flutter upgrade` sans raison.** `flutter upgrade` (qui met à jour Flutter) a servi au début de la séance 2 pour passer à Flutter 3.50 ; ensuite, gardez une version compatible avec celle de la CI (3.50.1), qui fait foi. `flutter pub upgrade` changerait les bibliothèques, dont les versions sont verrouillées pour que le projet démarre à l'identique sur tous les postes : il est interdit, et refusé à l'agent.
 - **Rien de personnel dans le dépôt, même pour tester** : ni liste de noms, ni export d'un stage, ni capture d'écran d'une messagerie. C'est la règle d'or.
 - **Pas de secret** dans le dépôt ni dans un prompt.
-- Les agents de code et les modèles changent vite : **notez la version** que vous utilisez (Claude Code : `claude --version` ; Antigravity : le numéro de version de l'application, dont l'emplacement n'est pas décrit dans sa documentation) et refaites le test de vos refus après chaque mise à jour (chapitre 2, section 5).
+- Les agents de code et les modèles changent vite : **notez la version** que vous utilisez (Claude Code : `claude --version` ; pour Antigravity, l'emplacement où l'application affiche sa version n'est pas documenté : notez la version de l'installeur que vous avez téléchargé) et refaites le test de vos refus après chaque mise à jour (chapitre 2, section 5).
 
 > **À retenir.** Le tag `s2-fin` et l'état courant de `JOURNAL.md` sont votre repère de fin de séance : vendredi, vous repartez de là.
 
@@ -658,7 +658,7 @@ Elles valent pour toute la durée du projet. Vous avez déjà pratiqué les quat
 5. **Jamais de secrets dans le dépôt** (clés d'API, mots de passe, jetons). Le dépôt est public : nom, PR et commits y sont visibles, d'où l'adresse noreply de GitHub.
 6. **Données fictives uniquement.** Aucune donnée personnelle réelle, ni dans le dépôt, ni dans un prompt.
 7. **On ne triche pas avec les tests.** Pas de test supprimé, désactivé ou assoupli. `test/acceptance/` n'est modifié que par un humain, dans une PR relue.
-8. **Agent sous contrôle.** Mode manuel avec Claude Code ; avec Antigravity, préréglage Request Review, qui en est le pendant le plus proche : il soumet les commandes à votre accord, pas les modifications de fichiers du projet (le programme écrit « permissions par défaut », ce qui ne désigne plus le mode manuel depuis que le mode auto est le mode de démarrage ; voir le chapitre 2, section 3.2) ; pas de mode « sans confirmation » sur sa machine personnelle (dans Antigravity, le préréglage Turbo) ; actions destructrices refusées par configuration ; un agent par étudiant, sur sa propre branche.
+8. **Agent sous contrôle.** Mode manuel avec Claude Code ; avec Antigravity, préréglage Request Review, qui en est le pendant le plus proche : il soumet les commandes à votre accord, pas les modifications de fichiers du projet (le programme écrit « permissions par défaut », ce qui ne désigne plus le mode manuel depuis que le mode auto est le mode de démarrage, ni le préréglage « Default » d'Antigravity, qui n'est pas celui du cours : le préréglage du cours est Request Review ; voir le chapitre 2, section 3.2) ; pas de mode « sans confirmation » sur sa machine personnelle (dans Antigravity, le préréglage Turbo) ; actions destructrices refusées par configuration ; un agent par étudiant, sur sa propre branche.
 9. **`AGENTS.md` est maintenu.** Toute règle apprise y est ajoutée, pour les deux agents à la fois.
 10. **Aucune mise en usage réelle sans validation du RSSI.** La règle s'applique dès qu'un outil sort de la formation, même s'il est temporaire.
 

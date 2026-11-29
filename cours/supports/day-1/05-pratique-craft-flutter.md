@@ -885,7 +885,7 @@ Règles :
 
 ### 12.4 Un fichier d'instructions et une vraie barrière
 
-Le **fichier d'instructions**, placé à la racine du projet, est lu au début de chaque session et sert d'instructions permanentes. Dans ce cours, c'est **`AGENTS.md`** : Antigravity le lit tel quel, Claude Code le lit grâce à un `CLAUDE.md` dont la première ligne est `@AGENTS.md` (chapitre 6, section 6.3). La documentation de Claude Code (page « How Claude remembers your project ») précise toutefois que ce fichier est traité comme du **contexte, non comme une configuration appliquée de force**, et celle d'Antigravity décrit de même ses règles comme du texte ajouté au contexte de l'agent : pour bloquer une action quoi que décide l'agent, il faut un contrôle d'un autre ordre (un *hook*, ou une règle de permission). Exemple de contenu minimal d'`AGENTS.md` :
+Le **fichier d'instructions**, placé à la racine du projet, est lu au début de chaque session et sert d'instructions permanentes. Dans ce cours, c'est **`AGENTS.md`** : Claude Code le lit grâce à un `CLAUDE.md` dont la première ligne est `@AGENTS.md` (chapitre 6, section 6.3), Antigravity le lit tel quel. La documentation de Claude Code (page « How Claude remembers your project ») précise toutefois que ce fichier est traité comme du **contexte, non comme une configuration appliquée de force**, et celle d'Antigravity décrit de même ses règles comme du texte ajouté au contexte de l'agent : pour bloquer une action quoi que décide l'agent, il faut un contrôle d'un autre ordre (un *hook*, ou une règle de permission). Exemple de contenu minimal d'`AGENTS.md` :
 
 ```markdown
 # Règles du projet fourmi_langton

@@ -1,4 +1,4 @@
-<!-- source: README.md, glossaires des chapitres, cours/supports/day-3/01-travailler-a-plusieurs.md, cours/supports/day-3/02-premiere-user-story.md, cours/supports/day-3/03-rgpd-applique-au-projet.md, cours/supports/day-3/04-les-donnees.md, cours/supports/day-3/05-fiches-de-seance.md, cours/supports/day-4/01-test-d-acceptation.md, cours/supports/day-4/02-ci-cd-et-publication.md, cours/supports/day-4/03-securite-et-audit-croise.md, cours/supports/day-4/04-ai-act-et-rssi.md, cours/supports/day-4/05-fiches-de-seance.md, cours/supports/day-5/01-geler-et-livrer.md, cours/supports/day-5/02-la-soutenance-d-equipe.md, cours/supports/day-5/03-l-oral-individuel-et-la-note.md, cours/supports/day-5/04-fiches-de-seance.md · synchro: 2026-11-28 -->
+<!-- source: README.md, glossaires des chapitres, cours/supports/day-3/01-travailler-a-plusieurs.md, cours/supports/day-3/02-premiere-user-story.md, cours/supports/day-3/03-rgpd-applique-au-projet.md, cours/supports/day-3/04-les-donnees.md, cours/supports/day-3/05-fiches-de-seance.md, cours/supports/day-4/01-test-d-acceptation.md, cours/supports/day-4/02-ci-cd-et-publication.md, cours/supports/day-4/03-securite-et-audit-croise.md, cours/supports/day-4/04-ai-act-et-rssi.md, cours/supports/day-4/05-fiches-de-seance.md, cours/supports/day-5/01-geler-et-livrer.md, cours/supports/day-5/02-la-soutenance-d-equipe.md, cours/supports/day-5/03-l-oral-individuel-et-la-note.md, cours/supports/day-5/04-fiches-de-seance.md · synchro: 2026-11-29 -->
 
 # Glossaire {#sec-glossaire}
 
@@ -17,10 +17,10 @@ Agent
 :   boucle logicielle où un modèle choisit des actions, les exécute par des outils et lit le résultat, jusqu'à la fin de la tâche. (voir @sec-histoire-ia)
 
 Agent de code
-:   programme piloté par un modèle d'IA qui lit des fichiers, les modifie, lance des commandes et réagit au résultat. (voir @sec-craft-ia)
+:   programme piloté par un modèle d'IA qui lit des fichiers, les modifie, lance des commandes et réagit au résultat ; deux sont pris en charge par ce cours, Claude Code et Antigravity. (voir @sec-craft-ia)
 
 AGENTS.md
-:   fichier d'instructions au format ouvert, lisible par plusieurs outils. (voir @sec-outils-agentiques)
+:   fichier d'instructions au format ouvert, lisible par plusieurs outils ; dans ce cours, fichier de consignes du projet et source unique : Claude Code le lit par `CLAUDE.md`, qui l'importe, Antigravity le lit directement. (voir @sec-outils-agentiques et @sec-configurer-claude-code)
 
 Agile
 :   famille de méthodes de travail par cycles courts, avec retours fréquents du client, formalisée par le Manifeste de 2001. (voir @sec-histoire-craft)
@@ -43,6 +43,9 @@ Anneau
 Annexe III
 :   liste des usages à haut risque de l'AI Act, dont l'éducation et la formation (point 3) et l'emploi et la gestion des travailleurs (point 4). (voir @sec-ai-act-rssi)
 
+Antigravity
+:   application de bureau de Google d'où l'on lance un agent de code et où l'on relit son travail (modifications, plans) ; second outil pris en charge par ce cours, avec Claude Code. C'est elle qu'il faut installer : l'éditeur autonome « Antigravity IDE » est facultatif si l'on a déjà un éditeur comme VS Code. (voir @sec-outils-agentiques)
+
 API REST
 :   moyen pour un programme de répondre à des requêtes envoyées par le réseau (ici le serveur Rust du dépôt). (voir @sec-pratique-craft-flutter)
 
@@ -63,6 +66,12 @@ Arbre de widgets
 
 Artefact
 :   fichier produit par un pipeline (site, rapport, paquet) ; sur GitHub, fichier produit par un contrôle et conservé avec son exécution, par exemple le site construit (`github-pages`). (voir @sec-ci-cd et @sec-ci-publication)
+
+Artefact (Antigravity)
+:   document produit par l'agent (par exemple le plan d'implémentation), que l'on relit, commente et approuve. (voir @sec-outils-agentiques)
+
+Assistant de code
+:   autre nom de l'agent de code dans la présentation de la formation. (voir @sec-programme)
 
 Async / await / Future
 :   mécanisme pour attendre un résultat qui prend du temps (serveur, fichier) sans figer l'application. (voir @sec-guide-flutter)
@@ -185,7 +194,7 @@ Classe / objet
 :   moule regroupant données et actions / exemplaire fabriqué avec ce moule. (voir @sec-guide-flutter)
 
 `CLAUDE.md`
-:   fichier d'instructions du projet, lu par l'agent à chaque session. (voir @sec-configurer-claude-code)
+:   fichier lu par Claude Code à chaque session ; dans ce cours, il se réduit à la ligne `@AGENTS.md`, qui importe le fichier d'instructions commun. (voir @sec-configurer-claude-code)
 
 Clé étrangère
 :   colonne qui contient la clé primaire d'une ligne d'une autre table ; elle matérialise une relation. (voir @sec-donnees)
@@ -245,7 +254,7 @@ Conflit
 :   situation où deux branches ont modifié la même ligne ; git demande de choisir. (voir @sec-git)
 
 Consigne
-:   texte lu par le modèle (prompt, `CLAUDE.md`, skill) ; une demande, pas une garantie. (voir @sec-configurer-claude-code)
+:   texte lu par le modèle (prompt, `AGENTS.md`, skill) ; une demande, pas une garantie. (voir @sec-configurer-claude-code)
 
 Constat
 :   fait observé dans le dépôt audité, avec l'endroit où on l'a vu ; pas une hypothèse. (voir @sec-securite-audit)
@@ -368,7 +377,7 @@ DORA
 :   programme de recherche (désormais rattaché à Google Cloud) sur la performance de livraison logicielle, source de cinq indicateurs. (voir @sec-histoire-craft)
 
 Dossier de rendu
-:   les sept pièces évaluées, que l'équipe livre avec le tag : dépôt à jour, `README` d'installation, `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/fiche_conformite.md` avec la réponse du RSSI, `JOURNAL.md`, et les PR avec leurs sections de suivi. (voir @sec-geler-livrer)
+:   les sept pièces évaluées, que l'équipe livre avec le tag : dépôt à jour, `README` d'installation, `AGENTS.md` (et `CLAUDE.md`, qui l'importe), `docs/ARCHITECTURE.md`, `docs/fiche_conformite.md` avec la réponse du RSSI, `JOURNAL.md`, et les PR avec leurs sections de suivi. (voir @sec-geler-livrer)
 
 DPO
 :   délégué à la protection des données ; il qualifie les questions de données personnelles. (voir @sec-rgpd-projet)
@@ -551,7 +560,7 @@ Hiver de l'IA
 :   période de recul des financements et de l'intérêt après des promesses non tenues. (voir @sec-histoire-ia)
 
 Hook
-:   script que l'outil déclenche automatiquement à un moment précis (par exemple avant une édition). (voir @sec-pratique-craft-flutter)
+:   script que l'agent de code (Claude Code, Antigravity) déclenche automatiquement à un moment précis (par exemple avant une édition). (voir @sec-pratique-craft-flutter)
 
 Hors champ
 :   se dit d'un outil qui n'est pas un système d'IA ; l'AI Act ne s'applique pas, le RGPD si. (voir @sec-ai-act-rssi)
@@ -665,10 +674,10 @@ Minimisation
 :   bibliothèque qui fabrique une fausse pièce dont le test dicte les réponses. (voir @sec-premiere-user-story)
 
 Mode de permission
-:   niveau global d'autonomie (manuel, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`). (voir @sec-outils-agentiques)
+:   niveau global d'autonomie de l'agent ; dans Claude Code : manuel, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions` ; dans Antigravity, c'est le préréglage de permissions. (voir @sec-outils-agentiques)
 
 Mode plan
-:   mode où l'agent explore et propose sans modifier. (voir @sec-configurer-claude-code)
+:   mode où l'agent explore et propose un plan sans rien modifier avant approbation ; on y entre par `/plan` dans Claude Code comme dans Antigravity, qui présente le plan comme un artefact à approuver. (voir @sec-configurer-claude-code)
 
 Modèle à poids ouverts
 :   modèle dont les paramètres sont téléchargeables et exécutables localement, sous licence précisée. (voir @sec-edge-ai)
@@ -725,7 +734,7 @@ Perceptron
 :   premier réseau de neurones artificiel apprenant (Rosenblatt, 1958). (voir @sec-histoire-ia)
 
 Permission
-:   règle `allow`, `ask` ou `deny` qui décide de ce que l'agent peut faire. (voir @sec-configurer-claude-code)
+:   règle qui décide de ce que l'agent peut faire : elle refuse, demande ou autorise (`deny`, `ask`, `allow` dans Claude Code ; Deny, Ask, Allow dans Antigravity). (voir @sec-configurer-claude-code)
 
 Petite PR
 :   PR qui annonce une seule chose, et qui se démontre et se vérifie donc facilement. (voir @sec-travailler-a-plusieurs)
@@ -745,8 +754,8 @@ Plan B de publication (séance 4)
 Plan de secours de la démonstration
 :   ce qui prend le relais de la démonstration en direct en cas de panne, et seulement dans ce cas : la démonstration enregistrée (le « plan B enregistré » du programme) et le jeu de données de secours ; à ne pas confondre avec le plan B de publication. (voir @sec-soutenance-equipe)
 
-Plugin (Claude Code)
-:   paquet installable regroupant skills, sous-agents, hooks et serveurs MCP. (voir @sec-configurer-claude-code)
+Plugin (agent de code)
+:   paquet installable regroupant skills, sous-agents, hooks et serveurs MCP, dans Claude Code comme dans Antigravity. (voir @sec-configurer-claude-code)
 
 Plugin (Flutter)
 :   paquet qui relie Flutter au code natif d'un système. (voir @sec-edge-ai)
@@ -765,6 +774,9 @@ PRAGMA
 
 Pré-entraînement
 :   phase d'apprentissage sur un énorme corpus de texte, par prédiction du token suivant. (voir @sec-histoire-ia)
+
+Préréglage de permissions (*Permission Preset*)
+:   dans Antigravity, niveau global d'autonomie de l'agent, réglé par poste (« Request Review », « Default », « Auto », « Turbo ») ; l'équivalent du mode de permission de Claude Code. (voir @sec-outils-agentiques et @sec-configurer-claude-code)
 
 Production
 :   l'environnement réel, utilisé par de vrais utilisateurs. (voir @sec-configurer-claude-code)
@@ -786,6 +798,9 @@ Push direct
 
 Quantification
 :   réduction de la précision des paramètres pour économiser mémoire et calcul. (voir @sec-edge-ai)
+
+Quota
+:   volume d'usage autorisé par période ; l'offre gratuite d'Antigravity a un quota hebdomadaire. (voir @sec-outils-agentiques)
 
 RAG
 :   génération augmentée par recherche dans vos propres documents. (voir @sec-edge-ai)

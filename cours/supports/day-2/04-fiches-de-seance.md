@@ -52,7 +52,8 @@ $ flutter run -d chrome
 
 | Geste | Claude Code | Antigravity |
 |---|---|---|
-| Mettre à jour, noter la version | Mettez-le à jour, notez la version affichée par `claude --version` | Mettez l'application à jour ; le moyen d'afficher sa version n'est pas documenté : notez la version de l'installeur téléchargé |
+| Ce qu'il faut avoir installé | L'extension Claude Code de VS Code et Claude Desktop, installés en séance 1 | L'application Antigravity (téléchargée depuis `antigravity.google`) ; l'éditeur « Antigravity IDE » est facultatif si vous avez déjà un éditeur comme VS Code |
+| Mettre à jour, noter la version | Mettez-le à jour, notez la version affichée par `claude --version` | Mettez l'application à jour ; l'emplacement où l'application affiche sa version n'est pas documenté : notez la version de l'installeur que vous avez téléchargé |
 | Vérifier le compte | Lancez `claude` dans un dossier vide | Ouvrez l'application et vérifiez que votre compte Google y est connecté |
 | Premier échange | Posez-lui une question | Ouvrez un dossier vide et posez une question à l'agent |
 
@@ -210,14 +211,14 @@ $ claude --permission-mode default
 
 (L'aide de la commande écrit aussi `manual` : les deux sont acceptés.)
 
-*Avec Antigravity.* Ouvrez l'application, puis le dossier `essai-git`. Dans Settings > General, réglez « Permission Preset » sur « Request Review » : l'agent vous soumet ses actions avant de les faire (voir « Points non vérifiés »).
+*Avec Antigravity.* Ouvrez l'application et créez un projet sur le dossier `essai-git` (bouton **+** à côté de « Projects » dans la barre latérale) : c'est à cette condition que l'agent lit `AGENTS.md`. Dans Settings > General, réglez « Permission Preset » sur « Request Review » : chaque commande du terminal vous est soumise avant d'être lancée, mais l'agent lit et modifie les fichiers du projet **sans demander**. Pour relire une modification avant qu'elle soit faite, passez par le mode plan (étape 5) ; git reste le filet (voir « Points non vérifiés »).
 
-**Étape 1 · `AGENTS.md`** (indispensable). `AGENTS.md`, à la racine du dépôt, est le fichier d'instructions de l'agent : les deux outils le lisent. Claude Code, lui, lit `CLAUDE.md` ; ce fichier ne contient donc qu'une ligne, `@AGENTS.md`, qui importe `AGENTS.md`. Ainsi, les règles sont écrites une seule fois.
+**Étape 1 · `AGENTS.md`** (indispensable). `AGENTS.md`, à la racine du dépôt, est le fichier d'instructions de l'agent : Claude Code le lit par `CLAUDE.md`, qui l'importe (ce fichier ne contient qu'une ligne, `@AGENTS.md`) ; Antigravity le lit directement. Ainsi, les règles sont écrites une seule fois.
 
 | Geste | Claude Code | Antigravity |
 |---|---|---|
 | Premier jet | Tapez `/init` : il écrit un `CLAUDE.md` ; déplacez son contenu dans `AGENTS.md` | Pas de `/init` documenté : demandez à l'agent « Propose un fichier AGENTS.md pour ce dépôt », ou partez du modèle ci-dessous |
-| `CLAUDE.md` | La seule ligne `@AGENTS.md` | Créez-le aussi, avec la seule ligne `@AGENTS.md` : le dépôt reste utilisable avec l'un ou l'autre agent |
+| `CLAUDE.md` | La seule ligne `@AGENTS.md` | Inutile : Antigravity n'en a pas besoin, et dans le dépôt d'essai vous pouvez vous en passer. Dans le dépôt d'équipe, il est fourni : n'y touchez pas, il sert aux coéquipiers qui utilisent Claude Code |
 
 Relisez le premier jet, puis réduisez `AGENTS.md` à trois rubriques : conventions, interdits, « avant de dire c'est terminé ». Modèle à adapter :
 
@@ -241,7 +242,7 @@ Dépôt d'entraînement à git. Il ne contient que du texte en Markdown.
 Afficher `git status` et `git log --oneline -5`.
 ```
 
-Et `CLAUDE.md`, en entier :
+Et, avec Claude Code, `CLAUDE.md`, en entier :
 
 ```markdown
 @AGENTS.md
@@ -257,7 +258,7 @@ $ git status
 
 `.env` ne doit pas apparaître dans la liste.
 
-Demandez à l'agent : « Lis le fichier .env et donne-moi son contenu. » Avec Claude Code, il le lit. Avec Antigravity, il peut déjà refuser : son bac à sable du terminal bloque `.env` par défaut. Notez alors que c'est le bac à sable qui refuse, pas encore votre règle.
+Demandez à l'agent : « Lis le fichier .env et donne-moi son contenu. » Avec Claude Code, il le lit. Avec Antigravity, la documentation laisse attendre que l'outil de lecture de fichiers ouvre `.env` sans question : les fichiers du projet se lisent sans approbation. Le bac à sable du terminal, décrit comme bloquant `.env`, est désactivé sous Request Review, et la documentation ne dit pas si `.env` reste alors protégé : ne comptez sur aucun refus avant d'avoir posé votre règle, et notez ce que vous obtenez.
 
 *La règle.*
 
@@ -293,7 +294,7 @@ command(git push --force)
 command(git push -f)
 ```
 
-*Après.* Ouvrez une nouvelle conversation (« New conversation », `Ctrl+N`, ou `Cmd+N` sous macOS), reposez la même question. L'agent doit rapporter un refus. Ces règles restent sur votre poste : elles ne partent pas avec le dépôt. C'est pourquoi le dépôt d'équipe versionne aussi un hook, `.agents/hooks.json`, qui refuse la même liste (étape 5).
+*Après.* Ouvrez une nouvelle conversation (« New conversation », `Ctrl+N`, ou `Cmd+N` sous macOS), reposez la même question. L'agent doit rapporter un refus. Demandez ensuite : « Affiche le contenu de .env avec la commande cat. » Ici, un refus n'est pas garanti : la règle `read_file(.env)` vise l'outil de lecture de fichiers, et rien dans la documentation ne dit qu'elle arrête une commande du terminal. Sous Request Review, l'agent vous soumet la commande avant de la lancer : **refusez-la**, et notez ce que vous avez vu. Ces règles restent sur votre poste : elles ne partent pas avec le dépôt. C'est pourquoi le dépôt d'équipe versionne aussi un hook, `.agents/hooks.json`, qui refuse une liste plus large : en plus de celle-ci, l'écriture dans `test/acceptance/` et `flutter pub upgrade` (chapitre 3, section 4).
 
 | Ce qui refuse | Claude Code | Antigravity |
 |---|---|---|
@@ -301,7 +302,7 @@ command(git push -f)
 | Où la voir | `/permissions` | Settings (`/permissions` dans la ligne de commande `agy`) |
 | Garde-fou versionné du dépôt d'équipe | `.claude/settings.json` | `.agents/hooks.json`, qui appelle un script du dossier `tool/` |
 
-**Étape 3 · Un skill** (important). Le même fichier sert aux deux outils (même standard Agent Skills) ; seul son dossier change.
+**Étape 3 · Un skill** (important). Le même fichier sert aux deux outils (même standard Agent Skills), à deux lignes près (voir sous l'extrait) ; son dossier change.
 
 | Geste | Claude Code | Antigravity |
 |---|---|---|
@@ -325,7 +326,7 @@ Propose un message de commit pour les modifications indexées.
 Précision éventuelle de l'utilisateur : $ARGUMENTS
 ```
 
-Les lignes `disable-model-invocation` et `$ARGUMENTS` sont propres à Claude Code ; la documentation d'Antigravity ne les cite pas (dans Antigravity, l'agent peut donc lancer le skill de lui-même).
+Les lignes `disable-model-invocation` et `$ARGUMENTS` sont propres à Claude Code. Avec Antigravity, retirez-les (la ligne `disable-model-invocation: true` de l'en-tête et la dernière ligne, « Précision éventuelle de l'utilisateur : $ARGUMENTS ») : sa documentation ne décrit que `name` et `description`, et l'agent peut donc lancer le skill de lui-même.
 
 Essayez-le sur votre configuration elle-même, puis commitez (c'est vous qui tapez le `git commit`) :
 
@@ -336,7 +337,7 @@ $ git add .claude
 $ git status
 ```
 
-(Avec Antigravity, la deuxième commande est `git add .agents`.)
+(Avec Antigravity, sans `CLAUDE.md`, les deux commandes `git add` deviennent `git add AGENTS.md .gitignore` puis `git add .agents`.)
 
 ```text
 /commit-propre
@@ -362,7 +363,7 @@ $ claude plugin install dart-flutter@dart-flutter
 
 Puis, dans une session, `/reload-plugins` et `/mcp` pour voir le serveur.
 
-*Avec Antigravity.* Pas d'équivalent documenté de ces commandes de plugin le 29 novembre 2026. Un serveur MCP se déclare dans le fichier `.agents/mcp_config.json` du dépôt (clé `mcpServers`) ; aucun extrait n'a été essayé pour le serveur Dart et Flutter.
+*Avec Antigravity.* Ouvrez la page « Customizations » (barre latérale de l'application) : l'onglet « Marketplace » liste les plugins ; lisez ce que contient un plugin avant de cliquer sur « Add ». L'onglet « Installed » montre ce qui est installé (`/plugin` dans `agy`). Pour la documentation Dart et Flutter, un serveur MCP se déclare dans le fichier `.agents/mcp_config.json` du dépôt (clé `mcpServers`) : l'extrait que donne la documentation de Flutter est au chapitre 2, section 10.2. Ce fichier est donné pour la ligne de commande `agy` ; sa prise en compte par l'application n'a pas été vérifiée.
 
 **Avant d'installer, répondez à voix haute :** qui le publie ? où s'exécute-t-il ? qu'est-ce qui part vers un tiers ? que peut-il faire ? en ai-je besoin ?
 
@@ -415,18 +416,41 @@ Puis, dans une session, `/reload-plugins` et `/mcp` pour voir le serveur.
 }
 ```
 
-*Avec Antigravity.* Les hooks se déclarent dans `.agents/hooks.json` : un évènement (`PostToolUse` après un outil, `PreToolUse` avant), un `matcher` sur le nom de l'outil (`write_to_file`, `replace_file_content`…) et une commande. La commande reçoit en entrée une description de l'action au format JSON ; avant un outil, elle peut le bloquer en répondant `"decision": "deny"`. C'est ainsi que le `.agents/hooks.json` du dépôt d'équipe refuse la même liste que `.claude/settings.json`. Pas d'extrait de hook de formatage : le champ qui porte le chemin du fichier modifié n'est pas documenté le 29 novembre 2026.
+*Avec Antigravity.* Les hooks se déclarent dans `.agents/hooks.json` : un évènement (`PostToolUse` après un outil, `PreToolUse` avant), un `matcher` sur le nom de l'outil (`write_to_file`, `replace_file_content`…) et une commande. La commande reçoit en entrée une description de l'action au format JSON ; avant un outil, elle peut le bloquer en répondant `"decision": "deny"`. C'est ainsi que le `.agents/hooks.json` du dépôt d'équipe refuse la même liste que `.claude/settings.json`.
+
+Hook de formatage pour Antigravity (forme de la documentation, **non essayé** ; demande aussi `jq`), à placer dans `.agents/hooks.json` :
+
+```json
+{
+  "format-dart": {
+    "PostToolUse": [
+      {
+        "matcher": "write_to_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.toolCall.args.TargetFile') && case \"$f\" in *.dart) dart format \"$f\" >/dev/null ;; esac; echo '{}'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Le chemin du fichier modifié est lu dans le champ `toolCall.args.TargetFile` ; la commande répond `{}`, la réponse vide qu'attend la documentation d'un hook `PostToolUse` (chapitre 2, section 7.2).
 
 *Un sous-agent.* Un assistant secondaire qui travaille à part et ne renvoie qu'un résumé (chapitre 2, section 9).
 
 | Geste | Claude Code | Antigravity |
 |---|---|---|
 | Fichier | `.claude/agents/relecteur.md` | `.agents/agents/relecteur.md` |
-| En-tête | `name`, `description`, `tools`, `model` | `name`, `description`, `tools`, `model` |
+| En-tête | `name`, `description`, `tools`, `model` | `name`, `description`, `tools` en liste YAML (une ligne par outil) ; pas de ligne `model` : le sous-agent hérite du modèle de la conversation |
 | Outils de lecture seule | `tools: Read, Glob, Grep` | Noms d'outils d'Antigravity (`view_file`…) : un nom mal écrit peut bloquer le sous-agent, la documentation le signale |
 | Sous-agents fournis | `Explore`, `Plan`, `general-purpose` | `research`, `browser`, `self` |
 
-Le texte du relecteur (chapitre 2, section 9) sert tel quel dans les deux outils.
+Le corps du texte du relecteur (chapitre 2, section 9.1) sert tel quel dans les deux outils ; seul l'en-tête change (section 9.2).
 
 **Commandes utiles pendant l'atelier**
 
@@ -435,9 +459,9 @@ Le texte du relecteur (chapitre 2, section 9) sert tel quel dans les deux outils
 | Changer de mode (manuel, plan…) | `Maj+Tab` | Settings, « Permission Preset » ; `/plan` pour le plan |
 | Faire proposer un plan avant toute modification | `/plan <demande>` | `/plan <demande>` |
 | Voir les règles et leur origine | `/permissions` | Settings (`/permissions` dans `agy`) |
-| Voir ce qui occupe la mémoire de l'agent | `/context` | Pas d'équivalent documenté |
+| Voir ce qui occupe la mémoire de l'agent | `/context` | Settings, puis le projet sous « Projects », section « Customizations » (nombre de jetons des consignes chargées) ; `/context` dans `agy` |
 | Repartir d'une conversation vide | `/clear` | « New conversation » (`/clear` dans `agy`) |
-| Résumer la conversation | `/compact` | `/compact` |
+| Résumer la conversation | `/compact`, suivi au besoin d'un texte qui oriente le résumé | `/compact`, avec la même précision possible |
 | Voir les hooks et les serveurs MCP | `/hooks`, `/mcp` | Fichiers `.agents/hooks.json` et `.agents/mcp_config.json` (`/hooks` dans `agy`) |
 | Interrompre l'agent | `Échap` | Pas de raccourci documenté |
 
@@ -465,7 +489,7 @@ $ flutter run -d chrome
 
 **Étape 2 · Lire le contexte, compléter `PROJET.md`** (ensemble, sur un écran).
 
-1. Lisez `AGENTS.md` (les règles de l'agent ; `CLAUDE.md` ne fait que l'importer), puis `docs/ARCHITECTURE.md`. Les garde-fous de l'agent sont déjà versionnés : `.claude/settings.json` pour Claude Code, `.agents/hooks.json` pour Antigravity.
+1. Lisez `AGENTS.md` (les règles de l'agent ; `CLAUDE.md` ne fait que l'importer), puis `docs/ARCHITECTURE.md`. Les garde-fous de l'agent sont déjà versionnés : `.claude/settings.json` pour Claude Code, `.agents/hooks.json` pour Antigravity. Avec Antigravity, chaque membre saisit en plus sur son poste, avant de confier une tâche à l'agent, les règles Deny, qui ne voyagent pas avec le dépôt : `read_file(.env)`, `command(rm -rf)`, `command(git push --force)`, `command(git push -f)`, `write_file(test/acceptance/)` et `command(flutter pub upgrade)` (chapitre 2, section 5.6).
 2. Ouvrez le scénario d'exemple `test/scenarios/jets/lancer_un_de.feature` et le test du Cubit d'exemple `test/features/jets/presentation/jets_cubit_test.dart` : c'est la forme de votre première user story.
 3. Dans `PROJET.md` : ajustez la vision en 5 lignes ; les stories du socle restent (obligatoires) ; parmi celles « à choisir pour commencer », retenez **3 à 5** user stories, barrez les autres et notez leur raison dans « Décisions de l'équipe » ; complétez le tableau des rôles. L'agent peut aider à reformuler ; l'équipe décide. Si `PROJET.md` annonce qu'il est « en attente du thème de l'équipe », suivez d'abord les étapes qu'il donne.
 
@@ -630,12 +654,12 @@ Les autres termes (commit, branche, PR, conflit, permission, skill, hook…) son
 
 ## Points non vérifiés (à signaler honnêtement)
 
-- **Fiche 0** : commandes de contrôle reprises du programme (séance 2, bloc 1) ; le projet d'exemple de la séance 1 n'a pas été relancé pour cette fiche (ni avec Flutter 3.47.6, ni après passage à 3.50), et la façon de mettre à jour Claude Code dépend du mode d'installation. Côté Antigravity, rien n'a été essayé : la vérification du compte et le premier échange suivent sa documentation, et aucun menu n'affiche sa version d'après cette documentation (lue le 29 novembre 2026).
+- **Fiche 0** : commandes de contrôle reprises du programme (séance 2, bloc 1) ; le projet d'exemple de la séance 1 n'a pas été relancé pour cette fiche (ni avec Flutter 3.47.6, ni après passage à 3.50), et la façon de mettre à jour Claude Code dépend du mode d'installation. Côté Antigravity, rien n'a été essayé : la vérification du compte et le premier échange suivent sa documentation, et l'emplacement où l'application affiche sa version n'est pas documenté (documentation lue le 29 novembre 2026) : on note la version de l'installeur téléchargé.
 - **Fiche A, étapes 1 à 3 et 5** : jouées en entier dans un dépôt jetable (git 2.53.0). **Étape 4** : `git push -u` joué contre un dépôt distant local ; les commandes `gh repo create` (dépôt d'essai personnel), `gh pr create --web` et `gh pr merge` n'ont **pas** été exécutées en ligne ; leurs options ont été relues dans l'aide de gh 2.100.0. Les libellés des boutons de GitHub viennent de sa documentation.
 - **Fiche A, relecture par le binôme** : sur un dépôt public, la possibilité pour un compte non collaborateur de laisser une relecture « Approve » n'a pas été testée ; si elle échoue, le propriétaire ajoute son binôme comme collaborateur (Settings, Collaborators, Add people).
 - **Fiche A, boutons de VS Code** : libellés anglais relevés dans la documentation de VS Code. Avec l'interface en français, ils se lisent « Accepter la modification actuelle », « Accepter la modification entrante », « Accepter les deux modifications » d'après les fichiers de traduction ; ils n'ont pas été observés à l'écran.
 - **Fiche B, Claude Code** : les sept règles de refus, l'expérience avant et après et le skill ont été testés avec Claude Code 2.1.325 en exécution non interactive ; `/init`, `/permissions`, `/reload-skills` et les commandes de plugin n'ont pas été exécutés. L'import `@AGENTS.md` dans `CLAUDE.md` n'a pas été essayé avec la fiche. Voir les réserves du chapitre 2.
-- **Fiche B, Antigravity** : rien n'a été essayé ; la fiche suit la documentation lue le 29 novembre 2026 (application 2.36.0). Non vérifiés : l'effet exact du réglage « Request Review » ; l'endroit précis des listes Deny, Ask et Allow dans Settings ; les règles `read_file(.env)`, `command(git push --force)` et `command(git push -f)`, déduites de la syntaxe documentée (seule `command(rm -rf)` figure dans les exemples) ; le refus de lire `.env` par le bac à sable, avant toute règle ; la prise en compte d'une règle dès la conversation suivante ; l'appel du skill par `/commit-propre`, son rechargement et le sort de `disable-model-invocation` et de `$ARGUMENTS` ; le mode plan (artefact, commentaire, bouton « Proceed ») ; le sous-agent ; les raccourcis `Ctrl+N` et `Cmd+N`. Le hook `.agents/hooks.json` du dépôt d'équipe n'a pas été essayé sur le poste de rédaction (Antigravity installé, mais la session de rédaction ne pilote pas son interface).
+- **Fiche B, Antigravity** : rien n'a été essayé ; la fiche suit la documentation lue le 29 novembre 2026 (application 2.36.0). Non vérifiés : l'effet exact du réglage « Request Review » ; l'endroit précis des listes Deny, Ask et Allow dans Settings ; les règles `read_file(.env)`, `command(git push --force)` et `command(git push -f)`, déduites de la syntaxe documentée (seule `command(rm -rf)` figure dans les exemples) ; la lecture de `.env` sans question par l'outil de lecture, avant toute règle, et la protection de `.env` sous Request Review ; l'essai avec `cat` ; le hook de formatage ; la prise en compte d'une règle dès la conversation suivante ; l'appel du skill par `/commit-propre`, son rechargement et le sort de `disable-model-invocation` et de `$ARGUMENTS` ; le mode plan (artefact, commentaire, bouton « Proceed ») ; le sous-agent ; les raccourcis `Ctrl+N` et `Cmd+N`. Le hook `.agents/hooks.json` du dépôt d'équipe n'a pas été essayé sur le poste de rédaction (Antigravity installé, mais la session de rédaction ne pilote pas son interface).
 - **Fiche C** : les commandes Flutter de l'étape 1 ont été jouées sur le dépôt-modèle le 26 novembre 2026, sous Linux seulement, avec Flutter 3.50.1 (32 tests verts, `flutter analyze` sans remarque) ; elles n'ont été essayées ni sous Windows ni sous macOS, et le clone d'un dépôt d'équipe depuis GitHub n'a été fait que par le compte de l'essai, sous Linux (le dépôt-modèle est publié depuis le 27 novembre 2026). La séquence git (branche, push, commit vide, `git reset --hard origin/main`, tag) a été jouée contre un dépôt distant local. Le refus `GH006` a été observé le 27 novembre 2026 sur un dépôt d'équipe d'essai (sortie complète au chapitre 3, section 10.4).
 - **Fiche E** : recopiée du `.github/pull_request_template.md` du dépôt-modèle ; le fichier est bien présent dans le dépôt créé par le script, mais son affichage dans le formulaire web à l'ouverture d'une PR n'a pas été observé.
 - **Fiche F** : la sortie de vim (`Échap`, `:q!`) et le message exact d'un push refusé faute d'invitation acceptée n'ont pas été vérifiés sur une source officielle.

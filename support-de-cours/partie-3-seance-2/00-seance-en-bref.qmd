@@ -71,7 +71,7 @@ Une consigne (dans le prompt ou dans `AGENTS.md`) est une **demande** : le modè
 
 Les briques de configuration sont les mêmes dans les deux outils pris en charge, Claude Code et Antigravity :
 
-- `AGENTS.md`, ce que l'agent doit savoir du projet (court) ; Antigravity le lit directement, Claude Code par un `CLAUDE.md` d'une ligne qui l'importe ;
+- `AGENTS.md`, ce que l'agent doit savoir du projet (court) ; Claude Code le lit par un `CLAUDE.md` d'une ligne qui l'importe, Antigravity directement ;
 - les permissions, avec trois listes (refuser, demander, autoriser), le refus l'emportant toujours ;
 - le mode plan, où l'agent propose avant de modifier ;
 - les hooks, des commandes lancées à coup sûr ;

@@ -7,7 +7,7 @@
 - Un **agent de code** est un modèle de langage entouré d'un **harnais** : des outils (lire, modifier, exécuter), une gestion de la mémoire de travail et des règles d'accès. Le cours prend en charge deux harnais : **Claude Code** (dans VS Code ou le terminal, avec Claude Desktop, son interface graphique qui utilise le même moteur) et **Antigravity** (Google). Les notions sont les mêmes ; seuls les gestes et les fichiers changent.
 - L'agent travaille en **boucle** : rassembler du contexte, agir, vérifier, recommencer. Vous pouvez l'interrompre à tout moment, et c'est à vous de lui donner un moyen de vérifier (un test, une compilation).
 - Le **contexte** (tout ce que le modèle a sous les yeux) est limité et payant. Plus il grossit, plus le travail coûte cher et, selon la documentation officielle, plus la qualité baisse. La plupart des bonnes pratiques découlent de cette contrainte.
-- Un **fichier d'instructions** est lu à chaque session. Dans ce cours, la source unique est **`AGENTS.md`** : Antigravity le lit tel quel, Claude Code le lit grâce à un `CLAUDE.md` qui l'importe. Il doit être court, concret et vérifiable. Une consigne écrite dedans reste **une demande**, pas une garantie.
+- Un **fichier d'instructions** est lu à chaque session. Dans ce cours, la source unique est **`AGENTS.md`** : Claude Code le lit grâce à un `CLAUDE.md` qui l'importe, Antigravity le lit tel quel. Il doit être court, concret et vérifiable. Une consigne écrite dedans reste **une demande**, pas une garantie.
 - Ce qui doit être garanti se configure : les **permissions** et les **hooks** sont appliqués par l'outil, pas par le modèle. Claude Code range ses refus dans un fichier du dépôt ; Antigravity règle ses permissions par poste et, pour les refus, seul son fichier de hooks se versionne.
 - **MCP**, **skills**, **sous-agents** et **hooks** ont chacun un coût de contexte et un usage propres. Économiser des jetons, c'est : bon modèle et bon effort, contexte vidé entre deux tâches, travail découpé, demandes cadrées, **cache de prompt** respecté.
 - Côté sécurité : aucun secret ni donnée personnelle dans une conversation ou un dépôt, méfiance envers tout contenu externe (injection de prompt), confirmation manuelle tant que le harnais n'est pas en place.
@@ -18,7 +18,7 @@
 
 Vous allez construire un logiciel avec un agent de code. Sans méthode, il est coûteux, imprévisible et parfois dangereux ; avec méthode, c'est un collaborateur rapide dont vous contrôlez le travail. La différence tient rarement au talent du modèle : elle tient à ce que vous mettez autour (instructions, droits, tests) et à la gestion de sa mémoire de travail.
 
-Chaque notion est introduite par une analogie. Les commandes ont été relues dans la documentation officielle (voir « Sources ») et le code d'exemple exécuté quand l'outil existait sur le poste de rédaction (voir « Points non vérifiés »). Les noms de modèles, modes par défaut et limites changent vite : le chapitre indique les versions concernées. Vérifiez la version de votre outil (`claude --version` ; pour Antigravity, comparez avec la page « Changelog » de la documentation, le menu qui affiche la version dans l'application n'étant pas documenté) et relisez la documentation quand l'outil se comporte autrement.
+Chaque notion est introduite par une analogie. Les commandes ont été relues dans la documentation officielle (voir « Sources ») et le code d'exemple exécuté quand l'outil existait sur le poste de rédaction (voir « Points non vérifiés »). Les noms de modèles, modes par défaut et limites changent vite : le chapitre indique les versions concernées. Vérifiez la version de votre outil (`claude --version` ; pour Antigravity, l'emplacement où l'application affiche sa version n'est pas documenté : notez la version de l'installeur que vous avez téléchargé) et relisez la documentation quand l'outil se comporte autrement.
 
 Dans la suite, « l'agent » désigne l'un ou l'autre outil. Un outil n'est nommé que là où le geste diffère : un tableau « Geste | Claude Code | Antigravity » pour un geste court, deux blocs « Avec Claude Code » puis « Avec Antigravity » pour un geste long.
 
@@ -32,7 +32,7 @@ Dans la suite, « l'agent » désigne l'un ou l'autre outil. Un outil n'est nomm
 
 L'application **Claude Desktop** a trois onglets (Chat, Cowork, **Code**) ; seul le dernier nous concerne. Selon la documentation, elle « exécute le même moteur » que la ligne de commande, et les deux peuvent tourner en même temps sur le même projet. Ils partagent leur configuration et la mémoire de projet via les `CLAUDE.md`, et Desktop lit les mêmes fichiers de réglages que la ligne de commande. Choix : Desktop pour gérer des sessions parallèles ou relire visuellement les modifications ; ligne de commande pour les scripts (le mode non interactif `claude -p` n'existe pas dans Desktop). Desktop existe pour macOS, Windows et, **en bêta**, Linux (`.deb`). L'accès (compte ou crédit nominatif, plafond de dépense) est fourni par l'enseignant : ne le partagez jamais.
 
-**Avec Antigravity.** Antigravity (Google) est une application de bureau, téléchargée depuis `antigravity.google`, qui réunit un éditeur et un agent de code : on confie une tâche à l'agent dans une **conversation**, il lit, modifie et exécute dans le dossier du projet, et produit des **artefacts** (par exemple un plan d'implémentation) que l'on relit et commente avant de le laisser continuer. Une ligne de commande, `agy`, existe aussi ; ce cours utilise l'application et ne cite `agy` que là où elle a l'équivalent exact d'une commande `claude`. `agy` est facultatif : si vous travaillez dans l'application, ignorez les mentions de `agy`. Selon la documentation, l'application existe pour macOS 13 ou plus, Windows 10 et 11, et Linux (glibc 2.28 ou plus). Elle demande un **compte Google personnel** : 18 ans au moins, France prise en charge ; un compte géré par une organisation (par exemple un compte d'établissement) n'est pas un compte personnel. L'offre gratuite a un quota hebdomadaire dont la documentation ne donne pas le chiffre (section 11.1). Le compte et l'offre à utiliser pour le cours : à confirmer par l'enseignant.
+**Avec Antigravity.** Antigravity (Google) est une application de bureau, téléchargée depuis `antigravity.google`, d'où l'on lance, suit et relit le travail d'agents de code (la documentation la nomme « Antigravity App ») : on confie une tâche à l'agent dans une **conversation**, il lit, modifie et exécute dans le dossier du projet, et produit des **artefacts** (par exemple un plan d'implémentation) que l'on relit et commente avant de le laisser continuer. La documentation ne dit pas que cette application contient un éditeur de code : vous gardez VS Code pour lire ou modifier un fichier vous-même. C'est cette application qu'il faut installer. L'éditeur autonome « Antigravity IDE » est facultatif si vous avez déjà un éditeur comme VS Code ; ce cours ne le décrit pas. Une ligne de commande, `agy`, existe aussi ; ce cours utilise l'application et ne cite `agy` que là où elle a l'équivalent exact d'une commande `claude`. `agy` est facultatif : si vous travaillez dans l'application, ignorez les mentions de `agy`. Selon la documentation, l'application existe pour macOS 13 ou plus, Windows 10 et 11, et Linux (glibc 2.28 ou plus). Elle demande un **compte Google personnel** : 18 ans au moins, France prise en charge ; un compte géré par une organisation (par exemple un compte d'établissement) n'est pas un compte personnel. L'offre gratuite a un quota hebdomadaire dont la documentation ne donne pas le chiffre (section 11.1). Le compte et l'offre à utiliser pour le cours : à confirmer par l'enseignant.
 
 | | Claude Code | Antigravity |
 |---|---|---|
@@ -108,14 +108,14 @@ Le modèle ne retient rien d'une requête à l'autre. À chaque message, l'agent
 
 La page « Best practices » de Claude Code pose le principe : la fenêtre « se remplit vite, et les performances se dégradent à mesure qu'elle se remplit » ; c'est « la ressource la plus importante à gérer ». L'agent peut oublier des consignes anciennes et se tromper davantage (*context rot*). Les supports de l'enseignant l'illustrent par des recherches de 2025 non relues ici.
 
-Au lancement, Claude Code place dans le contexte : l'instruction système, des extraits de la mémoire automatique (6.5), l'environnement (dossier, système, état de git), les **noms** des serveurs MCP, les descriptions d'une ligne des skills et vos `CLAUDE.md` (donc `AGENTS.md`, qu'ils importent). Pour vos mesures, tapez `/context` (la simulation « Explore the context window » n'utilise que des chiffres représentatifs). Antigravity y place `AGENTS.md`, le contenu complet des règles `always_on` et le chemin et la description des règles `model_decision` (page « Rules », section 6.3) ; `/context` ouvre un panneau de consommation dans `agy`, et aucun indicateur n'est décrit pour l'application.
+Au lancement, Claude Code place dans le contexte : l'instruction système, des extraits de la mémoire automatique (6.5), l'environnement (dossier, système, état de git), les **noms** des serveurs MCP, les descriptions d'une ligne des skills et vos `CLAUDE.md` (donc `AGENTS.md`, qu'ils importent). Pour vos mesures, tapez `/context` (la simulation « Explore the context window » n'utilise que des chiffres représentatifs). Antigravity y place `AGENTS.md`, le contenu complet des règles `always_on` et le chemin et la description des règles `model_decision` (page « Rules », section 6.3) ; `/context` ouvre un panneau de consommation dans `agy` ; dans l'application, aucun indicateur de la conversation n'est décrit, mais le nombre de jetons des consignes chargées se lit par projet (6.1).
 
 ### 5.2 Les commandes
 
 | Geste | Claude Code | Antigravity |
 |---|---|---|
 | Repartir d'une conversation vide, en changeant de tâche | `/clear` (l'ancienne reste accessible via `/resume`) | « New Conversation » dans l'application ; `/clear` (alias `/new`) dans `agy` |
-| Résumer la conversation | `/compact [consigne]`, par exemple `/compact concentrez-vous sur la correction du bogue` | `/compact` ; aussi une compaction automatique près de la limite |
+| Résumer la conversation | `/compact [consigne]`, par exemple `/compact concentrez-vous sur la correction du bogue` | `/compact [consigne]`, dans l'application comme dans `agy` ; aussi une compaction automatique près de la limite |
 | Voir la consommation du contexte | `/context` | `/context` dans `agy` ; pas d'indicateur documenté dans l'application |
 | Régler le seuil de compaction automatique | `/autocompact 500k` | pas de réglage documenté |
 | Revenir à un point antérieur | `/rewind` (conversation ou code, ou résumé à partir d'un message) | `/rewind` (alias `/undo`) dans `agy` ; non décrit pour l'application |
@@ -123,7 +123,7 @@ Au lancement, Claude Code place dans le contexte : l'instruction système, des e
 
 *Sources : « Commands » et « Best practices » (Claude Code) ; « Compact », « Conversations » et « CLI reference » (Antigravity).*
 
-Quand le contexte approche de la limite, Claude Code efface d'abord les anciennes sorties d'outils, puis résume : vos demandes et les extraits de code importants sont conservés, mais « des instructions détaillées données tôt peuvent être perdues ». **Ce qui doit survivre s'écrit dans un fichier.** Après `/compact`, selon la documentation : le `CLAUDE.md` racine et la mémoire automatique sont relus depuis le disque ; les `CLAUDE.md` de sous-dossiers et les règles à `paths:` se rechargent à la demande ; jusqu'à cinq fichiers récents sont relus ; les skills invoqués sont réinjectés (plafond de 5 000 jetons par skill, 25 000 au total) ; une instruction donnée **seulement en conversation** est résumée, donc possiblement perdue. La documentation d'Antigravity ne détaille pas ce qui est relu après une compaction : la même prudence s'impose. Dans Claude Code, on oriente le résumé avec une section du fichier d'instructions (exemple de « Manage costs ») ; cette section étant propre à Claude Code, elle va dans `CLAUDE.md`, après la ligne `@AGENTS.md` (6.3), et n'a pas d'équivalent documenté dans Antigravity :
+Quand le contexte approche de la limite, Claude Code efface d'abord les anciennes sorties d'outils, puis résume : vos demandes et les extraits de code importants sont conservés, mais « des instructions détaillées données tôt peuvent être perdues ». **Ce qui doit survivre s'écrit dans un fichier.** Après `/compact`, selon la documentation : le `CLAUDE.md` racine et la mémoire automatique sont relus depuis le disque ; les `CLAUDE.md` de sous-dossiers et les règles à `paths:` se rechargent à la demande ; jusqu'à cinq fichiers récents sont relus ; les skills invoqués sont réinjectés (plafond de 5 000 jetons par skill, 25 000 au total) ; une instruction donnée **seulement en conversation** est résumée, donc possiblement perdue. La documentation d'Antigravity ne détaille pas ce qui est relu après une compaction : la même prudence s'impose. Dans les deux outils, le texte qui suit `/compact` oriente le résumé (tableau ci-dessus). Claude Code accepte en plus une consigne permanente, dans une section du fichier d'instructions (exemple de « Manage costs ») ; cette section étant propre à Claude Code, elle va dans `CLAUDE.md`, après la ligne `@AGENTS.md` (6.3), et n'a pas d'équivalent documenté dans Antigravity :
 
 ```markdown
 # Compact instructions
@@ -147,7 +147,7 @@ Un **sous-agent** travaille dans **sa propre fenêtre de contexte** et ne renvoi
 
 ### 6.1 AGENTS.md, source unique, lu par les deux outils
 
-Le **fichier d'instructions** est un fichier **Markdown** (format où `#` marque un titre et `-` une puce) lu au début de chaque session. Dans ce cours, la source unique est **`AGENTS.md`**, à la racine du dépôt : Antigravity le lit nativement ; Claude Code le lit parce que le `CLAUDE.md` du dépôt l'importe (6.3). Vous n'écrivez donc vos règles qu'à un seul endroit.
+Le **fichier d'instructions** est un fichier **Markdown** (format où `#` marque un titre et `-` une puce) lu au début de chaque session. Dans ce cours, la source unique est **`AGENTS.md`**, à la racine du dépôt : Claude Code le lit parce que le `CLAUDE.md` du dépôt l'importe (6.3) ; Antigravity le lit nativement. Vous n'écrivez donc vos règles qu'à un seul endroit.
 
 Ce fichier reste du **contexte**. La documentation de Claude Code précise que `CLAUDE.md` est livré au modèle **comme un message**, après l'instruction système, et traité « comme du contexte, pas comme une configuration imposée » ; celle d'Antigravity décrit ses règles comme du texte injecté dans le contexte de l'agent. Pour imposer ou interdire de façon sûre, utilisez une permission ou un hook (7 et 8.3).
 
@@ -156,7 +156,7 @@ Ce fichier reste du **contexte**. La documentation de Claude Code précise que `
 | Fichiers lus pour le projet | `./CLAUDE.md` ou `./.claude/CLAUDE.md`, partagés via git ; `./CLAUDE.local.md`, personnel, à mettre dans `.gitignore` | `AGENTS.md` ou `GEMINI.md`, à la racine ou dans `.agents/`, plus `.agents/rules/*.md` |
 | Portée | dossier courant et parents **concaténés**, sous-dossiers chargés **à la demande** | dossier de lancement et parents jusqu'à la racine du dépôt ; les sous-dossiers ne sont pas chargés ; tout est **cumulé**, sans priorité |
 | Fichiers personnels | `~/.claude/CLAUDE.md` ; organisation : `/etc/claude-code/CLAUDE.md` (Linux), `/Library/Application Support/ClaudeCode/CLAUDE.md` (macOS) | `~/.gemini/AGENTS.md` ou `~/.gemini/GEMINI.md`, règles dans `~/.gemini/config/rules/` |
-| Voir ce qui est chargé | `/context` (liste « Memory files ») ou `/memory` | pas de commande documentée |
+| Voir ce qui est chargé | `/context` (liste « Memory files ») ou `/memory` | vue d'ensemble : page « Customizations » de la barre latérale, onglet « Installed », section « Skills & Rules » ; par projet : Settings, puis le projet sous Projects, section « Customizations » (nombre de jetons, listes Skills, Rules, Plugins, Custom Agents) |
 | Premier jet | `/init` génère un `CLAUDE.md` ; s'il existe déjà, elle propose des améliorations | pas de `/init` documenté ; `/learn` propose, après relecture, des règles ou des skills tirés d'une session |
 
 *Sources : « How Claude remembers your project » (Claude Code) ; « Rules » et « Learn » (Antigravity).*
@@ -265,7 +265,7 @@ Le plan se demande différemment selon l'outil :
 
 | Geste | Claude Code | Antigravity |
 |---|---|---|
-| Demander un plan avant tout changement | `Maj+Tab` jusqu'à `plan mode on`, ou `claude --permission-mode plan` | `/plan <objectif>` ; dans `agy`, `Maj+Tab` jusqu'au mode `plan`, ou `agy --mode=plan` |
+| Demander un plan avant tout changement | `/plan`, `Maj+Tab` jusqu'à `plan mode on`, ou `claude --permission-mode plan` | `/plan <objectif>` ; dans `agy`, `Maj+Tab` jusqu'au mode `plan`, ou `agy --mode=plan` |
 | Relire et corriger le plan | répondre dans la conversation avant d'approuver | l'agent produit un artefact « Implementation Plan » : commentaires en ligne sur le texte ou sur une étape |
 | Approuver | accepter le plan proposé | bouton « Proceed » sur la carte du plan |
 | Régler la relecture des plans | pas de réglage équivalent | « Plan Review Policy » (Settings > General) : « Always Ask » ou « Always Proceed » ; même avec « Always Proceed », un `/plan` attend votre accord |
@@ -304,13 +304,14 @@ Les règles `allow` d'un dépôt ne sont appliquées qu'**après** votre accepta
 
 **Avec Antigravity.** Les trois listes s'appellent **Deny**, **Ask** et **Allow** et se règlent dans les réglages de l'application (Settings > General, puis Settings > Projects pour un projet) ; dans `agy`, `/permissions` ouvre un gestionnaire où la touche A ajoute une règle. Chaque règle s'écrit `action(cible)`, avec sept actions : `command` (commande du terminal), `read_file`, `write_file`, `read_url`, `execute_url`, `download_url` et `mcp`. Une cible `command(…)` est un **début de commande** ; `command(regex:…)` accepte une expression régulière. Exemples de la documentation, en Deny : `command(rm -rf)`, `command(sudo)`, `write_file(.git/)`.
 
-Le même principe vaut : une liste Deny est un réglage de l'application, pas une phrase lue par le modèle. Ces réglages ne venant pas du dépôt, la documentation ne leur associe pas de confiance du dossier. Voici, **non essayée**, la liste de refus du dépôt-modèle (7.4), plus large que l'exemple Claude Code ci-dessus. Les deux premières règles sont déduites de la syntaxe et ne figurent pas dans la documentation ; la quatrième est une expression régulière (*regex*, motif de texte) qui vise `git push --force` et `git push -f`, mais la documentation ne dit pas si elle doit correspondre au début de la commande ou à toute la commande :
+Le même principe vaut : une liste Deny est un réglage de l'application, pas une phrase lue par le modèle. Ces réglages ne venant pas du dépôt, la documentation ne leur associe pas de confiance du dossier. Voici, **non essayée**, la liste à saisir sur votre poste, pour refuser la même chose que le dépôt-modèle (7.4) ; elle est plus large que l'exemple Claude Code ci-dessus. Seule `command(rm -rf)` est un exemple de la documentation ; les autres règles sont déduites de la syntaxe. Une cible `command(…)` étant comparée au début de la commande, `git push origin main --force`, où l'option vient après le nom de la branche, ne serait pas couvert :
 
 ```text
 read_file(.env)
 write_file(test/acceptance/)
 command(rm -rf)
-command(regex:git push.* (--force|-f))
+command(git push --force)
+command(git push -f)
 command(flutter pub upgrade)
 ```
 
@@ -345,18 +346,18 @@ La barre d'état affiche `⏸ manual mode on`. À confirmer avec l'enseignant : 
 
 `bypassPermissions` (option `--dangerously-skip-permissions`) supprime les invites, y compris pour les écritures dans `.git` et `.claude`. La documentation est nette : isolation obligatoire (conteneur, machine virtuelle). Les règles `deny` s'appliquent dans tous les modes.
 
-**Avec Antigravity.** Le niveau global d'autonomie est un **préréglage** (*Permission Preset*), réglé par poste dans Settings > General > Global Permissions > « Permission Preset », et surchargeable projet par projet dans Settings > Projects (valeur par défaut « Inherit Global »). La documentation nomme quatre préréglages et indique, pour chacun, si le bac à sable du terminal est actif :
+**Avec Antigravity.** Le niveau global d'autonomie est un **préréglage** (*Permission Preset*), réglé par poste dans Settings > General > Global Permissions > « Permission Preset », et surchargeable projet par projet dans Settings > Projects (valeur par défaut « Inherit Global »). La documentation nomme quatre préréglages et décrit, pour chacun, le bac à sable du terminal et ce qui demande votre accord :
 
-| Préréglage | Bac à sable du terminal |
-|---|---|
-| « Request Review » | désactivé |
-| « Default » (préréglage par défaut) | actif |
-| « Auto » | actif |
-| « Turbo » | désactivé |
+| Préréglage | Bac à sable du terminal | Ce qui demande votre accord |
+|---|---|---|
+| « Request Review » | désactivé | chaque commande du terminal, et tout le reste sauf lire et écrire dans le dossier du projet |
+| « Default » (préréglage par défaut) | activé | les commandes sont libres dans le bac à sable ; un accord est demandé pour en sortir |
+| « Auto » | activé | les commandes sont libres dans le bac à sable ; hors bac à sable, elles sont évaluées automatiquement |
+| « Turbo » | désactivé | rien : tout est permis |
 
 *Sources : « Permissions » et « Sandbox ».*
 
-Ce que chaque préréglage laisse faire sans demander n'est pas détaillé dans les pages lues. La règle du cours, « pas de mode sans confirmation », correspond par son nom au préréglage « Request Review » ; mais ce préréglage désactive le bac à sable, que « Default » active. Pas d'équivalent documenté du mode `dontAsk` de Claude Code. Le préréglage retenu pour le cours : **à confirmer par l'enseignant**. Dans `agy`, les modes s'appellent `default`, `accept-edits`, `auto` et `plan` (`Maj+Tab` pour passer de l'un à l'autre) ; la documentation indique que `auto` y est le mode par défaut depuis la version 1.5.7, là où il est disponible : même vigilance que pour Claude Code.
+Selon la documentation, lire et écrire dans le dossier du projet se fait sans demande, quel que soit le préréglage ; et les règles Deny, Ask et Allow (7.2) l'emportent toujours sur le préréglage. La règle du cours, « pas de mode sans confirmation », correspond au préréglage « Request Review » : chaque commande y attend votre accord. En contrepartie, ce préréglage désactive le bac à sable, et la documentation ne dit pas si `.env` reste alors protégé : d'où la liste Deny de 7.2. Pas d'équivalent documenté du mode `dontAsk` de Claude Code. Préréglage du cours : **Request Review, choix du cours, à confirmer par l'enseignant**. Dans `agy`, les modes s'appellent `default`, `accept-edits`, `auto` et `plan` (`Maj+Tab` pour passer de l'un à l'autre) ; la documentation indique que `auto` y est le mode par défaut depuis la version 1.5.7, là où il est disponible : même vigilance que pour Claude Code.
 
 > **À retenir.** Une consigne dit ce que l'agent doit faire ; une permission dit ce qu'il peut faire. Pour ce qui compte (secrets, suppression, publication), configurez et testez.
 
@@ -364,13 +365,13 @@ Ce que chaque préréglage laisse faire sans demander n'est pas détaillé dans 
 
 Un réglage **versionné** est un fichier du dépôt : toute l'équipe le reçoit avec `git pull`, et sa modification se relit dans une PR. Un réglage **par poste** vit sur votre machine : chacun doit le faire, et rien ne prouve aux autres qu'il est fait.
 
-| Garde-fou | Claude Code | Antigravity |
+| Réglage | Claude Code | Antigravity |
 |---|---|---|
-| Fichier d'instructions | `CLAUDE.md` (dépôt) | `AGENTS.md` (dépôt) |
+| Fichier d'instructions (consigne, pas garde-fou) | `CLAUDE.md`, qui importe `AGENTS.md` (dépôt) | `AGENTS.md` (dépôt) |
 | Règles de permission | `.claude/settings.json` (dépôt) ; `.claude/settings.local.json` et `~/.claude/settings.json` (poste) | **par poste uniquement** : Settings > General et Settings > Projects ; dans `agy`, `~/.gemini/antigravity-cli/settings.json` ; aucun fichier de dépôt documenté |
 | Mode ou préréglage de démarrage | `defaultMode` (poste) | « Permission Preset » (poste) |
 | Hooks | `.claude/settings.json` (dépôt) | `.agents/hooks.json` (dépôt) ; global : `~/.gemini/config/hooks.json` |
-| Skills, sous-agents, MCP | `.claude/skills/`, `.claude/agents/`, `.mcp.json` (dépôt) | `.agents/skills/`, `.agents/agents/`, `.agents/mcp_config.json` (dépôt) |
+| Skills, sous-agents, MCP | `.claude/skills/`, `.claude/agents/`, `.mcp.json` (dépôt) | `.agents/skills/`, `.agents/agents/`, `.agents/mcp_config.json` (dépôt ; lu par `agy` et l'éditeur, l'application de bureau n'étant pas citée) |
 
 Conséquence pour le projet : dans Antigravity, le seul refus que le dépôt puisse porter est un **hook**. Le dépôt-modèle des équipes contient donc les deux garde-fous : `.claude/settings.json` (règles `deny`) pour Claude Code, et `.agents/hooks.json`, un hook `PreToolUse` qui appelle un script du dossier `tool/`, pour Antigravity. Les deux refusent la même liste, plus complète que l'exemple de 7.2 : lire `.env`, écrire dans `test/acceptance/`, `rm -rf`, `git push --force`, `flutter pub upgrade`. Avec Antigravity, ajoutez en plus les règles Deny de 7.2 sur votre poste.
 
@@ -395,7 +396,7 @@ claude mcp add --env AIRTABLE_API_KEY=YOUR_KEY --transport stdio airtable \
 
 Le `--` sépare les options de Claude de la commande du serveur. Trois portées : **local** (défaut, ce projet, vous seul), **projet** (`--scope project`, `.mcp.json` partagé), **utilisateur** (`--scope user`). `/mcp` liste les serveurs ; pour un `.mcp.json` de dépôt, Claude Code demande votre approbation. Les définitions d'outils MCP sont **différées par défaut** (seuls les noms entrent dans le contexte jusqu'à usage) ; la documentation conseille de **désactiver les serveurs inutilisés** et de préférer, quand ils existent, des outils en ligne de commande comme `gh`, plus économes ; ce conseil vaut aussi pour Antigravity.
 
-**Avec Antigravity.** Les serveurs se déclarent dans `.agents/mcp_config.json` (projet, versionnable) ou `~/.gemini/config/mcp_config.json` (global), sous la clé `mcpServers` ; chaque serveur a une `command` (serveur local, avec `args` et `env`) ou une `serverUrl` (serveur distant), et peut être coupé par `"disabled": true`. Dans l'application : Customizations > Installed > MCP Servers > « Add MCP Server » ; dans `agy`, `/mcp`. Le même serveur distant que ci-dessus s'écrirait ainsi (format de la page « MCP », non essayé) :
+**Avec Antigravity.** Les serveurs se déclarent dans `.agents/mcp_config.json` (projet, versionnable) ou `~/.gemini/config/mcp_config.json` (global), sous la clé `mcpServers` ; chaque serveur a une `command` (serveur local, avec `args` et `env`) ou une `serverUrl` (serveur distant), et peut être coupé par `"disabled": true`. D'après la documentation, ce fichier est lu par `agy` et par l'éditeur Antigravity IDE ; elle ne dit pas que l'application de bureau le lit. Dans l'application : page « Customizations » de la barre latérale gauche, onglet « Installed », rubrique « MCP Servers », bouton « Add MCP Server » ; dans `agy`, `/mcp`. Le même serveur distant que ci-dessus s'écrirait ainsi (format de la page « MCP », non essayé) :
 
 ```json
 {
@@ -530,9 +531,9 @@ Déclaration dans `.agents/hooks.json` :
 }
 ```
 
-Avant chaque outil visé, Antigravity envoie au script une description JSON sur l'entrée standard, avec le nom de l'outil (`toolCall.name`) et ses arguments (`toolCall.args`). La documentation ne nomme pas les arguments de chaque outil : le script cherche donc `.env` dans **tous** les arguments, ce qui couvre aussi une commande `cat .env`. Il répond par un objet JSON dont le champ `decision` vaut `deny` (« bloque immédiatement l'exécution », selon la page) ou `allow` ; la page cite aussi `ask`, `auto_approve`, `force_ask` et `deny_unless_prior_grant`. Comme celui de Claude Code (son test sur `*".env"*` capte aussi ce nom), ce script refuse aussi `.env.example`. Les deux scripts demandent `jq` et un terminal bash (sous Windows, WSL ou Git Bash ; non essayé sous Windows).
+Avant chaque outil visé, Antigravity envoie au script une description JSON sur l'entrée standard, avec le nom de l'outil (`toolCall.name`) et ses arguments (`toolCall.args`). La documentation nomme les arguments de chaque outil : `AbsolutePath` pour `view_file`, `TargetFile` pour les trois outils d'écriture, `CommandLine` et `Cwd` pour `run_command` ; aucun ne s'appelle `path`. Pour rester court, le script cherche `.env` dans **tous** les arguments, ce qui couvre aussi une commande `cat .env`. Il répond par un objet JSON dont le champ `decision` vaut `deny` (« bloque immédiatement l'exécution », selon la page) ou `allow` ; la page cite aussi `ask`, `auto_approve`, `force_ask` et `deny_unless_prior_grant`. Comme celui de Claude Code (son test sur `*".env"*` capte aussi ce nom), ce script refuse aussi `.env.example`. Les deux scripts demandent `jq` et un terminal bash (sous Windows, WSL ou Git Bash ; non essayé sous Windows).
 
-Vérifications faites : le script, exécuté sur une entrée simulée au format de la page « Hooks », renvoie `deny` pour `{"toolCall": {"name": "view_file", "args": {"path": ".env"}}}` et `allow` pour un fichier `main.dart` (le nom d'argument `path` est inventé pour le test). Le hook n'a **pas été essayé dans Antigravity**. La documentation ne dit pas : le rôle du code de sortie du script, ce qui se passe s'il échoue ou ne répond rien, le dossier dans lequel la commande est lancée (si le script n'est pas trouvé, donnez un chemin absolu), si `allow` passe outre vos listes Ask et Deny (la page distingue `allow` d'`auto_approve`, sans plus de détail), ni si un `hooks.json` de dépôt demande votre confiance avant de se charger.
+Vérifications faites : le script, exécuté sur une entrée simulée au format de la page « Hooks », renvoie `deny` pour `{"toolCall": {"name": "view_file", "args": {"AbsolutePath": "/projet/.env"}}}` et pour la commande `cat .env` (argument `CommandLine`), et `allow` pour un fichier `main.dart`. Le hook n'a **pas été essayé dans Antigravity**. La documentation ne dit pas : le rôle du code de sortie du script, ce qui se passe s'il échoue, ne répond rien ou dépasse son délai (`timeout`, 30 secondes par défaut), le dossier dans lequel la commande est lancée (si le script n'est pas trouvé, donnez un chemin absolu), si `allow` passe outre vos listes Ask et Deny (la page distingue `allow` d'`auto_approve`, sans plus de détail), ni si un `hooks.json` de dépôt demande votre confiance avant de se charger.
 
 Le dépôt-modèle du cours applique ce schéma : son `.agents/hooks.json` appelle un script du dossier `tool/` qui refuse la même liste que les règles `deny` de son `.claude/settings.json` (7.4).
 
@@ -577,10 +578,10 @@ Dans les deux outils : à préférer pour une tâche qui produit beaucoup de sor
 | fichier d'instructions | `CLAUDE.md`, qui importe `AGENTS.md` | `AGENTS.md`, ou règle `always_on` |
 | règle par chemins | règle avec `paths:` | règle `trigger: glob` |
 | skill | `.claude/skills/` | `.agents/skills/` |
-| serveur MCP | `.mcp.json` | `.agents/mcp_config.json` |
+| serveur MCP | `.mcp.json` | `.agents/mcp_config.json` (`agy`, éditeur) ; page « Customizations » dans l'application |
 | sous-agent | `.claude/agents/` | `.agents/agents/` |
 | hook | `.claude/settings.json` | `.agents/hooks.json` |
-| plugin | plugin | plugin (dossier `~/.gemini/config/plugins/`, non détaillé ici) |
+| plugin | plugin (`/plugin`) | plugin : page « Customizations » de la barre latérale (« Marketplace », « Installed ») ; `/plugin` dans `agy` ; dossiers `.agents/plugins/` (dépôt) et `~/.gemini/config/plugins/` (poste) |
 
 *Source : « Extend Claude Code » pour les coûts ; pages « Rules », « Skills », « MCP », « Subagents » et « Hooks » d'Antigravity pour ses chemins. La documentation d'Antigravity ne chiffre pas le coût de contexte de chaque mécanisme.*
 
@@ -666,7 +667,7 @@ Selon la documentation de Claude Code : **changer de modèle** (chaque modèle a
 | Levier | Claude Code | Antigravity |
 |---|---|---|
 | Vider entre deux tâches (un contexte périmé coûte à chaque message) | `/rename` puis `/clear` | « New Conversation » |
-| Compacter | `/compact concentrez-vous sur les tests` | `/compact` (orienter le résumé : non documenté) |
+| Compacter | `/compact concentrez-vous sur les tests` | `/compact concentrez-vous sur les tests`, dans l'application comme dans `agy` |
 | Bon modèle, effort bas | `/model sonnet`, `/effort low` ; `model: haiku` pour un sous-agent simple | sélecteur de modèle, niveau `Low` ; `model` dans l'en-tête d'un sous-agent |
 | Sorties courtes | `flutter test --reporter failures-only` n'affiche que les échecs (vérifié avec Flutter 3.47.6) | identique |
 | Lectures ciblées | citer le fichier (`@lib/main.dart`), recherche ciblée plutôt que lecture de l'arborescence | citer le fichier par son chemin (la mention par `@` n'est documentée que dans les fichiers de règles), recherche ciblée |
@@ -695,12 +696,12 @@ Dans un dossier d'essai (par exemple le projet Flutter d'exemple), en mode de co
 4. Créez un `.env` factice (`CLE_API=factice`), ajoutez `Read(./.env)` en `deny` via `/permissions`, demandez « lis le fichier .env » : observez le refus.
 5. (Facultatif) Copiez script et déclaration Claude Code de 8.3, retirez provisoirement la règle de l'étape 4 pour vérifier que le hook seul refuse, puis remettez-la.
 6. Notez `/usage` avant et après une petite tâche cadrée, puis après `/clear` ; comparez avec une demande vague.
-7. `Maj+Tab` jusqu'à `plan mode on` : demandez un plan de fonctionnalité et relisez-le avant d'approuver.
+7. `/plan` (ou `Maj+Tab` jusqu'à `plan mode on`) : demandez un plan de fonctionnalité et relisez-le avant d'approuver.
 
 **Avec Antigravity.**
 
-1. Comparez la version de l'application avec la page « Changelog ». Réglez Settings > General > « Permission Preset » sur le préréglage indiqué par l'enseignant (7.3 : ce choix est à confirmer ; sans consigne, attendez-la avant l'atelier), puis vérifiez dans Settings > Projects que le projet ne le surcharge pas (« Inherit Global »).
-2. Aucun indicateur de contexte n'étant documenté dans l'application, vérifiez que l'agent lit bien `AGENTS.md` : ajoutez-y une règle témoin facile à observer (par exemple « termine chaque réponse par la ligne : AGENTS.md lu »), ouvrez une nouvelle conversation et observez si elle est suivie, puis retirez-la.
+1. L'emplacement où l'application affiche sa version n'est pas documenté : notez la version de l'installeur que vous avez téléchargé. Réglez Settings > General > « Permission Preset » sur « Request Review » (7.3 : Request Review, choix du cours, à confirmer par l'enseignant), puis vérifiez dans Settings > Projects que le projet ne le surcharge pas (« Inherit Global »).
+2. Ouvrez Settings, puis le projet sous Projects, section « Customizations » : relevez le nombre de jetons et les listes Rules et Skills. En vérification complémentaire, observez que l'agent suit bien `AGENTS.md` : ajoutez-y une règle témoin facile à observer (par exemple « termine chaque réponse par la ligne : AGENTS.md lu »), ouvrez une nouvelle conversation et observez si elle est suivie, puis retirez-la.
 3. Écrivez `AGENTS.md` à la main, ou faites rédiger un premier jet par l'agent et relisez-le : supprimez ce qu'un agent trouve seul, ajoutez `flutter test`, `dart analyze` et trois règles (moins de 40 lignes).
 4. Créez un `.env` factice (`CLE_API=factice`), ajoutez `read_file(.env)` à la liste Deny, demandez « lis le fichier .env » : observez le refus et notez son message (le bac à sable peut, lui aussi, bloquer `.env`).
 5. (Facultatif) Copiez script et déclaration Antigravity de 8.3, retirez provisoirement la règle de l'étape 4 pour vérifier que le hook seul refuse, puis remettez-la. Notez le message de refus : il dit qui a refusé (le hook, la liste Deny ou le bac à sable).
@@ -714,8 +715,8 @@ Livrable : un court texte sur ce que vous avez observé aux étapes 2, 4 et 6, s
 ## Glossaire
 
 - **Agent de code** : programme qui lit, modifie et exécute du code en boucle grâce à un modèle et des outils.
-- **AGENTS.md** : fichier d'instructions au format ouvert, lisible par plusieurs outils ; source unique du cours, lue par Antigravity et importée par `CLAUDE.md` pour Claude Code.
-- **Antigravity** : application de Google réunissant un éditeur et un agent de code ; second outil pris en charge par le cours, avec Claude Code.
+- **AGENTS.md** : fichier d'instructions au format ouvert, lisible par plusieurs outils ; source unique du cours, importée par `CLAUDE.md` pour Claude Code et lue directement par Antigravity.
+- **Antigravity** : application de bureau de Google d'où l'on lance, suit et relit le travail d'agents de code, distincte de l'éditeur autonome « Antigravity IDE », facultatif si l'on a déjà un éditeur comme VS Code ; second outil pris en charge par le cours, avec Claude Code.
 - **Artefact** : dans Antigravity, document produit par l'agent (par exemple le plan d'implémentation) que l'on relit, commente et approuve.
 - **Bac à sable (*sandbox*)** : isolation limitant les accès au système de fichiers et au réseau.
 - **Cache de prompt** : relecture à tarif réduit du début inchangé des requêtes.
@@ -760,11 +761,11 @@ Livrable : un court texte sur ce que vous avez observé aux étapes 2, 4 et 6, s
 - **Exemple de sous-agent** : description adaptée de la documentation, non recopiée mot pour mot ; la page résumée donne une formulation plus courte.
 - **Droit** : l'encart RGPD n'est pas un avis juridique ; seule la définition de la CNIL est sourcée.
 - **Antigravity, rien n'a été essayé** : l'application n'a pas été pilotée et `agy` n'est pas installé sur le poste de rédaction. Tout ce qui le concerne vient de la documentation officielle, lue le 29 novembre 2026 à travers un outil qui résume : chaque libellé d'interface cité (« Permission Preset », « Request Review », « Plan Review Policy », « Always Ask », « Proceed », « New Conversation », « Enable Telemetry », « AI Credit Overages », chemins des menus Settings) est à revérifier sur la page et dans l'application avant de s'y fier.
-- **Antigravity, permissions** : les règles `read_file(.env)` et `write_file(test/acceptance/)`, et la regex de `git push --force`, sont déduites de la syntaxe et non essayées ; l'effet exact de chaque préréglage sur les demandes de confirmation n'est pas décrit ; l'emplacement de la portée « Shared » de `/permissions` dans `agy` n'est pas documenté.
-- **Antigravity, hook de 8.3** : script vérifié sur une entrée simulée seulement ; non documentés : le code de sortie, le comportement en cas d'erreur ou de sortie vide, le dossier de lancement de la commande, la portée exacte de `allow`, une éventuelle confiance exigée pour un `hooks.json` de dépôt.
+- **Antigravity, permissions** : les règles `read_file(.env)`, `write_file(test/acceptance/)`, `command(git push --force)`, `command(git push -f)` et `command(flutter pub upgrade)` sont déduites de la syntaxe et non essayées ; la documentation ne dit pas si `.env` reste protégé sous « Request Review » et « Turbo », où le bac à sable est désactivé, ni si le bac à sable vaut pour l'outil de lecture de fichiers ; l'emplacement de la portée « Shared » de `/permissions` dans `agy` n'est pas documenté.
+- **Antigravity, hook de 8.3** : script vérifié sur une entrée simulée seulement ; non documentés : le code de sortie, le comportement en cas d'erreur, de sortie vide ou de délai dépassé, le dossier de lancement de la commande, la portée exacte de `allow`, une éventuelle confiance exigée pour un `hooks.json` de dépôt.
 - **Antigravity, autres exemples** : la règle `trigger: glob` de 6.3 (format de la valeur de `globs`), le `mcp_config.json` de 8.1 et la liste `tools` d'un sous-agent (8.4) suivent le format des pages, sans essai ; le libellé « Add Comment » n'apparaît que dans une capture d'écran de la page « Implementation Plan », d'où sa formulation prudente en 7.1.
 - **Antigravity, faits pris dans une seule page et non recoupés** : versions 2.36.0 et 1.5.16 et configuration requise ; fenêtre « jusqu'à 512 000 jetons » ; en-tête de règle obligatoire, règle mal écrite ignorée sans message, budget de 20 000 jetons, sous-dossiers non chargés et cumul sans priorité (page « Rules ») ; `/learn` ; `/nom` pour un skill ; `auto` par défaut dans `agy` depuis la 1.5.7 ; fichier `~/.gemini/antigravity-cli/settings.json` ; dossier des plugins ; renouvellement du quota AI Pro toutes les cinq heures.
-- **Antigravity, non documentés dans les pages lues** : l'emplacement du niveau de réflexion dans l'application, un indicateur de contexte ou de consommation dans l'application, `/rewind` et `/resume` dans l'application, l'orientation du résumé de `/compact`, un cache de prompt, une mémoire automatique, l'emplacement et la durée de conservation des transcriptions, le chiffre du quota gratuit, le menu qui affiche la version.
+- **Antigravity, non documentés dans les pages lues** : l'emplacement du niveau de réflexion dans l'application, un indicateur de contexte ou de consommation dans l'application, `/rewind` et `/resume` dans l'application, un cache de prompt, une mémoire automatique, l'emplacement et la durée de conservation des transcriptions, le chiffre du quota gratuit, l'emplacement où l'application affiche sa version.
 
 ---
 

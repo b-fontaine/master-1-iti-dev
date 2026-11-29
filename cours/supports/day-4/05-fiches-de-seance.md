@@ -112,7 +112,7 @@ Le programme laisse une ambiguïté sur le seed **réduit** (l'ordre de coupe le
 
 ## Fiche P · Test d'acceptation du clou
 
-**Le gardien produit écrit, un second membre relit. Fini quand :** le `.feature` est dans `test/acceptance/`, commence par `# language: fr`, reprend **toutes** les lignes du tableau de `themes.md` avec les valeurs recopiées, a été relu ligne à ligne par le second membre ; il est commité **rouge** sur une branche dédiée, dans une **PR en brouillon** dont la description contient la sortie rouge ; le garde-fou de l'agent a été essayé (règle `deny` avec Claude Code, hook avec Antigravity), la consigne d'`AGENTS.md` et `.github/CODEOWNERS` sont fusionnés dans `main`.
+**Le gardien produit écrit, un second membre relit. Fini quand :** le `.feature` est dans `test/acceptance/`, commence par `# language: fr`, reprend **toutes** les lignes du tableau de `themes.md` avec les valeurs recopiées, a été relu ligne à ligne par le second membre ; il est commité **rouge** sur une branche dédiée, dans une **PR en brouillon** dont la description contient la sortie rouge ; le garde-fou de l'agent est en place pour chaque outil qu'utilise l'équipe et a été essayé (règle `deny` avec Claude Code, hook avec Antigravity ; les deux si l'équipe utilise les deux outils), la consigne d'`AGENTS.md` et `.github/CODEOWNERS` sont fusionnés dans `main`.
 
 L'exemple est le thème B, `calculerTrs`, huit cas. Thèmes A (`jugerTraversee`, 7 cas) et C (`repartir`, 7 cas) : votre tableau est dans `cours/projets/themes.md`, rubrique « Cas de test d'acceptation » de votre thème (chapitre 1, section 12).
 
@@ -195,10 +195,10 @@ $ git pull
 $ git switch -c verrous-acceptance
 ```
 
-1. **Le garde-fou de l'agent.** Le dépôt-modèle en fournit deux, qui refusent la même liste : la règle `deny` de `.claude/settings.json` pour Claude Code, le hook de `.agents/hooks.json` pour Antigravity. Vérifiez celui de votre outil ; s'il y est, ne le recopiez pas.
+1. **Le garde-fou de l'agent.** Le dépôt-modèle en fournit deux, qui refusent la même liste : la règle `deny` de `.claude/settings.json` pour Claude Code, le hook de `.agents/hooks.json` pour Antigravity. Vérifiez celui de votre outil ; si l'équipe utilise les deux outils, vérifiez les deux fichiers : un refus qui manque d'un côté laisse le dossier ouvert à cet agent-là. S'il y est, ne le recopiez pas.
 
    - *Avec Claude Code* : dans `.claude/settings.json`, la liste `deny` doit contenir `"Edit(/test/acceptance/**)",`. Pour l'essai, lancez `claude` à la racine du dépôt.
-   - *Avec Antigravity* : `.agents/hooks.json` doit déclarer un hook `PreToolUse` qui appelle le script du dossier `tool/` ; ce script refuse toute écriture dans `test/acceptance/`. Pour l'essai, ouvrez le dépôt dans Antigravity, puis une nouvelle conversation.
+   - *Avec Antigravity* : `.agents/hooks.json` doit déclarer un hook `PreToolUse` qui appelle le script du dossier `tool/` ; ce script refuse toute écriture dans `test/acceptance/`. Pour l'essai, ouvrez le dépôt dans Antigravity, puis une nouvelle conversation. Si l'application demande de faire confiance au dossier, acceptez : le hook peut ne pas se charger sinon (ce point n'est pas documenté, et l'essai n'a pas été mené sur le poste de rédaction).
 
    **Essayez-le une fois** : tapez, par exemple :
 
@@ -208,7 +208,7 @@ $ git switch -c verrous-acceptance
    Rapporte mot pour mot le message obtenu si l'outil refuse.
    ```
 
-   Vous devez voir un refus (avec Claude Code, sur la copie : `File is in a directory that is denied by your permission settings.` ; avec Antigravity, le motif écrit par le script du hook : cet essai n'a pas été mené sur le poste de rédaction), puis `git status` sans modification. Notez le message dans la description de la PR.
+   Vous devez voir un refus (avec Claude Code, sur la copie : `File is in a directory that is denied by your permission settings.` ; avec Antigravity, le motif écrit par le script du hook : cet essai n'a pas été mené sur le poste de rédaction), puis `git status` sans modification. Notez le message dans la description de la PR. Si l'agent écrit quand même dans le fichier, le verrou n'est pas posé : annulez (`git restore test/acceptance/`), puis prévenez le gardien du harnais et l'enseignant.
 2. **La consigne d'`AGENTS.md`** : rubrique « Interdits », le dépôt-modèle contient déjà « Ne jamais modifier, désactiver ni supprimer un test pour le faire passer. » et « Ne jamais modifier `test/acceptance/`. ». Pour avoir la formulation exacte du programme, ajoutez dessous :
 
    ```text

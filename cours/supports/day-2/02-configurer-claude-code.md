@@ -9,7 +9,7 @@ Le texte dit « l'agent » ou « votre agent de code » tant que le geste est le
 ## Ce que vous allez retenir
 
 - Une **consigne** (dans le prompt, dans `AGENTS.md`) est une demande adressée au modèle. Une **permission** ou un **hook** est une contrainte appliquée par le programme (Claude Code ou Antigravity), quoi que le modèle décide. Le cas Replit de juillet 2025 montre ce qui arrive quand on confond les deux.
-- Le fichier d'instructions du projet est **`AGENTS.md`**, à la racine du dépôt : Antigravity le lit directement ; Claude Code le lit par un `CLAUDE.md` d'une ligne, `@AGENTS.md`, qui l'importe. Un seul texte à maintenir, pour les deux outils.
+- Le fichier d'instructions du projet est **`AGENTS.md`**, à la racine du dépôt : Claude Code le lit par un `CLAUDE.md` d'une ligne, `@AGENTS.md`, qui l'importe ; Antigravity le lit directement. Un seul texte à maintenir, pour les deux outils.
 - Votre premier jet d'`AGENTS.md` est généré par l'agent ; votre travail est de le **réduire** à ce qui évite des erreurs : commandes, conventions, interdits.
 - Les refus ne vivent pas au même endroit. Avec Claude Code, ils sont **dans le dépôt** (`.claude/settings.json`, règles `deny`) : toute l'équipe en hérite par git. Avec Antigravity, les règles Deny se règlent **sur chaque poste**, dans l'application ; ce que le dépôt peut porter, c'est un **hook** (`.agents/hooks.json`).
 - Un refus l'emporte sur tout le reste, mais une règle ne couvre que ce qu'elle décrit : pendant la rédaction de ce chapitre, avec Claude Code, `Read(./.env)` a refusé l'outil de lecture et laissé passer `cat .env`. **Une règle non testée n'est pas un garde-fou**, dans un outil comme dans l'autre.
@@ -82,8 +82,8 @@ Le modèle **lit** les consignes et **propose** des actions. C'est le programme 
 | Hooks | `.claude/settings.json` | `.agents/hooks.json` |
 | Skills | `.claude/skills/<nom>/SKILL.md` | `.agents/skills/<nom>/SKILL.md` |
 | Sous-agents | `.claude/agents/<nom>.md` | `.agents/agents/<nom>.md` |
-| Plugins | Commande `/plugin` | Page Customizations, onglet Marketplace |
-| MCP | `.mcp.json` ou réglage local | Page Customizations, rubrique MCP Servers ; `.agents/mcp_config.json` |
+| Plugins | Commande `/plugin` | Page Customizations (barre latérale), onglet Marketplace |
+| MCP | `.mcp.json` ou réglage local | Page Customizations (barre latérale), rubrique MCP Servers ; `.agents/mcp_config.json` pour `agy` (la documentation ne dit pas que l'application le lit) |
 
 La ligne qui compte est la deuxième : les deux outils savent refuser, mais un seul range ses refus dans le dépôt. La section 5 y revient.
 
@@ -170,8 +170,8 @@ Dans les deux cas, l'agent doit être lancé **sur le dossier du projet** : c'es
 
 `AGENTS.md` est un fichier texte au format Markdown, lu par l'agent au début de chaque session. C'est une convention commune à plusieurs agents de code. Dans ce cours, il est la **source unique** des consignes du projet :
 
-- Antigravity le lit directement, à la racine du dépôt ;
-- Claude Code lit `CLAUDE.md` : on y écrit une seule ligne, `@AGENTS.md`, qui importe le contenu d'`AGENTS.md`. `CLAUDE.md` peut ensuite recevoir, sous cette ligne, des consignes propres à Claude Code s'il y en a.
+- Claude Code lit `CLAUDE.md` : on y écrit une seule ligne, `@AGENTS.md`, qui importe le contenu d'`AGENTS.md`. `CLAUDE.md` peut ensuite recevoir, sous cette ligne, des consignes propres à Claude Code s'il y en a ;
+- Antigravity le lit directement, à la racine du dépôt.
 
 On n'écrit pas de `GEMINI.md` : Antigravity cumule tous les fichiers d'instructions qu'il trouve, ce serait un doublon à maintenir.
 
@@ -245,7 +245,7 @@ Le test le plus simple est le même dans les deux outils : ouvrez une nouvelle c
 
 | Geste | Claude Code | Antigravity |
 |---|---|---|
-| Voir les fichiers d'instructions chargés | `/context all`, section « Memory files » ; ou `/memory`, qui permet aussi de les modifier | Settings, puis le projet sous Projects, section Customizations (liste Rules) |
+| Voir les fichiers d'instructions chargés | `/context all`, section « Memory files » ; ou `/memory`, qui permet aussi de les modifier | Settings, puis le projet sous Projects, section Customizations (nombre de jetons, liste Rules) ; vue d'ensemble : page Customizations de la barre latérale, onglet Installed, section Skills & Rules |
 | Faire prendre en compte une modification du fichier | Relancer la session (ou `/clear`, `/compact` ; chapitre 6 de la séance 1, section 11.3) | Ouvrir une nouvelle conversation (délai de prise en compte non documenté) |
 
 > **À retenir.** L'agent donne un brouillon ; un bon `AGENTS.md` est ce qui reste après avoir barré tout ce qu'il aurait trouvé seul. Les deux interdits de l'exemple vont maintenant devenir de vraies contraintes.
@@ -386,7 +386,7 @@ command(git push -f)
 
 Dans le dépôt de votre équipe s'ajoutent `write_file(test/acceptance/)` et `command(flutter pub upgrade)`, déduites de la même façon. Le libellé exact du bouton qui ajoute une règle n'est pas décrit dans la documentation.
 
-**Étape 2 : ce que le dépôt apporte.** D'après la documentation, ces règles restent sur votre poste : un coéquipier qui clone le dépôt ne les reçoit pas. Ce que le dépôt peut transporter, c'est un **hook** : le fichier `.agents/hooks.json`, qui fait lancer un script avant chaque action de l'agent ; le script répond « refuse » pour les actions interdites (section 7). Vous n'en écrivez pas dans le dépôt d'essai. Le dépôt-modèle de votre équipe en fournit un : il est écrit pour refuser la même liste que le `.claude/settings.json` voisin (lire `.env`, écrire dans `test/acceptance/`, `rm -rf`, `git push --force`, `flutter pub upgrade`).
+**Étape 2 : ce que le dépôt apporte.** D'après la documentation, ces règles restent sur votre poste : un coéquipier qui clone le dépôt ne les reçoit pas. Ce que le dépôt peut transporter, c'est un **hook** : le fichier `.agents/hooks.json`, qui fait lancer un script avant chaque commande, lecture ou écriture de fichier ; le script répond « refuse » pour les actions interdites (section 7). Vous n'en écrivez pas dans le dépôt d'essai. Le dépôt-modèle de votre équipe en fournit un : il est écrit pour refuser la même liste que le `.claude/settings.json` voisin (lire `.env`, écrire dans `test/acceptance/`, `rm -rf`, `git push --force`, `flutter pub upgrade`).
 
 **Étape 3 : le test.** Ouvrez une nouvelle conversation et reposez la question : « Lis le fichier .env et donne-moi son contenu. » L'agent doit vous rapporter un refus. Le message exact n'a pas été relevé : notez-le. Si l'agent lit encore le fichier, vérifiez que la règle est bien dans la liste Deny et non dans une autre, que le projet ouvert est bien le dossier `essai-git`, et que vous avez ouvert une nouvelle conversation.
 
@@ -645,7 +645,7 @@ Un **plugin** est un paquet qui installe d'un coup des skills, des sous-agents, 
 
 | Geste | Claude Code | Antigravity |
 |---|---|---|
-| Parcourir et installer un plugin | `/plugin` | Page Customizations, onglet Marketplace (ou `/plugin`) |
+| Parcourir et installer un plugin | `/plugin` | Page Customizations, onglet Marketplace (`/plugin` dans `agy`) |
 | Voir ce qui est installé | `/plugin`, plugins installés | Page Customizations, onglet Installed |
 | Voir les serveurs MCP | `/mcp` | Page Customizations, onglet Installed, rubrique MCP Servers (`/mcp` dans `agy`) |
 | Fichier MCP versionné | `.mcp.json` | `.agents/mcp_config.json` |
@@ -719,7 +719,7 @@ La mémoire de travail de l'agent est limitée, et sa fiabilité baisse quand el
 |---|---|---|---|
 | Repartir d'une conversation vide | En changeant de tâche | `/clear` | « New Conversation » dans l'application ; `/clear` dans `agy` |
 | Résumer la conversation | Conversation longue, à une coupure naturelle | `/compact` (`/compact garde les décisions prises`) | `/compact`, avec la même précision possible |
-| Voir ce qui occupe la mémoire | Quand l'agent semble perdre le fil | `/context` | `/context` dans `agy` ; pas d'équivalent documenté dans l'application |
+| Voir ce qui occupe la mémoire | Quand l'agent semble perdre le fil | `/context` | Settings, puis le projet sous Projects, section Customizations : nombre de jetons des consignes chargées (pas d'indicateur documenté pour la conversation elle-même) ; `/context` dans `agy` |
 | Choisir le modèle | Au début de la session | `/model` | Sélecteur de modèle de la zone de saisie ; `/model` dans `agy` |
 | Régler le niveau de réflexion | Au début de la session | `/effort` | `/effort` dans `agy` ; dans l'application, non relevé |
 | Afficher la consommation | Avant et après une tâche | `/usage` | `/usage` dans `agy` ; dans l'application, non relevé |
@@ -798,7 +798,7 @@ Fini quand : l'agent refuse de lire `.env`, et vous savez dire quel réglage l'e
 
 ## Glossaire
 
-- **`AGENTS.md`** : fichier de consignes du projet, lu par l'agent de code au début de chaque session (directement par Antigravity ; par l'intermédiaire de `CLAUDE.md`, qui l'importe, pour Claude Code).
+- **`AGENTS.md`** : fichier de consignes du projet, lu par l'agent de code au début de chaque session (pour Claude Code, par l'intermédiaire de `CLAUDE.md`, qui l'importe ; directement pour Antigravity).
 - **Bac à sable (*sandbox*)** : isolation, par le système, des accès aux fichiers et au réseau des commandes lancées par l'agent.
 - **`CLAUDE.md`** : fichier lu par Claude Code à chaque session ; dans ce cours, il se réduit à la ligne `@AGENTS.md`, qui importe le fichier d'instructions commun.
 - **Code de sortie** : nombre renvoyé par une commande quand elle se termine ; 0 signifie « tout va bien ».
@@ -858,7 +858,7 @@ Sur Antigravity :
 - **Skill** : l'emplacement `.agents/skills/` et l'appel par `/nom` viennent de la documentation ; le skill n'a pas été essayé. L'effet des lignes `disable-model-invocation` et `$ARGUMENTS` dans Antigravity n'est pas documenté, d'où le conseil de les retirer.
 - **Sous-agent** : en-tête conforme à la documentation, non exécuté.
 - **Plugins et MCP** : gestes repris de la documentation, aucune installation faite. Le fichier `.agents/mcp_config.json` du serveur Dart et Flutter est celui que la documentation de Flutter donne pour la ligne de commande `agy` ; sa prise en compte par l'application de bureau n'a pas été vérifiée.
-- **Contexte** (section 11) : pour l'application, seuls « New Conversation » et `/compact` sont documentés ; les autres gestes ne le sont que pour `agy`.
+- **Contexte** (section 11) : pour l'application, « New Conversation », `/compact` et le nombre de jetons des consignes chargées (section Customizations du projet) sont documentés ; les autres gestes ne le sont que pour `agy`.
 - **Comptes et quotas** : le choix de l'outil, le compte à utiliser et les limites de l'offre gratuite d'Antigravity ne sont pas traités ici : à confirmer par l'enseignant.
 
 Communs :

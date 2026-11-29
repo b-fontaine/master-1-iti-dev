@@ -248,7 +248,7 @@ Reformulation défendable, celle du cours : non pas « on ne peut pas maintenir 
 
 ### 4.3 Conséquence pratique : écrire pour l'agent
 
-Les fichiers de consignes que lisent les agents, `AGENTS.md` (lu par Antigravity et par plusieurs autres outils, importé par `CLAUDE.md` pour Claude Code), jouent le rôle d'un **mode d'emploi du projet** : conventions de nommage, commandes de test, règles d'architecture. On y retrouve, sous forme d'instructions, les principes du livre *Clean Code* (2008). Vous en écrirez un à la séance 2.
+Les fichiers de consignes que lisent les agents, `AGENTS.md` (importé par `CLAUDE.md` pour Claude Code, lu directement par Antigravity et par plusieurs autres outils), jouent le rôle d'un **mode d'emploi du projet** : conventions de nommage, commandes de test, règles d'architecture. On y retrouve, sous forme d'instructions, les principes du livre *Clean Code* (2008). Vous en écrirez un à la séance 2.
 
 ---
 
