@@ -1,4 +1,4 @@
-<!-- source: cours/presentations/day-2/index.html, cours/presentations/day-2/notes.html · synchro: 2026-11-28 -->
+<!-- source: cours/presentations/day-2/index.html, cours/presentations/day-2/notes.html · synchro: 2026-11-29 -->
 
 # La séance 2 en bref {#sec-s2-en-bref}
 
@@ -44,7 +44,7 @@ Aucune donnée personnelle ni confidentielle dans un prompt ni dans un dépôt p
 Trois thèmes sont proposés (A · Cendrelune, B · Ligne 4, C · Vœux de projet) ; chaque équipe n'en construit qu'un (@sec-themes). Le thème C demande plus de travail de conformité que les deux autres. Tout se décide en ouverture de séance :
 
 1. une équipe de 3 à 5 personnes ;
-2. un formulaire rempli sur place : composition, identifiants GitHub, classement des trois thèmes ;
+2. un formulaire rempli sur place, dans un classeur en ligne commun à toute la promotion : composition (une ligne par membre), identifiants GitHub copiés depuis un terminal avec `gh api user --jq .login` plutôt que tapés, classement des trois thèmes (les lettres A, B et C, chacune une seule fois) ;
 3. trois équipes au plus par thème, tirage au sort sinon ;
 4. un numéro par équipe, qui sert aux appariements des séances 3 et 4 ;
 5. des rôles de gardiens : produit et conformité, données, harnais et CI ; à quatre, un gardien conformité distinct ; à cinq, un gardien de la démonstration.

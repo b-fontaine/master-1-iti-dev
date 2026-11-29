@@ -1,4 +1,4 @@
-<!-- source: cours/projets/themes.md, cours/presentations/themes/ · synchro: 2026-11-28 -->
+<!-- source: cours/projets/themes.md, cours/presentations/themes/ · synchro: 2026-11-29 -->
 
 # Les trois thèmes du projet {#sec-themes}
 
