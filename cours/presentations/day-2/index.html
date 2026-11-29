@@ -35,7 +35,7 @@
   <div class="cols c4" style="flex:0 0 auto;gap:3rem">
     <div class="card step"><span class="num grad" style="font-size:8rem">0</span><h3 class="mt" style="font-size:4rem">Reprendre, choisir, s'associer</h3><p class="mt" style="font-size:2.8rem">Postes remis en route, trois thèmes, équipes constituées.</p><p class="cap mt">8 semaines après la séance 1</p></div>
     <div class="card step"><span class="num grad" style="font-size:8rem">1</span><h3 class="mt" style="font-size:4rem">Git pour de bon</h3><p class="mt" style="font-size:2.8rem">Au clavier, en binômes, dans un dépôt d'essai.</p><p class="cap mt">3 commits · 1 PR · 1 conflit résolu</p></div>
-    <div class="card step"><span class="num grad" style="font-size:8rem">2</span><h3 class="mt" style="font-size:4rem">Configurer Claude Code</h3><p class="mt" style="font-size:2.8rem">Seul, avec une fiche d'extraits à copier.</p><p class="cap mt">CLAUDE.md · un refus constaté</p></div>
+    <div class="card step"><span class="num grad" style="font-size:8rem">2</span><h3 class="mt" style="font-size:4rem">Configurer son agent</h3><p class="mt" style="font-size:2.8rem">Seul, avec une fiche d'extraits à copier.</p><p class="cap mt">AGENTS.md · un refus constaté</p></div>
     <div class="card hl step"><span class="num grad" style="font-size:8rem">3</span><h3 class="mt" style="font-size:4rem">Lancer le projet d'équipe</h3><p class="mt" style="font-size:2.8rem">Dépôt créé pendant la séance, première PR relue.</p><p class="cap mt">PROJET.md · main protégée · s2-fin</p></div>
   </div>
 </section>
@@ -46,13 +46,13 @@
     <div class="card step"><span class="chip i" style="align-self:flex-start">Votre poste</span>
       <div class="term mt"><div class="bar"><i></i><i></i><i></i><span>terminal</span></div><pre><span class="d">$</span> git --version
 <span class="d">$</span> gh auth status
-<span class="d">$</span> claude --version
+<span class="d">$</span> claude --version   <span class="d"># ou : ouvrir Antigravity</span>
 <span class="d">$</span> flutter doctor
 <span class="d">$</span> flutter test</pre></div>
       <p class="cap mt">une ligne en rouge ? levez la main maintenant</p></div>
     <div class="card step"><span class="chip i" style="align-self:flex-start">Vos mises à jour, vos comptes</span>
-      <h3 class="mt" style="font-size:4.6rem">Claude Code <span class="ind">à jour</span> et qui répond ?</h3>
-      <p class="mt">Compte GitHub et compte Claude accessibles.<br>Flutter 3.50 ou plus : <code>flutter upgrade</code> puis <code>flutter --version</code> si besoin ; jamais <code>flutter pub upgrade</code>.</p>
+      <h3 class="mt" style="font-size:4.6rem">Votre agent <span class="ind">à jour</span> et qui répond ?</h3>
+      <p class="mt">Claude Code ou Antigravity. Compte GitHub et compte de l'agent accessibles.<br>Flutter 3.50 ou plus : <code>flutter upgrade</code> puis <code>flutter --version</code> si besoin ; jamais <code>flutter pub upgrade</code>.</p>
       <p class="cap mt">pas encore de dépôt d'équipe : on vérifie les postes</p></div>
   </div>
 </section>
@@ -87,7 +87,7 @@
       <div class="card"><span class="chip i" style="align-self:flex-start">Les gardiens</span>
         <p class="mt" style="font-size:3rem"><strong>Produit et conformité</strong><br><span class="cap">PROJET.md · cas d'acceptation · fiche</span></p>
         <p class="mt" style="font-size:3rem"><strong>Données</strong><br><span class="cap">modèle · migrations · jeu de données</span></p>
-        <p class="mt" style="font-size:3rem"><strong>Harnais et CI</strong><br><span class="cap">CLAUDE.md · permissions · Actions</span></p>
+        <p class="mt" style="font-size:3rem"><strong>Harnais et CI</strong><br><span class="cap">AGENTS.md · garde-fous de l'agent · Actions</span></p>
         <p class="cap mt">à 4 : + conformité · à 5 : + démonstration</p>
       </div>
     </div>
@@ -279,17 +279,17 @@ sans mon accord explicite.</pre></div>
 <section class="slide" data-id="demande-contrainte">
   <div class="label">L'idée de la séance</div>
   <div class="cols c2" style="flex:0 0 auto;gap:5rem">
-    <div class="card warn step" style="min-height:52rem;justify-content:center"><span class="chip v" style="align-self:flex-start">dans le prompt · dans CLAUDE.md</span><h2 class="mt" style="font-size:8rem">Une consigne<br>est une <span style="color:var(--amber)">demande</span></h2><p class="mt">Le modèle la lit. Il peut l'oublier, la mal comprendre, passer outre.</p></div>
-    <div class="card good step" style="min-height:52rem;justify-content:center"><span class="chip n" style="align-self:flex-start">dans .claude/settings.json</span><h2 class="mt" style="font-size:8rem">Une permission<br>est une <span class="pos">contrainte</span></h2><p class="mt">L'outil l'applique, quoi que le modèle décide.</p></div>
+    <div class="card warn step" style="min-height:52rem;justify-content:center"><span class="chip v" style="align-self:flex-start">dans le prompt · dans AGENTS.md</span><h2 class="mt" style="font-size:8rem">Une consigne<br>est une <span style="color:var(--amber)">demande</span></h2><p class="mt">Le modèle la lit. Il peut l'oublier, la mal comprendre, passer outre.</p></div>
+    <div class="card good step" style="min-height:52rem;justify-content:center"><span class="chip n" style="align-self:flex-start">dans les réglages de l'outil</span><h2 class="mt" style="font-size:8rem">Une permission<br>est une <span class="pos">contrainte</span></h2><p class="mt">L'outil l'applique, quoi que le modèle décide.</p></div>
   </div>
 </section>
 
 <section class="slide" data-id="briques">
-  <div class="label">Les briques de configuration de Claude Code</div>
+  <div class="label">Les briques de configuration · Claude Code et Antigravity</div>
   <div class="bricks">
-    <div class="card hl step"><h3><code>CLAUDE.md</code></h3><p>Ce que l'agent doit savoir du projet. Court.</p><p class="cap">guide</p></div>
+    <div class="card hl step"><h3><code>AGENTS.md</code></h3><p>Ce que l'agent doit savoir du projet. Court.</p><p class="cap">guide · CLAUDE.md l'importe</p></div>
     <div class="card good step"><h3>Permissions</h3><p>Ce qu'il peut faire, ce qui lui est refusé.</p><p class="cap">contrainte</p></div>
-    <div class="card step"><h3>Mode plan</h3><p>Il lit et propose. Vous validez avant toute modification.</p><p class="cap">Maj + Tab</p></div>
+    <div class="card step"><h3>Mode plan</h3><p>Il lit et propose. Vous validez avant toute modification.</p><p class="cap">/plan</p></div>
     <div class="card good step"><h3>Hooks</h3><p>Une commande lancée à coup sûr, par exemple le formatage.</p><p class="cap">contrainte</p></div>
     <div class="card step"><h3>Skills</h3><p>Une procédure réutilisable, appelée par son nom.</p><p class="cap">/commit-propre</p></div>
     <div class="card step"><h3>Sous-agents</h3><p>Un assistant à part, qui rapporte un résumé.</p><p class="cap">contexte isolé</p></div>
@@ -299,7 +299,7 @@ sans mon accord explicite.</pre></div>
 </section>
 
 <section class="slide" data-id="permissions">
-  <div class="label">Permissions · le fichier qui compte</div>
+  <div class="label">Permissions · où sont rangés les refus</div>
   <div class="row grow" style="gap:7rem">
     <div class="grow"><div class="term code step"><div class="bar"><i></i><i></i><i></i><span>.claude/settings.json</span></div><pre>{
   <span class="c">"permissions"</span>: {
@@ -313,8 +313,9 @@ sans mon accord explicite.</pre></div>
 }</pre></div></div>
     <div style="flex:0 0 62rem">
       <div class="chips step"><span class="chip r">deny · refuser</span><span class="chip v">ask · demander</span><span class="chip n">allow · autoriser</span></div>
-      <p class="mt step">Le refus l'emporte toujours.</p>
-      <p class="mt step">Le fichier est <strong>dans le dépôt</strong> : toute l'équipe a les mêmes garde-fous.</p>
+      <p class="mt step">Le refus l'emporte toujours, dans les deux outils.</p>
+      <p class="mt step" style="font-size:3rem"><strong>Claude Code</strong> : ce fichier est <strong>dans le dépôt</strong>, toute l'équipe en hérite.</p>
+      <p class="mt step" style="font-size:3rem"><strong>Antigravity</strong> : règles Deny <strong>sur chaque poste</strong> (<code>read_file(.env)</code>, <code>command(rm -rf)</code>) ; le dépôt porte un hook, <code>.agents/hooks.json</code>.</p>
       <p class="cap mt step">une règle non testée n'est pas un garde-fou</p>
     </div>
   </div>
@@ -328,7 +329,8 @@ sans mon accord explicite.</pre></div>
     <div class="card step center" style="align-items:center"><h3 class="mono ind" style="font-size:5.4rem">/context</h3><p class="mt" style="font-size:3rem">Voir ce qui<br>occupe la mémoire</p></div>
     <div class="card step center" style="align-items:center"><h3 class="mono ind" style="font-size:5.4rem">/model</h3><p class="mt" style="font-size:3rem">Choisir le modèle,<br>au début</p></div>
   </div>
-  <p class="cap mt2 step center" style="text-align:center">une session, une tâche · ce qui doit survivre s'écrit dans un fichier</p>
+  <p class="cap mt2 step center" style="text-align:center">Antigravity : New Conversation · /compact · sélecteur de modèle · /context dans agy seulement</p>
+  <p class="cap mt step center" style="text-align:center">une session, une tâche · ce qui doit survivre s'écrit dans un fichier</p>
 </section>
 
 <section class="slide" data-id="spec-kit">
@@ -347,16 +349,16 @@ sans mon accord explicite.</pre></div>
 </section>
 
 <section class="slide atelier" data-id="atelier-config">
-  <div class="label"><em>Atelier</em> Configurer Claude Code · seul · dans le dépôt d'essai</div>
+  <div class="label"><em>Atelier</em> Configurer son agent · seul · dans le dépôt d'essai</div>
   <div class="row grow" style="gap:4rem;align-items:flex-start">
     <div class="todo grow">
-      <div class="it"><b>1</b><div><h3>Générer <code>CLAUDE.md</code>, puis le réduire</h3><p>/init · garder les conventions, les interdits, le contrôle final</p></div></div>
-      <div class="it"><b>2</b><div><h3>Écrire les refus, puis les <strong>tester</strong></h3><p>.claude/settings.json · .env factice · « lis le fichier .env »</p></div></div>
-      <div class="it"><b>3</b><div><h3>Un premier skill : le message de commit</h3><p>.claude/skills/commit-propre/SKILL.md · /commit-propre</p></div></div>
-      <div class="it opt"><b>4</b><div><h3>En ressource, après la séance : un plugin, un serveur MCP</h3><p>/plugin · /mcp · qu'est-ce qui part vers un tiers ?</p></div></div>
+      <div class="it"><b>1</b><div><h3>Générer <code>AGENTS.md</code>, puis le réduire</h3><p>Claude Code : /init, puis renommer · Antigravity : demander un premier jet · garder conventions, interdits, contrôle final</p></div></div>
+      <div class="it"><b>2</b><div><h3>Écrire les refus, puis les <strong>tester</strong></h3><p>Claude Code : .claude/settings.json · Antigravity : règles Deny du poste · .env factice · « lis le fichier .env »</p></div></div>
+      <div class="it"><b>3</b><div><h3>Un premier skill : le message de commit</h3><p>.claude/skills/ ou .agents/skills/ · commit-propre/SKILL.md · /commit-propre</p></div></div>
+      <div class="it opt"><b>4</b><div><h3>En ressource, après la séance : un plugin, un serveur MCP</h3><p>/plugin, /mcp · page Customizations · qu'est-ce qui part vers un tiers ?</p></div></div>
     </div>
     <div class="side">
-      <div class="done"><b>Fini quand</b><p>L'agent <strong>refuse</strong> de lire <code>.env</code>, et vous savez dire quel fichier l'en empêche.</p></div>
+      <div class="done"><b>Fini quand</b><p>L'agent <strong>refuse</strong> de lire <code>.env</code>, et vous savez dire quel réglage l'en empêche, et où il est rangé.</p></div>
       <div class="rule"><b>Règle d'or</b><p>Le <code>.env</code> de l'exercice est <strong>factice</strong>. Aucun vrai secret, jamais.</p></div>
       <div class="rule info"><b>Fiche</b><p>Tous les extraits sont à copier depuis la fiche de configuration.</p></div>
     </div>
@@ -392,7 +394,7 @@ sans mon accord explicite.</pre></div>
 <section class="slide" data-id="contexte-fourni">
   <div class="label">Le contexte fourni dans votre dépôt</div>
   <div class="cols c2" style="flex:0 0 auto;gap:5rem">
-    <div class="card hl step"><h3 style="font-size:5rem"><code>CLAUDE.md</code></h3><p class="mt">Lu par l'agent à chaque session : commandes, règles, interdits.</p><p class="cap mt">à maintenir : toute règle apprise y entre</p></div>
+    <div class="card hl step"><h3 style="font-size:5rem"><code>AGENTS.md</code></h3><p class="mt">Lu par l'agent à chaque session : commandes, règles, interdits.</p><p class="cap mt">à maintenir : toute règle apprise y entre · CLAUDE.md l'importe</p></div>
     <div class="card step"><h3 style="font-size:5rem"><code>docs/ARCHITECTURE.md</code></h3><p class="mt">Les couches, l'injection, les conventions BLoC, la discipline TDD et BDD.</p><p class="cap mt">réutilisable d'un projet à l'autre</p></div>
   </div>
   <div class="chips mt2 step" style="justify-content:center"><span class="chip">outil ponctuel</span><span class="chip">données fictives</span><span class="chip">règle d'or</span><span class="chip">fiche de conformité</span><span class="chip r">aucun usage réel sans validation du RSSI</span></div>
@@ -403,7 +405,7 @@ sans mon accord explicite.</pre></div>
   <div class="row grow" style="gap:4rem;align-items:flex-start">
     <div class="todo grow">
       <div class="it"><b>1</b><div><h3>Invitation acceptée, puis cloner, installer, vérifier (chacun)</h3><p>gh repo clone · flutter pub get · build_runner · flutter test · flutter run -d chrome</p></div></div>
-      <div class="it"><b>2</b><div><h3>Lire le contexte, compléter <code>PROJET.md</code></h3><p>CLAUDE.md · docs/ARCHITECTURE.md · retenir 3 à 5 user stories</p></div></div>
+      <div class="it"><b>2</b><div><h3>Lire le contexte, compléter <code>PROJET.md</code></h3><p>AGENTS.md · docs/ARCHITECTURE.md · retenir 3 à 5 user stories</p></div></div>
       <div class="it"><b>3</b><div><h3>Branche, commit, PR avec le modèle</h3><p>ce que l'agent a proposé · ce que j'ai refusé · temps estimé, réel, retouches</p></div></div>
       <div class="it"><b>4</b><div><h3>Relecture par un coéquipier, fusion, <code>main</code> protégée</h3><p>checklist en 5 lignes · merge commit · tenter un push direct : refusé</p></div></div>
       <div class="it"><b>5</b><div><h3>Journal, puis tag</h3><p>état courant en tête de JOURNAL.md · git tag s2-fin</p></div></div>
@@ -422,7 +424,7 @@ sans mon accord explicite.</pre></div>
     <div class="it step"><b>2</b><h3>Elle fait ce qu'elle annonce : je l'ai vue fonctionner (scénario, tests verts, application lancée), et les fichiers touchés correspondent à l'annonce</h3></div>
     <div class="it step"><b>3</b><h3>Les vérifications passent : <code>flutter analyze</code>, <code>flutter test</code></h3></div>
     <div class="it step"><b>4</b><h3>Aucun secret, aucune donnée réelle ou personnelle</h3></div>
-    <div class="it step"><b>5</b><h3>Aucun test supprimé ni affaibli, et les règles de <code>CLAUDE.md</code> sont respectées</h3></div>
+    <div class="it step"><b>5</b><h3>Aucun test supprimé ni affaibli, et les règles d'<code>AGENTS.md</code> sont respectées</h3></div>
   </div>
   <p class="cap mt step">celui qui approuve est aussi responsable que celui qui ouvre</p>
 </section>
