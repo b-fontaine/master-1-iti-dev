@@ -48,7 +48,7 @@ Critères d'acceptation :
 |---|---|---|
 | Gardien produit et conformité | ce fichier, les cas d'acceptation, la fiche de conformité, l'explication des décisions | à compléter |
 | Gardien des données | modèle, migrations, seed fictif, import CSV, scan des données réelles | à compléter |
-| Gardien du harnais et de la CI | `CLAUDE.md`, hooks, permissions, test de scan, GitHub Actions | à compléter |
+| Gardien du harnais et de la CI | `AGENTS.md`, garde-fous de l'agent (permissions et hooks : `.claude/settings.json`, `.agents/hooks.json`), test de scan, GitHub Actions | à compléter |
 | Gardien conformité (équipe de 4 ou 5) | fiche, art. 22 du RGPD, AI Act, contact avec le RSSI | à compléter |
 | Gardien de la démonstration (équipe de 5) | README testé à froid, jeu de 80 étudiants fictifs, scénario de démonstration | à compléter |
 
