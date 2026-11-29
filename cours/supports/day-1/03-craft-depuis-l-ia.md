@@ -27,7 +27,7 @@ Un rappel de vocabulaire, car il servira tout du long.
 
 - **Code source** : le texte, écrit dans un langage de programmation (ici Dart, le langage de Flutter), qui décrit ce que fait un logiciel.
 - **Dépôt** : le dossier, suivi par l'outil git, qui contient tout le code d'un projet et son historique.
-- **Agent de code** : un programme piloté par un modèle d'IA qui peut lire vos fichiers, en modifier, lancer des commandes et des tests, puis réagir au résultat. Claude Code, l'outil du cours, en est un exemple.
+- **Agent de code** : un programme piloté par un modèle d'IA qui peut lire vos fichiers, en modifier, lancer des commandes et des tests, puis réagir au résultat. Claude Code et Antigravity, les deux outils pris en charge par le cours, en sont des exemples.
 - **Craft** (de *software craftsmanship*) : la posture et les pratiques d'un développeur qui se soucie de la qualité de son travail, comme un artisan.
 
 > **À retenir.** Dans ce chapitre, on distingue toujours trois niveaux d'affirmation : un **fait** (une date, un résultat de mesure, une citation vérifiée), un **consensus de praticiens** (beaucoup de gens expérimentés disent la même chose, sans preuve expérimentale) et une **opinion** (un auteur défend une thèse). Les trois sont utiles ; ils ne se valent pas.
@@ -248,7 +248,7 @@ Reformulation défendable, celle du cours : non pas « on ne peut pas maintenir 
 
 ### 4.3 Conséquence pratique : écrire pour l'agent
 
-Les fichiers de consignes que lisent les agents, `CLAUDE.md` pour Claude Code et `AGENTS.md` pour plusieurs outils, jouent le rôle d'un **mode d'emploi du projet** : conventions de nommage, commandes de test, règles d'architecture. On y retrouve, sous forme d'instructions, les principes du livre *Clean Code* (2008). Vous en écrirez un à la séance 2.
+Les fichiers de consignes que lisent les agents, `AGENTS.md` (lu par Antigravity et par plusieurs autres outils, importé par `CLAUDE.md` pour Claude Code), jouent le rôle d'un **mode d'emploi du projet** : conventions de nommage, commandes de test, règles d'architecture. On y retrouve, sous forme d'instructions, les principes du livre *Clean Code* (2008). Vous en écrirez un à la séance 2.
 
 ---
 

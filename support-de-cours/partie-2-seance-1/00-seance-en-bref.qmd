@@ -1,4 +1,4 @@
-<!-- source: cours/presentations/day-1/index.html, cours/presentations/day-1/notes.html · synchro: 2026-11-28 -->
+<!-- source: cours/presentations/day-1/index.html, cours/presentations/day-1/notes.html · synchro: 2026-11-29 -->
 
 # La séance 1 en bref {#sec-s1-en-bref}
 
@@ -9,7 +9,7 @@ La séance 1, « Comprendre et s'équiper », poursuit un fil rouge simple : à 
 À la fin de la séance, vous avez :
 
 1. des **connaissances théoriques** sur les bases du génie logiciel et de l'IA agentique ;
-2. un **poste opérationnel** pour démarrer le projet : git et GitHub, un éditeur, Claude Code (avec Claude Desktop) et Flutter sont indispensables pour la séance 2 ; Docker, Rust et Antigravity peuvent attendre sans bloquer la suite.
+2. un **poste opérationnel** pour démarrer le projet : git et GitHub, un éditeur, un agent de code (Claude Code avec Claude Desktop, ou Antigravity) et Flutter sont indispensables pour la séance 2 ; Docker et Rust peuvent attendre sans bloquer la suite.
 
 Ces deux objectifs servent les deux compétences visées par toute la formation : **échanger avec une équipe de développement** (dépôt, branche, PR, test, CI/CD, migration, release), et **créer, avec l'IA, un outil pour un besoin ponctuel en en connaissant les limites**.
 
@@ -29,7 +29,7 @@ La séance alterne exposés et installations : environ 120 minutes d'installatio
 | 7 | L'agent et son environnement : harnais, contexte, cache, spécification | @sec-outils-agentiques |
 | 8 | CI/CD dans le cloud | @sec-ci-cd |
 | 9 | RGPD et AI Act : les règles à suivre dans vos projets | @sec-conformite |
-| Clôture | La séance 2 : git, configuration de Claude Code, lancement du projet | @sec-git, @sec-configurer-claude-code, @sec-demarrer-projet |
+| Clôture | La séance 2 : git, configuration de l'agent de code, lancement du projet | @sec-git, @sec-configurer-claude-code, @sec-demarrer-projet |
 
 ## Les idées clés
 
@@ -94,7 +94,7 @@ Un **LLM** est puissant mais plus lent, plus cher et hébergé chez un tiers ; u
 ### L'agent et son environnement
 
 ::: {.callout-tip title="Agent = modèle + harnais"}
-Le **harnais** réunit les guides (fichier d'instructions, spécifications), les capteurs (tests, linters, CI, revue) et le cadre (permissions, bac à sable). Le **contexte** est limité : plus il grossit, plus l'agent perd le fil (*context rot*), d'où des sessions courtes et un fichier d'instructions court. Le **cache de prompt** relit à tarif réduit la partie stable du début de la conversation : ne la réécrivez pas sans cesse. Le **spec-driven development** écrit d'abord l'intention et les critères d'acceptation ; il n'existe pas de méthode prouvée ni de standard.
+Le **harnais** réunit les guides (fichier d'instructions `AGENTS.md`, que `CLAUDE.md` importe pour Claude Code, spécifications), les capteurs (tests, linters, CI, revue) et le cadre (permissions, bac à sable). Le **contexte** est limité : plus il grossit, plus l'agent perd le fil (*context rot*), d'où des sessions courtes et un fichier d'instructions court. Le **cache de prompt** relit à tarif réduit la partie stable du début de la conversation (mécanisme documenté pour Claude Code, pas pour Antigravity) : ne la réécrivez pas sans cesse. Le **spec-driven development** écrit d'abord l'intention et les critères d'acceptation ; il n'existe pas de méthode prouvée ni de standard.
 :::
 
 Détails : @sec-outils-agentiques. Le projet fil rouge s'appuie sur Flutter, la Clean Architecture, l'injection de dépendances, `flutter_bloc`, le TDD, le BDD et une base SQLite versionnée.

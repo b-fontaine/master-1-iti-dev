@@ -841,7 +841,7 @@ git commit -m "feat(cap): tourner à droite"
 
 ### 12.1 Le problème
 
-Un agent de code comme Claude Code peut écrire du code **et** des tests, les lancer et corriger jusqu'à ce que tout passe. Cela paraît idéal. Voici le piège, décrit par plusieurs sources :
+Un agent de code comme Claude Code ou Antigravity peut écrire du code **et** des tests, les lancer et corriger jusqu'à ce que tout passe. Cela paraît idéal. Voici le piège, décrit par plusieurs sources :
 
 - Si l'agent écrit à la fois le code et ses propres tests, il se **note lui-même** (*self-grading*) : une suite verte prouve la **cohérence**, pas la **justesse**. Ce point est documenté par des analyses tierces sur la méthode AI-DLC (voir `sources/ai-dlc.md`), qui recommandent des tests d'acceptation de **provenance indépendante**, figés avant la construction.
 - Générer les tests **après** le code retourne la logique du test (« flips testing on its head ») : les tests deviennent un cachet de validation automatique (*rubber stamp*) qui fige les défauts existants (Sandro Mancuso, Codurance, d'après `sources/craft.md` ; Codurance a un intérêt commercial dans le sujet).
@@ -885,7 +885,7 @@ Règles :
 
 ### 12.4 Un fichier d'instructions et une vraie barrière
 
-Le fichier **`CLAUDE.md`**, placé à la racine du projet, est lu au début de chaque session et sert d'instructions permanentes (documentation officielle Claude Code, page « How Claude remembers your project »). Cette même page précise toutefois que Claude le traite comme du **contexte, non comme une configuration appliquée de force** ; pour bloquer une action quoi que décide Claude, il faut un contrôle d'un autre ordre (un *hook*, ou une règle de permission). Exemple de contenu minimal :
+Le **fichier d'instructions**, placé à la racine du projet, est lu au début de chaque session et sert d'instructions permanentes. Dans ce cours, c'est **`AGENTS.md`** : Antigravity le lit tel quel, Claude Code le lit grâce à un `CLAUDE.md` dont la première ligne est `@AGENTS.md` (chapitre 6, section 6.3). La documentation de Claude Code (page « How Claude remembers your project ») précise toutefois que ce fichier est traité comme du **contexte, non comme une configuration appliquée de force**, et celle d'Antigravity décrit de même ses règles comme du texte ajouté au contexte de l'agent : pour bloquer une action quoi que décide l'agent, il faut un contrôle d'un autre ordre (un *hook*, ou une règle de permission). Exemple de contenu minimal d'`AGENTS.md` :
 
 ```markdown
 # Règles du projet fourmi_langton
@@ -897,7 +897,9 @@ Le fichier **`CLAUDE.md`**, placé à la racine du projet, est lu au début de c
 - Un commit par test vert ; message au format `type(portée): description`.
 ```
 
-Pour **imposer** la règle 2, la documentation des permissions de Claude Code permet de refuser l'édition d'un chemin : les règles `deny` sont évaluées en premier et ne peuvent pas être contournées par une règle `allow`, et la syntaxe de chemin suit celle de `.gitignore`. Dans le fichier `.claude/settings.json` du projet :
+Pour **imposer** la règle 2, les deux outils permettent de refuser l'écriture dans un chemin ; seul le geste diffère.
+
+**Avec Claude Code.** La documentation des permissions permet de refuser l'édition d'un chemin : les règles `deny` sont évaluées en premier et ne peuvent pas être contournées par une règle `allow`, et la syntaxe de chemin suit celle de `.gitignore`. Dans le fichier `.claude/settings.json` du projet :
 
 ```json
 {
@@ -907,7 +909,11 @@ Pour **imposer** la règle 2, la documentation des permissions de Claude Code pe
 }
 ```
 
-Cette règle empêche les outils d'édition de l'agent de modifier `test/`. Deux précautions tirées de la même documentation : une règle `Edit` couvre les outils de fichiers intégrés et les commandes de fichiers que Claude Code reconnaît, **mais pas** un programme arbitraire (par exemple un script Python qui écrit lui-même dans des fichiers) ; pour une barrière au niveau du système, il faut activer le **bac à sable** (*sandbox*). Et le format précis des règles évolue : relisez la page « Configure permissions » de la documentation avant de vous y fier (état consulté le 6 octobre 2026). Autre garde-fou, indépendant de l'agent : l'**intégration continue** (vue au bloc CI/CD de la séance), qui relance tous les tests sur une machine distante à chaque modification.
+Cette règle empêche les outils d'édition de l'agent de modifier `test/`. Deux précautions tirées de la même documentation : une règle `Edit` couvre les outils de fichiers intégrés et les commandes de fichiers que Claude Code reconnaît, **mais pas** un programme arbitraire (par exemple un script Python qui écrit lui-même dans des fichiers) ; pour une barrière au niveau du système, il faut activer le **bac à sable** (*sandbox*). Et le format précis des règles évolue : relisez la page « Configure permissions » de la documentation avant de vous y fier (état consulté le 6 octobre 2026).
+
+**Avec Antigravity.** Il n'existe pas de fichier de permissions à mettre dans le dépôt : les règles se règlent sur chaque poste, dans la liste **Deny** des réglages de l'application (Settings > General, ou Settings > Projects pour ce seul projet). La règle s'écrit `write_file(test/)`. Elle est déduite de la syntaxe `action(cible)` de la page « Permissions » (dont un exemple voisin est `write_file(.git/)`) et n'a pas été essayée (documentation lue le 29 novembre 2026). Pour une barrière qui voyage avec le dépôt, Antigravity propose un **hook** `PreToolUse`, déclaré dans `.agents/hooks.json`, qui refuse les outils d'écriture (`write_to_file`, `replace_file_content`, `multi_replace_file_content`) quand le chemin visé est sous `test/` : exemple et limites dans la section 8.3 du chapitre 6. Comme pour Claude Code, une commande du terminal qui écrirait elle-même dans `test/` n'est pas un outil d'écriture : la documentation ne dit pas qu'une règle `write_file` la couvre.
+
+Autre garde-fou, indépendant de l'agent et commun aux deux outils : l'**intégration continue** (vue au bloc CI/CD de la séance), qui relance tous les tests sur une machine distante à chaque modification.
 
 Ce réglage est **contraignant** : si vous voulez à l'étape suivante ajouter un test, c'est vous qui l'éditez (votre éditeur n'est pas concerné par la règle de l'agent).
 
@@ -1046,7 +1052,7 @@ Code minimal dans `_EtatEcranLangton` : rendre `_monde` modifiable, ajouter la m
 
 ## Glossaire du chapitre
 
-- **Agent** : programme à base d'IA qui peut lire, modifier des fichiers et lancer des commandes (ici Claude Code).
+- **Agent** : programme à base d'IA qui peut lire, modifier des fichiers et lancer des commandes (ici Claude Code ou Antigravity).
 - **Alias de type (`typedef`)** : surnom donné à un type existant (ici `Position`).
 - **Analyse statique (`dart analyze`)** : vérification automatique du code sans l'exécuter (fautes de frappe, avertissements).
 - **API REST** : moyen pour un programme de répondre à des requêtes envoyées par le réseau (ici le serveur Rust du dépôt).
@@ -1091,7 +1097,7 @@ Code minimal dans `_EtatEcranLangton` : rendre `_monde` modifiable, ajouter la m
 - **Kent Beck, *Test-Driven Development by Example* (2002)** et les méthodes « faire semblant » et « trianguler » : ouvrage non relu ; date d'après les notes de séance.
 - **Revirement de Robert C. Martin (juillet 2026) et désaccord avec Grady Booch** : repris de `sources/craft.md`, non revérifiés à la source.
 - **Version de `bdd_widget_test`** : 2.1.4 résolue le 6 octobre 2026 ; à revérifier avant installation.
-- **Format des règles de permissions Claude Code** : peut évoluer ; relire la documentation.
+- **Format des règles de permissions (Claude Code et Antigravity)** : peut évoluer ; relire la documentation. La règle Antigravity `write_file(test/)` est déduite de la syntaxe de la page « Permissions », non essayée.
 
 ---
 

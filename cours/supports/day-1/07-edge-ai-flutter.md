@@ -417,7 +417,7 @@ Tableau de synthèse, **état au 6 octobre 2026**, fondé sur les pages officiel
 4. Évaluer sur le jeu de test fictif et consigner les résultats (tableau : modèle, taille, temps, score).
 5. Décider avec des chiffres : local, cloud ou hybride.
 
-Pour que l'agent de code (Claude Code) vous aide sans halluciner d'API, donnez-lui dans le fichier d'instructions du projet l'adresse de la documentation à jour (flutteredge.ai) et le nom actuel du paquet (`flutter_edge_ai`, et non `flutter_gemma`) : un assistant entraîné avant le renommage connaît surtout l'ancien nom. C'est une recommandation de bon sens du cours, pas un fait sourcé.
+Pour que l'agent de code (Claude Code ou Antigravity) vous aide sans halluciner d'API, donnez-lui dans le fichier d'instructions du projet (`AGENTS.md`) l'adresse de la documentation à jour (flutteredge.ai) et le nom actuel du paquet (`flutter_edge_ai`, et non `flutter_gemma`) : un assistant entraîné avant le renommage connaît surtout l'ancien nom. C'est une recommandation de bon sens du cours, pas un fait sourcé.
 
 ## Glossaire du chapitre
 
