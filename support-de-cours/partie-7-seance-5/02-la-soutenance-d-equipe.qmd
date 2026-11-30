@@ -1,4 +1,4 @@
-<!-- source: cours/supports/day-5/02-la-soutenance-d-equipe.md · synchro: 2026-11-28 -->
+<!-- source: cours/supports/day-5/02-la-soutenance-d-equipe.md · synchro: 2026-11-29 -->
 
 # La soutenance d'équipe : démonstration, « sous le capot », conformité {#sec-soutenance-equipe}
 
@@ -240,12 +240,12 @@ En direct d'abord. L'enregistrement et le jeu de données de secours ne sortent 
 
 ### Le harnais {#sec-sout-6-1}
 
-Le **harnais** est ce qui encadre l'agent : contexte, règles, tests, permissions (programme, philosophie pédagogique). Vous l'avez construit en séance 2 (chapitre [-@sec-configurer-claude-code] de la séance 2 : sections « `CLAUDE.md` : générer, puis réduire », « Les permissions : écrire, puis tester » et « Les hooks : des automatismes garantis ») et complété en séance 4 (les trois verrous de `test/acceptance/`, chapitre [-@sec-test-acceptation] de la séance 4, section [-@sec-acceptation-9]). Ce qui se montre, sans lire de code :
+Le **harnais** est ce qui encadre l'agent : contexte, règles, tests, permissions (programme, philosophie pédagogique). Le critère « Harnais et tests » (2 points) le détaille : « `AGENTS.md` utile et à jour, garde-fous de l'agent (permissions et hooks, dont `test/acceptance/**` protégé), tests pertinents (unitaires, intégrité, scénarios BDD, acceptation), aucun test supprimé ou assoupli ». Vous l'avez construit en séance 2 (chapitre [-@sec-configurer-claude-code] de la séance 2 : le fichier d'instructions `AGENTS.md`, les permissions et garde-fous, les hooks, pour Claude Code comme pour Antigravity) et complété en séance 4 (les trois verrous de `test/acceptance/`, chapitre [-@sec-test-acceptation] de la séance 4, section [-@sec-acceptation-9]). Ce qui se montre, sans lire de code :
 
 | Pièce du harnais | La preuve observable |
 |---|---|
-| `CLAUDE.md` « utile et à jour » | Une règle ajoutée en cours de projet, et la PR qui l'a ajoutée (règle du jeu n° 9 : « Toute règle apprise y est ajoutée ») |
-| Les permissions, dont `test/acceptance/**` protégé | Le refus de l'agent quand on lui demande d'écrire dans ce dossier (chapitre [-@sec-test-acceptation] de la séance 4, section [-@sec-acceptation-9-1]) |
+| `AGENTS.md` « utile et à jour » | Une règle ajoutée en cours de projet, et la PR qui l'a ajoutée (règle du jeu n° 9 : « Toute règle apprise y est ajoutée ») |
+| Les garde-fous de l'agent (permissions et hooks), dont `test/acceptance/**` protégé | Le refus de l'agent quand on lui demande d'écrire dans ce dossier, avec l'outil de l'équipe : règle `deny` de `.claude/settings.json` pour Claude Code, hook de `.agents/hooks.json` pour Antigravity (chapitre [-@sec-test-acceptation] de la séance 4, section [-@sec-acceptation-9-1]) ; à défaut d'essai en direct, le message de refus noté dans la PR des verrous |
 | Les tests | La dernière ligne de `flutter test`, et la pastille verte du dernier commit de `main` |
 | Le test d'architecture de votre thème | Thème B : le test qui échoue si un `60` ou un `3600` apparaît dans `domain/` ailleurs que dans `unites.dart` (énoncé du thème) |
 
@@ -378,7 +378,7 @@ Sur le dépôt du cours, qui n'a pas cette étiquette, la commande a répondu un
 |---|---|
 | Ce que l'agent a fait | Il a divisé des secondes par des minutes sans convertir : la performance était 60 fois trop élevée, et le plafond à 100 % masquait l'erreur. |
 | Comment vous l'avez repéré | Par une preuve : un cas d'acceptation rouge, une valeur affichée à 100 % partout, un test modifié dans la liste des fichiers de la PR. |
-| Ce que vous en avez fait | Modification refusée, correction demandée, règle ajoutée à `CLAUDE.md`, test d'architecture ajouté. |
+| Ce que vous en avez fait | Modification refusée, correction demandée, règle ajoutée à `AGENTS.md`, test d'architecture ajouté. |
 
 L'énoncé de chaque thème décrit un piège, avec la mention « À documenter comme cas d'erreur d'agent » : la lune en dur (A), les unités mélangées (B), les données réelles collées (C). Vos deux cas peuvent être ceux-là ou d'autres ; ce qui compte est qu'ils soient **arrivés**.
 
@@ -657,7 +657,7 @@ Documents du cours :
 - Le programme détaillé (@sec-programme-detaille) : philosophie pédagogique (« Humans steer, agents execute », « Honnêteté sur les preuves ») ; rôles d'équipe ; séance 5 (objectifs, matériel et prérequis, « Format de la soutenance (contrainte de logistique) », blocs 1 à 7, ordre de coupe, « Ne se sacrifient jamais », livrable, definition of done) ; section [-@sec-pd-travail] (sprint final : charge, calendrier, répétition) ; section [-@sec-pd-evaluation] (grille sur 20, repères pour la notation, format de la soutenance, dossier de rendu, règles d'usage de l'IA) ; section [-@sec-pd-stack] (socle commun, règles du jeu) ; section [-@sec-pd-conformite] (conformité, ligne de la séance 5) ; section « Risques et parades » (risques « Panne le jour de la soutenance » et « Confiance excessive dans les chiffres ») ; séance 4, bloc 7.
 - Les thèmes (@sec-themes) : rôles dans l'équipe, cas d'acceptation du thème B (cas 2), pièges d'agent, mesures de conformité, « Livrable minimum viable » et « Effet « wow » pour la soutenance » des thèmes A, B et C.
 - Le module de conformité (@sec-conformite) : sections [-@sec-conf-gabarit] (gabarit, rubriques 12 et 13) et [-@sec-conf-validation] (no-go par défaut, portée d'un « go »).
-- Séance 1 : @sec-craft-ia (sections « Trois questions avant de croire un chiffre », « METR (juillet 2025) : l'impression de vitesse n'est pas la vitesse » et « Garder son esprit critique »). Séance 2 : @sec-configurer-claude-code (sections « `CLAUDE.md` : générer, puis réduire », « Les permissions : écrire, puis tester » et « Les hooks : des automatismes garantis ») ; @sec-demarrer-projet (sections « Ouvrir la PR avec le modèle » et « Pourquoi ce suivi »). Séance 3 : @sec-travailler-a-plusieurs (section [-@sec-equipe-4-4]) ; @sec-premiere-user-story (sections [-@sec-story-8], [-@sec-story-9-1] et [-@sec-story-9-3]) ; @sec-donnees (sections [-@sec-donnees-3], [-@sec-donnees-5], [-@sec-donnees-6] et [-@sec-donnees-8]). Séance 4 : @sec-test-acceptation (sections [-@sec-acceptation-7-4], [-@sec-acceptation-8] et [-@sec-acceptation-9]) ; @sec-ci-publication (sections [-@sec-cipub-5-3], [-@sec-cipub-5-4], [-@sec-cipub-6-3], [-@sec-cipub-9] et [-@sec-cipub-11]) ; @sec-securite-audit (sections [-@sec-audit-2-3] et [-@sec-audit-9-3]) ; @sec-ai-act-rssi (sections [-@sec-aiact-6-2] et [-@sec-aiact-7] à [-@sec-aiact-10]).
+- Séance 1 : @sec-craft-ia (sections « Trois questions avant de croire un chiffre », « METR (juillet 2025) : l'impression de vitesse n'est pas la vitesse » et « Garder son esprit critique »). Séance 2 : @sec-configurer-claude-code (sections « `AGENTS.md` : générer, puis réduire », « Les permissions : écrire, puis tester » et « Les hooks : des automatismes garantis ») ; @sec-demarrer-projet (sections « Ouvrir la PR avec le modèle » et « Pourquoi ce suivi »). Séance 3 : @sec-travailler-a-plusieurs (section [-@sec-equipe-4-4]) ; @sec-premiere-user-story (sections [-@sec-story-8], [-@sec-story-9-1] et [-@sec-story-9-3]) ; @sec-donnees (sections [-@sec-donnees-3], [-@sec-donnees-5], [-@sec-donnees-6] et [-@sec-donnees-8]). Séance 4 : @sec-test-acceptation (sections [-@sec-acceptation-7-4], [-@sec-acceptation-8] et [-@sec-acceptation-9]) ; @sec-ci-publication (sections [-@sec-cipub-5-3], [-@sec-cipub-5-4], [-@sec-cipub-6-3], [-@sec-cipub-9] et [-@sec-cipub-11]) ; @sec-securite-audit (sections [-@sec-audit-2-3] et [-@sec-audit-9-3]) ; @sec-ai-act-rssi (sections [-@sec-aiact-6-2] et [-@sec-aiact-7] à [-@sec-aiact-10]).
 
 Dépôt-modèle (relu le 27 novembre 2026) : `.github/pull_request_template.md` (rubrique « Suivi ») ; `docs/fiche_conformite.md` ; `docs/ARCHITECTURE.md` (section 7, la base sur le web) ; `themes/PROJET-B.md` (« Ce que l'outil ne fera pas / limites », « Décisions de l'équipe ») ; `JOURNAL.md` ; `README.md` (« Démarrer »).
 

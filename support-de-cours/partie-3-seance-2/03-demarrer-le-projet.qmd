@@ -1,9 +1,9 @@
-<!-- source: cours/supports/day-2/03-demarrer-le-projet-d-equipe.md · synchro: 2026-11-28 -->
+<!-- source: cours/supports/day-2/03-demarrer-le-projet-d-equipe.md · synchro: 2026-11-29 -->
 
 # Démarrer le projet d'équipe {#sec-demarrer-projet}
 
 ::: {.callout-note title="État des connaissances"}
-État des outils vérifié le 19 novembre 2026 (git 2.53.0, gh 2.100.0, Flutter 3.50.0 sur le poste de rédaction). Les extraits et les commandes du dépôt-modèle ont été relus et exécutés le 26 novembre 2026 avec Flutter 3.50.1, sous Linux seulement ; presque rien n'a été exécuté sur GitHub : seul l'essai du script de création des dépôts, le 27 novembre 2026, s'est fait en ligne, et les autres étapes qui passent par GitHub sont décrites d'après la documentation et le programme (voir « Points non vérifiés » en fin de chapitre). Les dates du calendrier sont celles du programme (@sec-programme-detaille), qui fait foi.
+État des outils vérifié le 19 novembre 2026 (git 2.53.0, gh 2.100.0, Flutter 3.50.0 sur le poste de rédaction). Les extraits et les commandes du dépôt-modèle ont été relus et exécutés le 26 novembre 2026 avec Flutter 3.50.1, sous Linux seulement ; presque rien n'a été exécuté sur GitHub : seul l'essai du script de création des dépôts, le 27 novembre 2026, s'est fait en ligne, et les autres étapes qui passent par GitHub sont décrites d'après la documentation et le programme (voir « Points non vérifiés » en fin de chapitre). Les fichiers d'agent du dépôt-modèle ont été revus le 29 novembre 2026, pour les deux agents de code pris en charge (Claude Code et Antigravity) ; rien n'a été essayé dans Antigravity. Les dates du calendrier sont celles du programme (@sec-programme-detaille), qui fait foi.
 :::
 
 Ce chapitre accompagne le troisième temps de la séance : vous quittez le dépôt d'essai et vous entrez dans le **vrai dépôt de votre équipe**. Il commence par ce qui se décide en ouverture de séance (constituer l'équipe, choisir un thème), puis suit l'ordre de l'atelier : comprendre où ranger quoi, faire démarrer le projet sur chaque poste, décider du périmètre dans `PROJET.md`, faire passer une première modification par une pull request relue, vérifier que `main` est protégée, puis laisser au dépôt de quoi vous retrouver à la séance suivante et tout au long du projet.
@@ -12,7 +12,7 @@ Ce chapitre accompagne le troisième temps de la séance : vous quittez le dép�
 
 - Votre équipe se constitue **en début de séance**, après la présentation des trois thèmes ; elle a un **thème**, un **numéro** et des **gardiens** : un gardien n'est pas celui qui fait tout, c'est celui qui vérifie que c'est fait.
 - Le projet est rangé en **trois couches** (`presentation`, `domain`, `data`) et en **fonctionnalités** (une fonctionnalité, un dossier). Vous n'avez pas à savoir écrire ce code ; vous devez savoir **où il va**, parce que c'est ce que vous contrôlerez quand l'agent vous proposera quelque chose.
-- Deux fichiers fournis servent de premier contexte à l'agent et à vous : `CLAUDE.md` (commandes, règles, interdits) et `docs/ARCHITECTURE.md` (les couches et les conventions).
+- Deux fichiers fournis servent de premier contexte à l'agent et à vous : `AGENTS.md` (commandes, règles, interdits ; lu par Claude Code à travers un `CLAUDE.md` d'une ligne, par Antigravity directement) et `docs/ARCHITECTURE.md` (les couches et les conventions).
 - Un dépôt « tient debout » quand cinq commandes passent sur **chaque** poste : cloner, `flutter pub get`, `build_runner`, `flutter test`, `flutter run -d chrome`. Le projet demande **Flutter 3.50 ou plus récent** : `flutter upgrade` est permis pour y arriver, `flutter pub upgrade` est interdit.
 - `PROJET.md` est un **document de décision** : l'agent aide à rédiger, l'équipe décide. Les stories du socle sont obligatoires ; parmi les autres, vous en retenez trois à cinq pour commencer.
 - Toute modification passe par une **branche**, une **PR** rédigée avec le modèle du dépôt, une **relecture** par un coéquipier, puis une fusion. `main` refuse le reste, et vous le constaterez vous-mêmes.
@@ -23,7 +23,7 @@ Ce chapitre accompagne le troisième temps de la séance : vous quittez le dép�
 
 ## Pourquoi ce chapitre
 
-Jusqu'ici, vous vous êtes entraînés : git dans un dépôt d'essai (@sec-git), la configuration de Claude Code dans ce même dépôt (@sec-configurer-claude-code). Rien de ce que vous y avez fait ne pouvait gêner quelqu'un d'autre. À partir de maintenant, vous travaillez à plusieurs dans un dépôt **public**, qui sera lu par vos coéquipiers, par une autre équipe en séances 3 et 4 et par l'enseignant.
+Jusqu'ici, vous vous êtes entraînés : git dans un dépôt d'essai (@sec-git), la configuration de votre agent de code dans ce même dépôt (@sec-configurer-claude-code). Rien de ce que vous y avez fait ne pouvait gêner quelqu'un d'autre. À partir de maintenant, vous travaillez à plusieurs dans un dépôt **public**, qui sera lu par vos coéquipiers, par une autre équipe en séances 3 et 4 et par l'enseignant.
 
 Le chapitre ne redit pas ce que les autres expliquent. Les gestes git sont dans le chapitre [-@sec-git], la configuration de l'agent dans le chapitre [-@sec-configurer-claude-code], les fiches à suivre en pratique dans l'annexe [-@sec-fiches]. Flutter, le TDD et les patrons d'architecture ont leurs chapitres dans la séance 1 (@sec-guide-flutter, @sec-pratique-craft-flutter et @sec-design-patterns) : vous trouverez ici les renvois précis.
 
@@ -65,7 +65,7 @@ Avant de classer les thèmes, sachez que le thème C demande plus de travail de 
 
 | Taille de l'équipe | Rôles |
 |---|---|
-| 3 membres | **Gardien produit et conformité** (`PROJET.md`, cas d'acceptation, fiche de conformité) ; **gardien des données** (modèle, migrations, jeu de données de départ) ; **gardien du harnais et de la CI** (`CLAUDE.md`, permissions, GitHub Actions) |
+| 3 membres | **Gardien produit et conformité** (`PROJET.md`, cas d'acceptation, fiche de conformité) ; **gardien des données** (modèle, migrations, jeu de données de départ) ; **gardien du harnais et de la CI** (`AGENTS.md`, garde-fous de l'agent : permissions et hooks, GitHub Actions) |
 | 4 membres | Les trois rôles ci-dessus, avec un **gardien conformité** distinct (fiche, pseudonymisation, contact avec le RSSI) |
 | 5 membres | Les quatre rôles, plus un **gardien de la démonstration** (README testé à froid, jeu de données de soutenance) |
 
@@ -161,7 +161,10 @@ Le dépôt de votre équipe est une copie du dépôt-modèle de l'enseignant. Il
 | Fichier ou dossier | Rôle | En séance 2 |
 |---|---|---|
 | `README.md` | Version de Flutter, commandes après le clone, commandes de vérification avant une PR (celles de la CI), contenu du dépôt | À lire en premier |
-| `CLAUDE.md` et `.claude/settings.json` | Instructions de l'agent et permissions (dont le refus de lire `.env`, d'écrire dans `test/acceptance/` et de lancer `flutter pub upgrade`) | À lire (@sec-projet-contexte) |
+| `AGENTS.md` | Instructions de l'agent, source unique pour Claude Code et Antigravity : commandes, règles, interdits | À lire (@sec-projet-contexte) |
+| `CLAUDE.md` | Une seule ligne, `@AGENTS.md` : elle fait lire `AGENTS.md` à Claude Code | À laisser tel quel : toute règle va dans `AGENTS.md` |
+| `.claude/settings.json` | Garde-fous de Claude Code : des règles `deny` qui refusent de lire `.env`, d'écrire dans `test/acceptance/`, de lancer `rm -rf`, `git push --force` et `flutter pub upgrade` | À lire (@sec-projet-contexte) |
+| `.agents/hooks.json` et le script du dossier `tool/` qu'il appelle | Garde-fous d'Antigravity : un hook `PreToolUse` qui refuse la même liste | À lire (@sec-projet-contexte) |
 | `docs/ARCHITECTURE.md` | Les couches, l'injection, les conventions BLoC, la discipline TDD et BDD, la base et ses migrations, les rôles | À lire (@sec-projet-contexte) |
 | `PROJET.md` | Vision et user stories, pré-remplies pour votre thème | **À renseigner** (@sec-projet-projet-md) |
 | `themes/` | Les versions de `PROJET.md` des trois thèmes (`PROJET-A.md`, `PROJET-B.md`, `PROJET-C.md`) ; dossier supprimé à la création du dépôt d'équipe, sinon utilisé par le fichier d'attente `PROJET.md` | Normalement absent ; sinon, voir @sec-projet-projet-md |
@@ -180,13 +183,15 @@ Le dépôt de votre équipe est une copie du dépôt-modèle de l'enseignant. Il
 La CI (intégration continue, voir @sec-ci-cd) est active dès le départ : chaque PR affiche une pastille verte ou rouge. Elle ne **bloque** pas encore la fusion (elle deviendra obligatoire en séance 4), mais une pastille rouge se regarde.
 
 
-## Le contexte fourni : `CLAUDE.md` et `docs/ARCHITECTURE.md` {#sec-projet-contexte}
+## Le contexte fourni : `AGENTS.md` et `docs/ARCHITECTURE.md` {#sec-projet-contexte}
 
-Ces deux fichiers sont le **premier contexte** de votre agent. @sec-configurer-claude-code explique comment Claude Code lit `CLAUDE.md` et pourquoi il doit rester court ; on regarde ici ce que **celui du projet** vous dit. Ils sont pensés pour être réutilisables : vous pourrez les reprendre dans un autre projet Flutter.
+Ces deux fichiers sont le **premier contexte** de votre agent. @sec-cc-instructions explique comment votre agent lit `AGENTS.md` et pourquoi il doit rester court ; on regarde ici ce que **celui du projet** vous dit. Ils sont pensés pour être réutilisables : vous pourrez les reprendre dans un autre projet Flutter.
 
 Les extraits qui suivent sont recopiés du dépôt-modèle ; si votre équipe a déjà modifié ces fichiers, c'est la version de votre dépôt qui fait foi.
 
-### `CLAUDE.md`, lu ligne à ligne
+### `AGENTS.md`, lu ligne à ligne
+
+`AGENTS.md` est le fichier d'instructions commun aux deux agents de code. Claude Code le lit à travers le `CLAUDE.md` voisin, qui ne contient qu'une ligne, `@AGENTS.md` : c'est un import, il n'y a rien d'autre à y lire. Antigravity le lit directement.
 
 ```markdown
 # Projet d'équipe (Flutter, Clean Architecture)
@@ -223,10 +228,10 @@ Comment le lire :
 
 - **Commandes** : ce sont les vôtres aussi. Si vous ne deviez retenir qu'une section, ce serait celle-ci. La dernière (migrations) ne sert qu'à partir de la séance 3.
 - **Règles** : chacune se **vérifie**. Vous pouvez ouvrir un fichier de `domain/` et regarder ses premières lignes (les `import`) : si l'une mentionne `data` ou `presentation`, la règle est enfreinte. De même, le constructeur d'un Cubit ne doit recevoir que des cas d'usage, et aucun fichier ne doit importer `package:flutter/material.dart`.
-- **Interdits** : ce sont des **demandes** faites au modèle. Les plus graves sont doublées par une **contrainte** dans `.claude/settings.json` (voir @sec-configurer-claude-code : une consigne est une demande, une permission est une contrainte). Ouvrez ce fichier et repérez les règles qui refusent la lecture de `.env`, l'écriture dans `test/acceptance/` et la commande `flutter pub upgrade`.
+- **Interdits** : ce sont des **demandes** faites au modèle. Les plus graves sont doublées par une **contrainte** (voir @sec-configurer-claude-code : une consigne est une demande, une permission est une contrainte). Pour Claude Code, ce sont les règles `deny` de `.claude/settings.json` : ouvrez ce fichier et repérez celles qui refusent la lecture de `.env`, l'écriture dans `test/acceptance/` et la commande `flutter pub upgrade`. Pour Antigravity, c'est le hook de `.agents/hooks.json`, qui fait appeler, avant chaque commande, lecture ou écriture de fichier, un script du dossier `tool/` écrit pour refuser la même liste. Si vous utilisez Antigravity, ajoutez aussi ces refus aux réglages de votre poste (voir @sec-cc-antigravity-refus) : d'après sa documentation, les règles Deny d'Antigravity ne voyagent pas avec le dépôt.
 - **Avant de dire « c'est terminé »** : l'agent doit fournir une preuve, pas une affirmation. La liste exacte des commandes est dans le `README.md` : ce sont celles que la CI lance à chaque PR.
 
-Ce fichier vit : c'est la règle du jeu n° 9 (voir @sec-projet-regles). Quand l'équipe apprend quelque chose (« l'agent mélange les minutes et les secondes »), elle l'écrit dans `CLAUDE.md`, par une PR, sous la responsabilité du gardien du harnais.
+Ce fichier vit : c'est la règle du jeu n° 9 (voir @sec-projet-regles). Quand l'équipe apprend quelque chose (« l'agent mélange les minutes et les secondes »), elle l'écrit dans `AGENTS.md`, par une PR, sous la responsabilité du gardien du harnais. Un seul fichier à modifier : les deux agents le lisent.
 
 ### `docs/ARCHITECTURE.md`, ce que vous devez y trouver
 
@@ -325,7 +330,7 @@ Pourquoi `build_runner` : les fichiers générés **ne sont pas versionnés** (g
 
 Le premier `flutter test` télécharge une copie de SQLite pour votre système : il faut une connexion Internet cette fois-là. Le `README.md` du dépôt ajoute à cette liste `flutter analyze` (on doit voir `No issues found!`), qui fait partie des commandes à lancer avant chaque PR.
 
-Ouvrez ensuite le dossier dans VS Code (`code .`), puis lancez Claude Code **dans ce dossier** : c'est à cette condition qu'il lit le `CLAUDE.md` et les permissions du projet (voir @sec-configurer-claude-code).
+Ouvrez ensuite le dossier dans VS Code (`code .`), puis lancez votre agent **sur ce dossier** (Claude Code : `claude` dans le terminal intégré ; Antigravity : un projet créé sur ce dossier) : c'est à cette condition qu'il lit `AGENTS.md` et les garde-fous du dépôt (voir @sec-cc-terminal). Avec Antigravity, les règles Deny se règlent en plus sur chaque poste : faites-le avant de confier une tâche à l'agent (voir @sec-cc-antigravity-refus).
 
 ### Quand ça échoue
 
@@ -417,7 +422,7 @@ Votre travail d'équipe est de relire le fichier, de **retenir trois à cinq use
 
 `PROJET.md` est un document, pas du code : l'agent peut vous aider à le rédiger. Il est utile pour reformuler une story au bon format, proposer des critères d'acceptation, signaler une ambiguïté (« que se passe-t-il si un arrêt commence avant le quart ? »). Il n'est pas légitime pour **choisir** : le périmètre engage l'équipe, pas l'outil.
 
-Une façon de faire qui marche : passez en mode plan (voir @sec-configurer-claude-code), et demandez « relis `PROJET.md` ; pour chaque user story, propose deux critères d'acceptation vérifiables et signale ce qui est ambigu ; ne modifie rien ». Vous discutez ses propositions à voix haute, vous en gardez certaines, vous en écartez d'autres, et **vous notez lesquelles** : vous en aurez besoin dans la description de la PR.
+Une façon de faire qui marche : passez en mode plan (commande `/plan` dans les deux outils ; voir @sec-cc-mode-plan), et demandez « relis `PROJET.md` ; pour chaque user story, propose deux critères d'acceptation vérifiables et signale ce qui est ambigu ; ne modifie rien ». Vous discutez ses propositions à voix haute, vous en gardez certaines, vous en écartez d'autres, et **vous notez lesquelles** : vous en aurez besoin dans la description de la PR.
 
 ::: {.callout-tip title="À retenir"}
 L'agent aide à rédiger, l'équipe décide. Ce que vous refusez à l'agent est une information aussi utile que ce que vous acceptez.
@@ -507,7 +512,7 @@ Le relecteur est un **coéquipier autre que l'auteur**. Il ouvre la PR sur GitHu
 2. Elle fait ce qu'elle annonce : je l'ai vue fonctionner (scénario, tests verts, application lancée), et les fichiers touchés correspondent à l'annonce.
 3. Les vérifications passent : `flutter analyze`, `flutter test`.
 4. Aucun secret, aucune donnée réelle ou personnelle.
-5. Aucun test supprimé ni affaibli, et les règles de `CLAUDE.md` sont respectées.
+5. Aucun test supprimé ni affaibli, et les règles d'`AGENTS.md` sont respectées.
 
 Le programme fixe le nombre de lignes de cette checklist ; leur texte est repris sur la fiche D de l'annexe [-@sec-fiches].
 
@@ -573,7 +578,7 @@ git reset --hard origin/main
 Cette commande remet votre branche `main` locale **exactement** dans l'état de celle de GitHub. Elle est justifiée ici, et dangereuse ailleurs : elle **supprime sans retour** les commits locaux qui n'ont pas été poussés et toutes les modifications non commitées du dossier. Avant de la taper, lancez `git status` et vérifiez que vous n'avez rien d'autre en cours que le commit de test. C'est une commande que vous ne laissez pas un agent lancer à votre place.
 
 ::: {.callout-tip title="À retenir"}
-La protection de `main` est à git ce que la permission `deny` est à l'agent : une contrainte appliquée par l'outil, pas une consigne. Dans les deux cas, on la teste.
+La protection de `main` est à git ce qu'un refus configuré est à l'agent : une contrainte appliquée par l'outil, pas une consigne. Dans les deux cas, on la teste.
 :::
 
 
@@ -652,7 +657,7 @@ Si votre équipe n'a pas terminé l'initialisation en séance 2 (première PR re
 - **Pas de `flutter pub upgrade`, et pas de nouveau `flutter upgrade` sans raison.** `flutter upgrade` (qui met à jour Flutter) a servi au début de la séance 2 pour passer à Flutter 3.50 ; ensuite, gardez une version compatible avec celle de la CI (3.50.1), qui fait foi. `flutter pub upgrade` changerait les bibliothèques, dont les versions sont verrouillées pour que le projet démarre à l'identique sur tous les postes : il est interdit, et refusé à l'agent.
 - **Rien de personnel dans le dépôt, même pour tester** : ni liste de noms, ni export d'un stage, ni capture d'écran d'une messagerie. C'est la règle d'or.
 - **Pas de secret** dans le dépôt ni dans un prompt.
-- Claude Code et les modèles changent vite : **notez la version** que vous utilisez (`claude --version`) et relisez vos permissions après chaque mise à jour (voir @sec-configurer-claude-code).
+- Les agents de code et les modèles changent vite : **notez la version** que vous utilisez (Claude Code : `claude --version` ; pour Antigravity, l'emplacement où l'application affiche sa version n'est pas documenté : notez la version de l'installeur que vous avez téléchargé) et refaites le test de vos refus après chaque mise à jour (voir @sec-cc-permissions).
 
 ::: {.callout-tip title="À retenir"}
 Le tag `s2-fin` et l'état courant de `JOURNAL.md` sont votre repère de fin de séance : à la séance 3, vous repartez de là.
@@ -670,8 +675,8 @@ Elles valent pour toute la durée du projet. Vous avez déjà pratiqué les quat
 5. **Jamais de secrets dans le dépôt** (clés d'API, mots de passe, jetons). Le dépôt est public : nom, PR et commits y sont visibles, d'où l'adresse noreply de GitHub.
 6. **Données fictives uniquement.** Aucune donnée personnelle réelle, ni dans le dépôt, ni dans un prompt.
 7. **On ne triche pas avec les tests.** Pas de test supprimé, désactivé ou assoupli. `test/acceptance/` n'est modifié que par un humain, dans une PR relue.
-8. **Agent sous contrôle.** Mode manuel (le programme écrit « permissions par défaut », ce qui ne désigne plus le mode manuel depuis que le mode auto est le mode de démarrage ; voir @sec-cc-mode-manuel) ; pas de mode « sans confirmation » sur sa machine personnelle ; actions destructrices refusées par configuration ; un agent par étudiant, sur sa propre branche.
-9. **`CLAUDE.md` est maintenu.** Toute règle apprise y est ajoutée.
+8. **Agent sous contrôle.** Mode manuel avec Claude Code ; avec Antigravity, préréglage Request Review, qui en est le pendant le plus proche : il soumet les commandes à votre accord, pas les modifications de fichiers du projet (le programme écrit « permissions par défaut », ce qui ne désigne plus le mode manuel depuis que le mode auto est le mode de démarrage, ni le préréglage « Default » d'Antigravity, qui n'est pas celui du cours : le préréglage du cours est Request Review ; voir @sec-cc-mode-manuel) ; pas de mode « sans confirmation » sur sa machine personnelle (dans Antigravity, le préréglage Turbo) ; actions destructrices refusées par configuration ; un agent par étudiant, sur sa propre branche.
+9. **`AGENTS.md` est maintenu.** Toute règle apprise y est ajoutée, pour les deux agents à la fois.
 10. **Aucune mise en usage réelle sans validation du RSSI.** La règle s'applique dès qu'un outil sort de la formation, même s'il est temporaire.
 
 
@@ -723,7 +728,8 @@ Elles valent pour toute la durée du projet. Vous avez déjà pratiqué les quat
 
 ::: {.callout-note title="Points non vérifiés"}
 
-- **Dépôt-modèle vérifié sous Linux seulement.** Les extraits recopiés du dépôt-modèle (arborescence simplifiée, `CLAUDE.md`, scénario `.feature`, test de BLoC, `PROJET.md` du thème B, modèle de PR) et le résumé de `docs/ARCHITECTURE.md` ont été relus le 26 novembre 2026, et les commandes de mise en route et de vérification y ont été exécutées sous Linux avec Flutter 3.50.1 : 32 tests verts, `flutter analyze` sans remarque, build web ouvert dans Chrome. Elles n'ont été essayées **ni sous Windows ni sous macOS**. Le dépôt-modèle est publié depuis le 27 novembre 2026 dans l'organisation de la formation comme dépôt modèle ; sa CI y a tourné en ligne pour la première fois : verte du premier coup, environ 3 minutes.
+- **Dépôt-modèle vérifié sous Linux seulement.** Les extraits recopiés du dépôt-modèle (arborescence simplifiée, `AGENTS.md`, scénario `.feature`, test de BLoC, `PROJET.md` du thème B, modèle de PR) et le résumé de `docs/ARCHITECTURE.md` ont été relus le 26 novembre 2026, et les commandes de mise en route et de vérification y ont été exécutées sous Linux avec Flutter 3.50.1 : 32 tests verts, `flutter analyze` sans remarque, build web ouvert dans Chrome. Elles n'ont été essayées **ni sous Windows ni sous macOS**. Le dépôt-modèle est publié depuis le 27 novembre 2026 dans l'organisation de la formation comme dépôt modèle ; sa CI y a tourné en ligne pour la première fois : verte du premier coup, environ 3 minutes.
+- **Fichiers d'agent du dépôt-modèle** : `AGENTS.md` (le texte cité en section [-@sec-projet-contexte], qui était celui de `CLAUDE.md` jusqu'au 28 novembre 2026), le `CLAUDE.md` réduit à l'import, `.claude/settings.json` et `.agents/hooks.json` sont décrits d'après le dépôt-modèle en préparation le 29 novembre 2026 ; c'est le dépôt de votre équipe qui fait foi. Les refus de `.claude/settings.json` ont été vus refuser avec Claude Code (voir @sec-cc-test-appris). **Rien n'a été essayé dans Antigravity** : ni le hook du dépôt-modèle, ni les règles Deny par poste n'ont été vus refuser, et la lecture d'`AGENTS.md` par l'application n'a pas été observée.
 - **Exemples illustratifs** : la description de PR (voir @sec-projet-premiere-pr) et le journal (voir @sec-projet-journal) sont rédigés pour ce chapitre.
 - **Message de refus du push direct** : relevé le 27 novembre 2026 sur un dépôt d'équipe d'essai (section [-@sec-projet-verifier-protection]), avec git en anglais ; la traduction française de git n'a pas été relevée. La fusion d'une PR sans approbation a aussi été refusée ce jour-là (« At least 1 approving review is required by reviewers with write access. »), la PR étant marquée en attente de relecture.
 - **Ce qui passe par GitHub en ligne et n'a pas été exécuté** : le clone d'un dépôt d'équipe par un étudiant, `gh pr create --web`, l'affichage du modèle de PR dans le formulaire web, la relecture et les boutons de fusion de l'interface web, l'envoi du tag vers GitHub. Le dépôt créé par le script contient bien `.github/pull_request_template.md`. Les commandes ont été relues dans l'aide de `gh` 2.100.0 et dans la documentation de GitHub. Le fait que `--fill` saute le modèle de PR est déduit du code source de `gh`, pas de son manuel.
@@ -742,7 +748,7 @@ Documents du cours :
 - Le programme détaillé (@sec-programme-detaille) : séance 2 (blocs 3 et 8 à 10, definition of done), rôles d'équipe, travail entre les séances, règles d'usage de l'IA, pile, dépôt-modèle, règles du jeu, script de création des dépôts.
 - Les thèmes (@sec-themes) : pile technique du projet, organisation des équipes, thème B (user stories, scénario de la disponibilité, cas d'acceptation n° 2).
 - La séance 1 : @sec-craft-ia, @sec-guide-flutter, @sec-pratique-craft-flutter, @sec-ci-cd et @sec-design-patterns.
-- Le dépôt-modèle du projet (relu le 26 novembre 2026) : `README.md`, `CLAUDE.md`, `.claude/settings.json`, `docs/ARCHITECTURE.md`, `JOURNAL.md`, `.github/pull_request_template.md`, `.github/workflows/ci.yml`, la version de `PROJET.md` du thème B, `test/scenarios/jets/lancer_un_de.feature`, `test/features/jets/presentation/jets_cubit_test.dart`.
+- Le dépôt-modèle du projet (relu le 26 novembre 2026 ; fichiers d'agent revus le 29 novembre 2026) : `README.md`, `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, `.agents/hooks.json`, `docs/ARCHITECTURE.md`, `JOURNAL.md`, `.github/pull_request_template.md`, `.github/workflows/ci.yml`, la version de `PROJET.md` du thème B, `test/scenarios/jets/lancer_un_de.feature`, `test/features/jets/presentation/jets_cubit_test.dart`.
 
 Documentation officielle (consultée le 19 novembre 2026) :
 

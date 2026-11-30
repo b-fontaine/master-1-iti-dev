@@ -57,7 +57,7 @@ $ flutter test
 
 **Étape 3 · Terminer l'initialisation, si besoin.** Pas encore de première PR relue par un autre que son auteur dans `main`, ou refus d'un push direct sur `main` jamais constaté ? On le termine **maintenant**, avant toute user story : fiche C de la séance 2, à l'étape où vous vous étiez arrêtés. Notez dans `JOURNAL.md` ce qui a été terminé ce matin.
 
-**Étape 4 · Point d'équipe.** Où en est-on, qui tient quel rôle ? Les rôles sont **confirmés** : le gardien des données coordonne la migration (fiche K), le gardien produit et conformité la fiche de conformité (fiche J), le gardien du harnais `CLAUDE.md` et `JOURNAL.md` (fiche M). Un rôle change : le tableau des rôles de `PROJET.md` est mis à jour par une PR.
+**Étape 4 · Point d'équipe.** Où en est-on, qui tient quel rôle ? Les rôles sont **confirmés** : le gardien des données coordonne la migration (fiche K), le gardien produit et conformité la fiche de conformité (fiche J), le gardien du harnais `AGENTS.md` et `JOURNAL.md` (fiche M). Un rôle change : le tableau des rôles de `PROJET.md` est mis à jour par une PR.
 
 Si le temps le permet, un quiz éclair de cinq questions sur les séances 1 et 2 (Pratique : il saute en premier).
 
@@ -71,7 +71,7 @@ Si le temps le permet, un quiz éclair de cinq questions sur les séances 1 et 2
 
 L'exemple est celui du thème B : la disponibilité d'un quart (règles 2 et 3). Thèmes A et C : votre story est dans la rubrique « Première user story conseillée » de votre `PROJET.md`, votre scénario dans `cours/projets/themes.md` (chapitre 2, section 10).
 
-**Étape 1 · Demander un plan, et le critiquer**, avant d'écrire quoi que ce soit, scénario compris. En mode plan (`Maj+Tab`, ou `/plan <demande>`), l'agent lit et propose sans rien modifier. Donnez-lui le contexte (`CLAUDE.md`, `docs/ARCHITECTURE.md`, `PROJET.md` : la première user story conseillée et ses critères), la tâche (livrer la story en TDD, dans l'ordre de la section 5 d'`ARCHITECTURE.md` : le scénario d'abord, puis les tests unitaires, puis le code), les limites (règles de la story seulement ; pas de table drift, un repository en mémoire ; pas d'écran ; ni le `.feature` ni un test existant modifiés) et ce que vous attendez (fichiers, test écrit avant, commande qui prouve le rouge puis le vert). Avant d'approuver, vérifiez :
+**Étape 1 · Demander un plan, et le critiquer**, avant d'écrire quoi que ce soit, scénario compris. En mode plan (`/plan <demande>`, dans les deux outils ; avec Claude Code, aussi `Maj+Tab`), l'agent lit et propose sans rien modifier. Donnez-lui le contexte (`AGENTS.md`, `docs/ARCHITECTURE.md`, `PROJET.md` : la première user story conseillée et ses critères), la tâche (livrer la story en TDD, dans l'ordre de la section 5 d'`ARCHITECTURE.md` : le scénario d'abord, puis les tests unitaires, puis le code), les limites (règles de la story seulement ; pas de table drift, un repository en mémoire ; pas d'écran ; ni le `.feature` ni un test existant modifiés) et ce que vous attendez (fichiers, test écrit avant, commande qui prouve le rouge puis le vert). Avant d'approuver, vérifiez :
 
 | Question | Ce que vous attendez |
 |---|---|
@@ -82,7 +82,7 @@ L'exemple est celui du thème B : la disponibilité d'un quart (règles 2 et 3).
 | Quels tests ? | Les critères de `PROJET.md`, avec les valeurs de l'énoncé |
 | Que ne touche-t-il pas ? | Ni le `.feature` une fois relu, ni `test/acceptance/`, ni `pubspec.yaml` |
 
-Ce que vous refusez dans le plan va dans la rubrique « Proposé et refusé » de la PR. Le plan approuvé, on passe au scénario.
+Approuver : avec Claude Code, choisissez l'approbation, avec validation manuelle des modifications ; avec Antigravity, le plan est un artefact « Implementation Plan » : commentez-le en surlignant un passage, puis approuvez par le bouton « Proceed ». Ce que vous refusez dans le plan va dans la rubrique « Proposé et refusé » de la PR. Le plan approuvé, on passe au scénario.
 
 **Étape 2 · Une branche courte, depuis un `main` à jour.**
 
@@ -170,7 +170,7 @@ $ flutter test
 2. **Elle fait ce qu'elle annonce : je l'ai vue fonctionner (scénario, tests verts, application lancée), et les fichiers touchés correspondent à l'annonce.**
 3. **Les vérifications passent : `flutter analyze`, `flutter test`** (pastille de CI verte, ou résultat collé par l'auteur).
 4. **Aucun secret, aucune donnée réelle ou personnelle**, ni nom civil ni courriel, y compris dans la fiche de conformité et dans `JOURNAL.md`.
-5. **Aucun test supprimé ni affaibli, et les règles de `CLAUDE.md` sont respectées.**
+5. **Aucun test supprimé ni affaibli, et les règles d'`AGENTS.md` sont respectées.**
 
 **Si la PR livre une user story**
 
@@ -391,7 +391,7 @@ La revue croisée ne dispense pas des relectures internes : chaque étudiant ouv
 
 ## Fiche M · Bilan et livrable de fin de séance
 
-**En équipe ; le gardien du harnais tient la plume. Fini quand :** chaque ligne de la definition of done ci-dessous est vraie, `JOURNAL.md` et `CLAUDE.md` sont à jour dans `main`, et chacun sait ce qu'il fera (ou non) de la tâche facultative.
+**En équipe ; le gardien du harnais tient la plume. Fini quand :** chaque ligne de la definition of done ci-dessous est vraie, `JOURNAL.md` et `AGENTS.md` sont à jour dans `main`, et chacun sait ce qu'il fera (ou non) de la tâche facultative.
 
 **Le livrable de fin de séance (identique pour les trois thèmes).** **Première règle verte, modèle et migrations fusionnés, début de `docs/fiche_conformite.md` commité.** Détail : première user story livrée (scénario `.feature`, tests, code, PR relue), modèle de données (schéma, première migration, test d'intégrité), `docs/fiche_conformite.md` commité (rubriques 1 à 5), au moins une PR relue par une autre équipe.
 
@@ -403,7 +403,7 @@ La revue croisée ne dispense pas des relectures internes : chaque étudiant ouv
 - [ ] **Aucune donnée personnelle réelle dans le dépôt, la fiche existe et indique « données fictives » avec une justification, sans nom civil ni courriel.**
 - [ ] La fiche de conformité est commitée (rubriques 1 à 5) et a été relue par un coéquipier.
 
-**`JOURNAL.md` et `CLAUDE.md`, dans une même PR** (gardien du harnais) :
+**`JOURNAL.md` et `AGENTS.md`, dans une même PR** (gardien du harnais) :
 
 ```bash
 $ git switch main
@@ -412,7 +412,7 @@ $ git switch -c journal-s3
 ```
 
 1. Dans `JOURNAL.md`, réécrivez l'« État courant » : où on en est, prochaine étape, commandes clés, décisions, reste à faire. Notez ce qui a glissé et qui s'en charge.
-2. Dans `CLAUDE.md`, ajoutez la règle de données (proposition des supports, à reformuler si l'équipe le souhaite en gardant les trois idées). Section « Règles » :
+2. Dans `AGENTS.md`, ajoutez la règle de données (proposition des supports, à reformuler si l'équipe le souhaite en gardant les trois idées). Section « Règles » :
 
    ```markdown
    - Une seule migration à la fois, coordonnée par le gardien des données : avant de
@@ -506,7 +506,7 @@ Les autres termes (PR, conflit, scénario, étape, cas d'usage, Cubit, migration
 
 - **Les fiches n'ont pas été rejouées en tant que telles.** Elles condensent les chapitres 1 à 4, dont les commandes ont été exécutées sous Linux seulement, avec Flutter 3.50.1, sur une copie du dépôt-modèle (voir les points non vérifiés de chaque chapitre). Ni Windows ni macOS.
 - **Presque rien n'a été exécuté sur GitHub** : seul l'essai du script de création des dépôts (27 novembre 2026) s'est fait en ligne. `gh pr create --web`, `gh pr checkout`, les relectures, l'approbation par un coéquipier et la fusion avec suppression de la branche sont décrits d'après la documentation, le programme et les supports de la séance 2.
-- **Fiche H** : le travail avec l'agent (plan, critique) n'a pas été rejoué ; le nom de branche est un exemple. L'ordre des commits (test, puis code, pièce par pièce) suit l'historique obtenu au chapitre 2, section 9.1. Les commandes `git push -u origin <branche>` et `gh pr create --web` viennent de la fiche C de la séance 2.
+- **Fiche H** : le travail avec l'agent (plan, critique) n'a pas été rejoué, ni avec Claude Code ni avec Antigravity (l'artefact « Implementation Plan », le commentaire et le bouton « Proceed » sont décrits d'après la documentation d'Antigravity lue le 29 novembre 2026) ; le nom de branche est un exemple. L'ordre des commits (test, puis code, pièce par pièce) suit l'historique obtenu au chapitre 2, section 9.1. Les commandes `git push -u origin <branche>` et `gh pr create --web` viennent de la fiche C de la séance 2.
 - **Fiche K** : l'étape 7 suit le chapitre 4, section 5.3, étape 6 (« Commiter, puis vérifier comme la CI ») : le `git status --porcelain` n'est vide que si tout est commité. La résolution en version 3 a été jouée avec des branches locales, pas sur GitHub.
 - **Fiche L** : l'absence d'accès en écriture de l'équipe jumelée découle du script de création des dépôts, lancé en réel le 27 novembre 2026 pour une seule équipe d'essai sans que l'accès d'un compte extérieur à l'équipe soit vérifié ; le programme lui-même note une « variante à vérifier ».
 - **Fiche N** : les messages cités viennent des chapitres 1, 2 et 4 (sorties anglaises, `LC_ALL=C` pour git) ; ceux qui n'y figurent pas (mots-clés non reconnus sans `# language: fr`, étape sans fichier) sont décrits par leur effet, pas par un message relevé.
@@ -517,5 +517,6 @@ Les autres termes (PR, conflit, scénario, étape, cas d'usage, Cubit, migration
 
 - Chapitres 1 à 4 de ce support, qui portent le détail des sources et des vérifications (26 novembre 2026, Linux, git 2.53.0, gh 2.100.0, Flutter 3.50.1, drift 2.35.4).
 - `cours/programme-detaille.md` : séance 3 (blocs 1 à 11, ordre de coupe, « peut glisser », livrable, definition of done) ; section 5 (lignes S2 → S3 et S3 → S4).
-- Dépôt-modèle (`depot-modele/`) : `README.md` (commandes après le clone, « Vérifier avant une PR »), `CLAUDE.md`, `JOURNAL.md`, `docs/fiche_conformite.md`, `.github/pull_request_template.md`.
+- Dépôt-modèle (`depot-modele/`) : `README.md` (commandes après le clone, « Vérifier avant une PR »), `AGENTS.md` (et `CLAUDE.md`, qui l'importe), `JOURNAL.md`, `docs/fiche_conformite.md`, `.github/pull_request_template.md`.
 - Supports de la séance 2, chapitre 4 : fiches C et F.
+- Documentation d'Antigravity, lue le 29 novembre 2026 : https://antigravity.google/docs/plan/ et https://antigravity.google/docs/artifact-review/ (mode plan, artefact « Implementation Plan », bouton « Proceed »).

@@ -94,10 +94,10 @@ Le second fichier montré est `test/features/jets/presentation/jets_cubit_test.d
 
 ### 3.1 La demande
 
-C'est le premier geste de l'atelier, comme le prévoit le programme : **avant** d'écrire le scénario et avant toute ligne de code, on demande un plan et on le critique. Passez en mode plan (chapitre 2 de la séance 2, section 6) : l'agent lit, propose, et ne modifie rien tant que vous n'avez pas approuvé. Une demande qui marche contient le **contexte**, la **tâche**, les **limites** et ce que vous attendez en retour. Exemple, **rédigé pour ce chapitre** :
+C'est le premier geste de l'atelier, comme le prévoit le programme : **avant** d'écrire le scénario et avant toute ligne de code, on demande un plan et on le critique. Demandez un plan sans rien modifier (chapitre 2 de la séance 2, section 6) : la commande `/plan`, suivie de la demande, existe dans les deux outils. L'agent lit, propose, et ne modifie rien tant que vous n'avez pas approuvé ; dans Antigravity, le plan arrive sous la forme d'un artefact « Implementation Plan », que l'on commente puis approuve par le bouton « Proceed ». Une demande qui marche contient le **contexte**, la **tâche**, les **limites** et ce que vous attendez en retour. Exemple, **rédigé pour ce chapitre** :
 
 ```text
-/plan Lis CLAUDE.md, docs/ARCHITECTURE.md et PROJET.md (première user story
+/plan Lis AGENTS.md, docs/ARCHITECTURE.md et PROJET.md (première user story
 conseillée et ses critères). Propose un plan pour livrer cette story en TDD,
 dans l'ordre de la section 5 d'ARCHITECTURE.md : d'abord le scénario .feature
 (je l'écris ou je le relis avant toute autre chose), puis les tests unitaires,
@@ -408,7 +408,7 @@ class DisponibiliteCubit extends Cubit<DisponibiliteState> {
 }
 ```
 
-Regardez son constructeur : il reçoit `ConsulterDisponibilite`, un cas d'usage, **pas** le repository. C'est la règle de `CLAUDE.md` (« un Cubit ou un BLoC ne reçoit que des cas d'usage ») : quand les rôles arriveront, la garde `RequireRole` sera dans le cas d'usage, et un Cubit qui passerait par le repository la contournerait.
+Regardez son constructeur : il reçoit `ConsulterDisponibilite`, un cas d'usage, **pas** le repository. C'est la règle d'`AGENTS.md` (« un Cubit ou un BLoC ne reçoit que des cas d'usage ») : quand les rôles arriveront, la garde `RequireRole` sera dans le cas d'usage, et un Cubit qui passerait par le repository la contournerait.
 
 ### 5.4 Nettoyer
 
@@ -631,11 +631,11 @@ La première commande liste les fichiers touchés et le nombre de lignes ; la se
 | Une valeur attendue changée (`93,8` devenu `93,7`), un `expect` remplacé par `isNotNull` | Le diff des tests | Un test assoupli |
 | Un nombre de l'énoncé écrit dans `lib/` (`86.7`, `450`) | `git diff main -- lib/` | Une valeur en dur qui ne sert qu'à passer le test |
 | Un test vert dès son premier lancement | La sortie que l'agent vous montre | Le rouge n'a jamais été observé |
-| Un fichier de `test/acceptance/` touché | `git diff --stat` | Interdit par `CLAUDE.md` ; l'édition y est refusée à l'agent par `.claude/settings.json` |
+| Un fichier de `test/acceptance/` touché | `git diff --stat` | Interdit par `AGENTS.md` ; l'édition y est refusée à l'agent par les garde-fous du dépôt (`.claude/settings.json` pour Claude Code, `.agents/hooks.json` pour Antigravity) |
 
 Chaque thème a en plus son piège propre, décrit dans `cours/projets/themes.md` : pour le thème A, le **hasard en dur** (un tirage au sort ou une graine fixe glissés dans la règle, alors que l'éclat de la lune doit arriver en paramètre) ; pour le thème B, les **unités mélangées** (secondes divisées par des minutes, que le plafond à 100 % masque ensuite) ; pour le thème C, les **données réelles collées** dans les tests pour « faire réaliste ».
 
-Si vous trouvez l'un de ces signes : refusez la modification, demandez à l'agent d'expliquer, et notez-le dans la PR (« Proposé et refusé ») et, si c'est une erreur qui risque de revenir, dans `CLAUDE.md`.
+Si vous trouvez l'un de ces signes : refusez la modification, demandez à l'agent d'expliquer, et notez-le dans la PR (« Proposé et refusé ») et, si c'est une erreur qui risque de revenir, dans `AGENTS.md`.
 
 > **À retenir.** `All tests passed!` ne prouve pas qu'aucun test n'a été désactivé. À chaque PR, l'auteur cherche les signes de triche avant de demander la relecture ; le relecteur regarde si un fichier de `test/` figure dans la liste des fichiers touchés, et si oui, demande pourquoi.
 
@@ -775,7 +775,7 @@ Les scénarios de `themes.md` pour A et C ont la même écriture que celui du th
 - **Étape (*step*)** : fonction Dart qui exécute une phrase d'un scénario ; une par fichier, dans `test/steps/`.
 - **Fichier généré** : fichier produit par un outil (`build_runner`) à partir d'un autre ; ne se modifie pas à la main et, dans ce projet, ne se versionne pas.
 - **Interface (contrat)** : déclaration de ce qu'une pièce sait faire, sans dire comment ; ici `QuartsRepository`.
-- **Mode plan** : mode de Claude Code où l'agent lit et propose un plan sans rien modifier avant approbation.
+- **Mode plan** : mode de l'agent où il lit et propose un plan sans rien modifier avant approbation ; on y entre par `/plan` dans Claude Code comme dans Antigravity, qui présente le plan comme un artefact « Implementation Plan » à approuver.
 - **`mocktail`** : bibliothèque qui fabrique une fausse pièce dont le test dicte les réponses.
 - **Paramètre d'étape** : valeur entre accolades dans un scénario (`{480}`, `{'pause'}`), transmise à l'étape.
 - **Repository** : pièce qui range et relit les données pour le domaine.
@@ -789,8 +789,8 @@ Les scénarios de `themes.md` pour A et C ont la même écriture que celui du th
 ## Pour aller plus loin
 
 - Chapitre 5 de la séance 1, sections 10 à 12 : le BDD en aperçu, les petits commits, les cinq règles du TDD sans triche et le prompt type.
-- Chapitre 2 de la séance 2, sections 5 et 6 : permissions (dont le refus d'écrire dans `test/acceptance/`) et mode plan.
-- Chapitre 3 de la séance 2, sections 3, 5 et 6 : les couches, `CLAUDE.md`, `docs/ARCHITECTURE.md`, la lecture d'un `.feature` et d'un test de BLoC.
+- Chapitre 2 de la séance 2, sections 5 et 6 : permissions et garde-fous des deux outils (dont le refus d'écrire dans `test/acceptance/`) et demande de plan.
+- Chapitre 3 de la séance 2, sections 3, 5 et 6 : les couches, `AGENTS.md`, `docs/ARCHITECTURE.md`, la lecture d'un `.feature` et d'un test de BLoC.
 - Dans votre dépôt : `docs/ARCHITECTURE.md`, sections 2 à 5 et 9, et la fonctionnalité `jets` comme exemple de chaque règle.
 - Chapitre 1 de cette séance pour la relecture de la PR ; chapitre 4 pour les tables drift et la première migration ; chapitre 5, fiche H, pour la version courte de ce chapitre à suivre au clavier.
 
@@ -799,7 +799,7 @@ Les scénarios de `themes.md` pour A et C ont la même écriture que celui du th
 ## Points non vérifiés (à signaler honnêtement)
 
 - **Vérification sous Linux seulement**, avec Flutter 3.50.1 et les versions verrouillées du dépôt-modèle (`bdd_widget_test` 3.1.0). Ni Windows ni macOS. La CI du dépôt-modèle a tourné en ligne le 27 novembre 2026 (verte, environ 3 minutes), mais pas avec le code de cette story.
-- **Le travail avec l'agent n'a pas été rejoué.** Le code de la story a été écrit pour la vérification en suivant l'ordre décrit, puis exécuté ; la demande de plan (section 3.1), la critique du plan et la description de PR sont **rédigés pour ce chapitre**. L'historique de la section 9.1, lui, a été réellement obtenu, mais en commitant à la main les fichiers de la story pièce par pièce, pas en pilotant un agent. Ce que Claude Code proposerait réellement en mode plan n'a pas été observé.
+- **Le travail avec l'agent n'a pas été rejoué.** Le code de la story a été écrit pour la vérification en suivant l'ordre décrit, puis exécuté ; la demande de plan (section 3.1), la critique du plan et la description de PR sont **rédigés pour ce chapitre**. L'historique de la section 9.1, lui, a été réellement obtenu, mais en commitant à la main les fichiers de la story pièce par pièce, pas en pilotant un agent. Ce que Claude Code ou Antigravity proposeraient réellement en réponse à `/plan` n'a pas été observé ; l'artefact « Implementation Plan » d'Antigravity et son bouton « Proceed » sont décrits d'après sa documentation (lue le 29 novembre 2026), libellés à revérifier dans l'application.
 - **Les deux expériences de triche** (section 8.1) ont été jouées à la main sur la copie, pas produites par un agent ; elles illustrent ce que l'on voit, pas la fréquence de ces comportements.
 - **Écriture sans accolades** : l'essai a été fait pour le thème B seulement (étapes générées avec les valeurs dans leur nom, guillemets droits non reconnus comme paramètres). Les scénarios des thèmes A et C, avec accolades, ont été passés à `build_runner` (étapes créées), mais leurs étapes n'ont pas été écrites ni leur règle codée.
 - **Étapes sans écran** : vérifiées avec un repository en mémoire, dont les réponses sont immédiates. Avec un repository drift dans un `testWidgets`, le comportement n'a pas été essayé pour ce chapitre.
@@ -827,3 +827,5 @@ Vérifications locales (26 novembre 2026, Linux, Flutter 3.50.1, Dart 3.14.0), s
 - story complète, rejouée en neuf commits (test rouge, puis code vert, pour chaque pièce ; `flutter test` relancé sur chaque commit) : 21 tests ajoutés, 24 fichiers créés ou modifiés ; sur le dernier commit, les six commandes de « Vérifier avant une PR », toutes vertes (`+53: All tests passed!`, `No issues found!`, format sans changement, migrations sans changement) ;
 - expériences de la section 8.1 (`skip: true` : `+52 ~1: All tests passed!` ; arrondi tronqué et tests assouplis : `+52 -1: Some tests failed.`) et scénario faussé de la section 7.1, annulées ensuite ;
 - clone frais sans `build_runner` : `+20 -4: Some tests failed.`, scénarios absents.
+
+Documentation d'Antigravity, lue le 29 novembre 2026 (application v2.36.0) : « Plan » (https://antigravity.google/docs/plan/) et « Artifact review » (https://antigravity.google/docs/artifact-review/).

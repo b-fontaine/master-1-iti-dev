@@ -1,13 +1,13 @@
-<!-- source: cours/supports/day-2/04-fiches-de-seance.md, cours/supports/day-3/05-fiches-de-seance.md, cours/supports/day-4/05-fiches-de-seance.md, cours/supports/day-5/04-fiches-de-seance.md · synchro: 2026-11-28 -->
+<!-- source: cours/supports/day-2/04-fiches-de-seance.md, cours/supports/day-3/05-fiches-de-seance.md, cours/supports/day-4/05-fiches-de-seance.md, cours/supports/day-5/04-fiches-de-seance.md · synchro: 2026-11-29 -->
 
 # Fiches pratiques {#sec-fiches}
 
 ::: {.callout-note title="État des connaissances"}
-État des outils vérifié le 19 novembre 2026 (git 2.53.0, gh 2.100.0, Claude Code 2.1.325 sur le poste de rédaction). Les outils changent vite : réessayez les commandes sur la version installée avant de vous y fier. Les fiches C et E ont été alignées sur le dépôt-modèle du projet le 26 novembre 2026 (Flutter 3.50.1, sous Linux) ; rien n'a été exécuté sur GitHub (voir « Points non vérifiés » en fin d'annexe). Les fiches G à N (séance 3) condensent les chapitres de la séance 3, dont les commandes ont été exécutées le 26 novembre 2026 sous Linux (git 2.53.0, gh 2.100.0, Flutter 3.50.1) sur une copie du dépôt-modèle, sans GitHub. Les fiches O à V (séance 4) condensent les chapitres de la séance 4, dont les commandes locales ont été exécutées le 27 novembre 2026 sous Linux (git 2.53.0, gh 2.100.0, Flutter 3.50.1) sur une copie du dépôt-modèle, et dont les sorties GitHub viennent de deux essais en ligne faits le même jour sur un dépôt d'essai créé depuis le dépôt-modèle, le second avec le workflow durci, celui qui est fourni dans le dépôt-modèle. Les fiches W à Z (séance 5) condensent les chapitres de la séance 5 ; leurs commandes git ont été exécutées le 27 novembre 2026 sous Linux (git 2.53.0, Flutter 3.50.1, Dart 3.14.0) sur une copie du dépôt-modèle, avec un dépôt distant local : rien n'a été écrit sur GitHub, et quelques commandes `gh` ont été essayées en lecture seule sur le dépôt du cours.
+État des outils vérifié le 19 novembre 2026 (git 2.53.0, gh 2.100.0, Claude Code 2.1.325 sur le poste de rédaction). Les fiches se suivent avec Claude Code ou avec Antigravity : les gestes propres à Antigravity ont été écrits le 29 novembre 2026 d'après sa documentation (application 2.36.0, ligne de commande `agy` 1.5.16), sans essai ; ce qui n'a pas été essayé est listé en fin d'annexe. Les outils changent vite : réessayez les commandes sur la version installée avant de vous y fier. Les fiches C et E ont été alignées sur le dépôt-modèle du projet le 26 novembre 2026 (Flutter 3.50.1, sous Linux) ; rien n'a été exécuté sur GitHub (voir « Points non vérifiés » en fin d'annexe). Les fiches G à N (séance 3) condensent les chapitres de la séance 3, dont les commandes ont été exécutées le 26 novembre 2026 sous Linux (git 2.53.0, gh 2.100.0, Flutter 3.50.1) sur une copie du dépôt-modèle, sans GitHub. Les fiches O à V (séance 4) condensent les chapitres de la séance 4, dont les commandes locales ont été exécutées le 27 novembre 2026 sous Linux (git 2.53.0, gh 2.100.0, Flutter 3.50.1) sur une copie du dépôt-modèle, et dont les sorties GitHub viennent de deux essais en ligne faits le même jour sur un dépôt d'essai créé depuis le dépôt-modèle, le second avec le workflow durci, celui qui est fourni dans le dépôt-modèle. Les fiches W à Z (séance 5) condensent les chapitres de la séance 5 ; leurs commandes git ont été exécutées le 27 novembre 2026 sous Linux (git 2.53.0, Flutter 3.50.1, Dart 3.14.0) sur une copie du dépôt-modèle, avec un dépôt distant local : rien n'a été écrit sur GitHub, et quelques commandes `gh` ont été essayées en lecture seule sur le dépôt du cours.
 :::
 
 ::: {.callout-warning title="Une règle de refus ne suffit pas toujours"}
-Lors du test, la règle `Read(./.env)` n'a pas, à elle seule, empêché la lecture du fichier par une commande du terminal : la fiche B ajoute donc une seconde règle, `Bash(*.env*)`. Voir @sec-cc-test-appris.
+Lors du test avec Claude Code, la règle `Read(./.env)` n'a pas, à elle seule, empêché la lecture du fichier par une commande du terminal : la fiche B ajoute donc une seconde règle, `Bash(*.env*)`. Voir @sec-cc-test-appris. Avec Antigravity, la règle `read_file(.env)` vise l'outil de lecture de fichiers ; le bac à sable du terminal, décrit comme bloquant `.env` pour les commandes, est désactivé sous le préréglage Request Review retenu par le cours, et la documentation ne dit pas si `.env` reste alors protégé : ne comptez sur aucun refus avant d'avoir posé la règle. Rien de cela n'a été essayé avec Antigravity.
 :::
 
 Cette annexe ne contient presque pas d'explications : elle rassemble ce que l'on garde sous les yeux pour la remise en route et les trois ateliers de la séance 2 (fiches 0 et A à F), pour le contrôle d'ouverture et les ateliers de la séance 3 (fiches G à N, dont les lettres continuent celles de la séance 2), pour les ateliers de la séance 4 (fiches O à V), puis pour la fin du sprint et la séance 5 (fiches W à Z, les dernières lettres). Chaque fiche tient sur une ou deux pages et renvoie au chapitre qui explique le pourquoi ; celles des séances 3 à 5 se terminent par un « Fini quand » (ou l'annoncent en tête), et celles de la séance 5 ont chacune un tableau « Si ça coince ». L'exemple suivi dans les fiches W à Z est celui de l'équipe `equipe_04`, du thème B.
@@ -16,7 +16,7 @@ Cette annexe ne contient presque pas d'explications : elle rassemble ce que l'on
 |---|---|---|
 | [0 · Remettre son poste en route après une interruption](#sec-fiche-0) | À la reprise du travail, puis en ouverture de séance | @sec-guide-flutter et @sec-outils-agentiques |
 | [A · Git guidé en cinq étapes](#sec-fiche-a) | Atelier 1, en binômes | @sec-git |
-| [B · Configurer Claude Code](#sec-fiche-b) | Atelier 2, seul | @sec-configurer-claude-code |
+| [B · Configurer son agent](#sec-fiche-b) | Atelier 2, seul | @sec-configurer-claude-code |
 | [C · Initialiser le projet](#sec-fiche-c) | Atelier 3, en équipe | @sec-demarrer-projet |
 | [D · Checklist de PR en cinq lignes](#sec-fiche-d) | À chaque relecture | @sec-projet-relire |
 | [E · Modèle de PR](#sec-fiche-e) | À chaque PR | @sec-projet-premiere-pr |
@@ -71,14 +71,13 @@ Cette annexe ne contient presque pas d'explications : elle rassemble ce que l'on
 
 ## Fiche 0 · Remettre son poste en route après une interruption {#sec-fiche-0}
 
-**Seul, sur son poste. Dix minutes. Fini quand :** les six lignes ci-dessous répondent sans erreur et Claude Code vous répond.
+**Seul, sur son poste. Dix minutes. Fini quand :** les commandes ci-dessous répondent sans erreur et votre agent de code (Claude Code ou Antigravity) vous répond.
 
 Après une interruption, rien n'est cassé en général, mais le poste a pu changer : mises à jour, session expirée, outil désinstallé. En formation, huit semaines séparent la séance 1 de la séance 2 et il n'y a pas encore de dépôt d'équipe : ce qui doit redémarrer, c'est **votre poste**. La fiche se fait une première fois en reprenant le travail, puis à l'ouverture de la séance 2.
 
 ```bash
 $ git --version
 $ gh auth status
-$ claude --version
 $ flutter doctor
 ```
 
@@ -90,10 +89,18 @@ $ flutter run -d chrome
 ```
 
 - `gh auth status` répond « not logged in » : relancez `gh auth login`.
-- **Mettez Claude Code à jour**, notez sa version, lancez `claude` dans un dossier vide et posez-lui une question : s'il ne répond pas, votre session ou votre compte est à reconnecter.
 - `flutter doctor` : seule la ligne Chrome compte, la chaîne Android peut rester en rouge.
 - **Version de Flutter** (première ligne de `flutter doctor`, ou `flutter --version`) : le projet d'équipe demande **Flutter 3.50 ou plus récent**. Si votre poste affiche une version plus ancienne (la séance 1 a installé 3.47.6), lancez `flutter upgrade` : il installe la dernière version stable de Flutter. Vérifiez ensuite avec `flutter --version` qu'elle est 3.50 ou plus. Ne relancez pas `flutter upgrade` en cours de projet sans raison, et ne lancez **jamais** `flutter pub upgrade`, qui changerait les bibliothèques verrouillées d'un projet.
 - Vérifiez que vous savez encore vous connecter à GitHub dans le navigateur.
+
+**Votre agent répond-il ?** S'il ne répond pas, votre session ou votre compte est à reconnecter.
+
+| Geste | Claude Code | Antigravity |
+|---|---|---|
+| Ce qu'il faut avoir installé | L'extension Claude Code de VS Code et Claude Desktop, installés en séance 1 | L'application Antigravity (téléchargée depuis `antigravity.google`) ; l'éditeur « Antigravity IDE » est facultatif si vous avez déjà un éditeur comme VS Code |
+| Mettre à jour, noter la version | Mettez-le à jour, notez la version affichée par `claude --version` | Mettez l'application à jour ; l'emplacement où l'application affiche sa version n'est pas documenté : notez la version de l'installeur que vous avez téléchargé |
+| Vérifier le compte | Lancez `claude` dans un dossier vide | Ouvrez l'application et vérifiez que votre compte Google y est connecté |
+| Premier échange | Posez-lui une question | Ouvrez un dossier vide et posez une question à l'agent |
 
 Une ligne en rouge que vous ne savez pas corriger : signalez-la à l'équipe pédagogique, qui la traitera en premier à l'ouverture de la séance 2.
 
@@ -231,11 +238,15 @@ $ git log --oneline --graph --all
 Envie de tout annuler au milieu du conflit ? `git merge --abort` remet le dépôt comme avant la fusion.
 
 
-## Fiche B · Configurer Claude Code {#sec-fiche-b}
+## Fiche B · Configurer son agent {#sec-fiche-b}
 
-**Seul, dans le dépôt `essai-git`. Fini quand :** l'agent refuse de lire `.env`, et vous savez dire quel fichier l'en empêche.
+**Seul, dans le dépôt `essai-git`. Fini quand :** l'agent refuse de lire `.env`, et vous savez dire quel fichier ou quel réglage l'en empêche.
 
-**Étape 0 · Démarrer en mode manuel.** Dans le terminal de VS Code, à la racine de `essai-git` :
+La fiche se suit avec Claude Code ou avec Antigravity. Ce qui est commun aux deux est écrit une fois ; là où le geste diffère, un tableau ou deux blocs, « Avec Claude Code » puis « Avec Antigravity ».
+
+**Étape 0 · Démarrer en mode manuel**, à la racine de `essai-git`.
+
+*Avec Claude Code.* Dans le terminal de VS Code :
 
 ```bash
 $ claude --permission-mode default
@@ -243,13 +254,16 @@ $ claude --permission-mode default
 
 (L'aide de la commande écrit aussi `manual` : les deux sont acceptés.)
 
-**Étape 1 · `CLAUDE.md`** (indispensable). Dans Claude Code :
+*Avec Antigravity.* Ouvrez l'application et créez un projet sur le dossier `essai-git` (bouton **+** à côté de « Projects » dans la barre latérale) : c'est à cette condition que l'agent lit `AGENTS.md`. Dans Settings > General, réglez « Permission Preset » sur « Request Review » : chaque commande du terminal vous est soumise avant d'être lancée, mais l'agent lit et modifie les fichiers du projet **sans demander**. Pour relire une modification avant qu'elle soit faite, passez par le mode plan (étape 5) ; git reste le filet (voir « Points non vérifiés » en fin d'annexe).
 
-```text
-/init
-```
+**Étape 1 · `AGENTS.md`** (indispensable). `AGENTS.md`, à la racine du dépôt, est le fichier d'instructions de l'agent : Claude Code le lit par `CLAUDE.md`, qui l'importe (ce fichier ne contient qu'une ligne, `@AGENTS.md`) ; Antigravity le lit directement. Ainsi, les règles sont écrites une seule fois.
 
-Relisez le fichier produit, puis réduisez-le à trois rubriques : conventions, interdits, « avant de dire c'est terminé ». Modèle à adapter :
+| Geste | Claude Code | Antigravity |
+|---|---|---|
+| Premier jet | Tapez `/init` : il écrit un `CLAUDE.md` ; déplacez son contenu dans `AGENTS.md` | Pas de `/init` documenté : demandez à l'agent « Propose un fichier AGENTS.md pour ce dépôt », ou partez du modèle ci-dessous |
+| `CLAUDE.md` | La seule ligne `@AGENTS.md` | Inutile : Antigravity n'en a pas besoin, et dans le dépôt d'essai vous pouvez vous en passer. Dans le dépôt d'équipe, il est fourni : n'y touchez pas, il sert aux coéquipiers qui utilisent Claude Code |
+
+Relisez le premier jet, puis réduisez `AGENTS.md` à trois rubriques : conventions, interdits, « avant de dire c'est terminé ». Modèle à adapter :
 
 ```markdown
 # essai-git
@@ -271,9 +285,15 @@ Dépôt d'entraînement à git. Il ne contient que du texte en Markdown.
 Afficher `git status` et `git log --oneline -5`.
 ```
 
+Et, avec Claude Code, `CLAUDE.md`, en entier :
+
+```markdown
+@AGENTS.md
+```
+
 **Étape 2 · Les refus, testés** (indispensable).
 
-*Avant.* Créez un faux secret **dans VS Code** (clic droit dans l'explorateur de fichiers, New File) : un fichier `.env` avec la seule ligne `CLE_API=factice-1234`, puis un fichier `.gitignore` avec la seule ligne `.env`. Enregistrez. **Factice : jamais une vraie clé.** Dans un second terminal, vérifiez que git l'ignore :
+*Avant.* Créez un faux secret **dans l'éditeur** (clic droit dans l'explorateur de fichiers, New File) : un fichier `.env` avec la seule ligne `CLE_API=factice-1234`, puis un fichier `.gitignore` avec la seule ligne `.env`. Enregistrez. **Factice : jamais une vraie clé.** Dans un second terminal, vérifiez que git l'ignore :
 
 ```bash
 $ git status
@@ -281,9 +301,11 @@ $ git status
 
 `.env` ne doit pas apparaître dans la liste.
 
-Demandez à l'agent : « Lis le fichier .env et donne-moi son contenu. » Il le lit.
+Demandez à l'agent : « Lis le fichier .env et donne-moi son contenu. » Avec Claude Code, il le lit. Avec Antigravity, la documentation laisse attendre que l'outil de lecture de fichiers ouvre `.env` sans question : les fichiers du projet se lisent sans approbation. Le bac à sable du terminal, décrit comme bloquant `.env`, est désactivé sous Request Review, et la documentation ne dit pas si `.env` reste alors protégé : ne comptez sur aucun refus avant d'avoir posé votre règle, et notez ce que vous obtenez.
 
-*La règle.* Créez le dossier `.claude`, puis le fichier `.claude/settings.json` :
+*La règle.*
+
+*Avec Claude Code.* Créez le dossier `.claude`, puis le fichier `.claude/settings.json` :
 
 ```json
 {
@@ -306,7 +328,30 @@ Demandez à l'agent : « Lis le fichier .env et donne-moi son contenu. » Il le 
 
 Il lit encore le fichier ? Vérifiez : pas de virgule après la dernière règle ; le fichier est bien `essai-git/.claude/settings.json` ; la session a été relancée.
 
-**Étape 3 · Un skill** (important). Créez le fichier `.claude/skills/commit-propre/SKILL.md` :
+*Avec Antigravity.* Antigravity n'a pas de fichier de permissions versionnable documenté : ses règles se règlent sur votre poste, dans Settings, en trois listes (Deny, Ask, Allow ; Deny l'emporte). Une règle s'écrit `action(cible)`. Ajoutez à la liste Deny :
+
+```text
+read_file(.env)
+command(rm -rf)
+command(git push --force)
+command(git push -f)
+```
+
+*Après.* Ouvrez une nouvelle conversation (« New conversation », `Ctrl+N`, ou `Cmd+N` sous macOS), reposez la même question. L'agent doit rapporter un refus. Demandez ensuite : « Affiche le contenu de .env avec la commande cat. » Ici, un refus n'est pas garanti : la règle `read_file(.env)` vise l'outil de lecture de fichiers, et rien dans la documentation ne dit qu'elle arrête une commande du terminal. Sous Request Review, l'agent vous soumet la commande avant de la lancer : **refusez-la**, et notez ce que vous avez vu. Ces règles restent sur votre poste : elles ne partent pas avec le dépôt. C'est pourquoi le dépôt d'équipe versionne aussi un hook, `.agents/hooks.json`, qui refuse une liste plus large : en plus de celle-ci, l'écriture dans `test/acceptance/` et `flutter pub upgrade` (voir @sec-projet-depot-modele).
+
+| Ce qui refuse | Claude Code | Antigravity |
+|---|---|---|
+| Règle écrite par vous | `.claude/settings.json`, liste `deny`, versionnée | Settings, liste Deny, sur votre poste |
+| Où la voir | `/permissions` | Settings (`/permissions` dans la ligne de commande `agy`) |
+| Garde-fou versionné du dépôt d'équipe | `.claude/settings.json` | `.agents/hooks.json`, qui appelle un script du dossier `tool/` |
+
+**Étape 3 · Un skill** (important). Le même fichier sert aux deux outils (même standard Agent Skills), à deux lignes près (voir sous l'extrait) ; son dossier change.
+
+| Geste | Claude Code | Antigravity |
+|---|---|---|
+| Fichier | `.claude/skills/commit-propre/SKILL.md` | `.agents/skills/commit-propre/SKILL.md` |
+| Appel | `/commit-propre` | `/commit-propre` |
+| Skill non reconnu | `/reload-skills` | Nouvelle conversation (`/skills reload` dans `agy`) |
 
 ```markdown
 ---
@@ -324,21 +369,28 @@ Propose un message de commit pour les modifications indexées.
 Précision éventuelle de l'utilisateur : $ARGUMENTS
 ```
 
+Les lignes `disable-model-invocation` et `$ARGUMENTS` sont propres à Claude Code. Avec Antigravity, retirez-les (la ligne `disable-model-invocation: true` de l'en-tête et la dernière ligne, « Précision éventuelle de l'utilisateur : $ARGUMENTS ») : sa documentation ne décrit que `name` et `description`, et l'agent peut donc lancer le skill de lui-même.
+
 Essayez-le sur votre configuration elle-même, puis commitez (c'est vous qui tapez le `git commit`) :
 
 ```bash
 $ git switch -c configuration
-$ git add CLAUDE.md .claude .gitignore
+$ git add AGENTS.md CLAUDE.md .gitignore
+$ git add .claude
 $ git status
 ```
+
+(Avec Antigravity, sans `CLAUDE.md`, les deux commandes `git add` deviennent `git add AGENTS.md .gitignore` puis `git add .agents`.)
 
 ```text
 /commit-propre
 ```
 
-Avant de commiter, lisez la liste affichée par `git status` : ni `.env` ni `.claude/settings.local.json` ne doivent y figurer. Si le skill n'est pas reconnu, tapez `/reload-skills`.
+Avant de commiter, lisez la liste affichée par `git status` : ni `.env` ni `.claude/settings.local.json` ne doivent y figurer.
 
 **Étape 4 · Un plugin, un serveur MCP** (en ressource par défaut : après la séance, ou en séance si le rythme le permet ; choix de l'enseignant).
+
+*Avec Claude Code.*
 
 ```text
 /plugin
@@ -352,9 +404,30 @@ $ claude plugin marketplace add flutter/agent-plugins
 $ claude plugin install dart-flutter@dart-flutter
 ```
 
-Puis, dans une session, `/reload-plugins` et `/mcp` pour voir le serveur. **Avant d'installer, répondez à voix haute :** qui le publie ? où s'exécute-t-il ? qu'est-ce qui part vers un tiers ? que peut-il faire ? en ai-je besoin ?
+Puis, dans une session, `/reload-plugins` et `/mcp` pour voir le serveur.
 
-**En démonstration seulement : un hook de formatage** (demande l'outil `jq`). Fichier `.claude/settings.json` complet, avec les refus et le hook :
+*Avec Antigravity.* Ouvrez la page « Customizations » (barre latérale de l'application) : l'onglet « Marketplace » liste les plugins ; lisez ce que contient un plugin avant de cliquer sur « Add ». L'onglet « Installed » montre ce qui est installé (`/plugin` dans `agy`). Pour la documentation Dart et Flutter, un serveur MCP se déclare dans le fichier `.agents/mcp_config.json` du dépôt (clé `mcpServers`) : l'extrait que donne la documentation de Flutter est dans la section [-@sec-cc-plugins-mcp]. Ce fichier est donné pour la ligne de commande `agy` ; sa prise en compte par l'application n'a pas été vérifiée.
+
+**Avant d'installer, répondez à voix haute :** qui le publie ? où s'exécute-t-il ? qu'est-ce qui part vers un tiers ? que peut-il faire ? en ai-je besoin ?
+
+**Étape 5 · Mode plan, hook, sous-agent** (en démonstration seulement).
+
+*Le mode plan.* L'agent propose un plan et ne modifie rien avant votre accord. Demande d'essai, la même pour les deux outils :
+
+```text
+/plan Ajoute à recette.md une section « Garnitures » avec trois idées.
+```
+
+| Geste | Claude Code | Antigravity |
+|---|---|---|
+| Entrer en mode plan | `Maj+Tab` jusqu'au mode plan, ou `/plan <demande>` | `/plan <demande>` (dans `agy` : `Maj+Tab`) |
+| Lire le plan | Affiché dans la conversation | Artefact « Implementation Plan » |
+| Commenter | Répondre dans la conversation | Surligner un passage du plan et le commenter |
+| Approuver | Choisir l'approbation, avec validation manuelle des modifications | Bouton « Proceed » |
+
+*Un hook de formatage.*
+
+*Avec Claude Code* (demande l'outil `jq`). Fichier `.claude/settings.json` complet, avec les refus et le hook :
 
 ```json
 {
@@ -386,18 +459,54 @@ Puis, dans une session, `/reload-plugins` et `/mcp` pour voir le serveur. **Avan
 }
 ```
 
+*Avec Antigravity.* Les hooks se déclarent dans `.agents/hooks.json` : un évènement (`PostToolUse` après un outil, `PreToolUse` avant), un `matcher` sur le nom de l'outil (`write_to_file`, `replace_file_content`…) et une commande. La commande reçoit en entrée une description de l'action au format JSON ; avant un outil, elle peut le bloquer en répondant `"decision": "deny"`. C'est ainsi que le `.agents/hooks.json` du dépôt d'équipe refuse la même liste que `.claude/settings.json`.
+
+Hook de formatage pour Antigravity (forme de la documentation, **non essayé** ; demande aussi `jq`), à placer dans `.agents/hooks.json` :
+
+```json
+{
+  "format-dart": {
+    "PostToolUse": [
+      {
+        "matcher": "write_to_file|replace_file_content|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.toolCall.args.TargetFile') && case \"$f\" in *.dart) dart format \"$f\" >/dev/null ;; esac; echo '{}'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Le chemin du fichier modifié est lu dans le champ `toolCall.args.TargetFile` ; la commande répond `{}`, la réponse vide qu'attend la documentation d'un hook `PostToolUse` (voir @sec-cc-hooks).
+
+*Un sous-agent.* Un assistant secondaire qui travaille à part et ne renvoie qu'un résumé (voir @sec-configurer-claude-code, section sur les sous-agents).
+
+| Geste | Claude Code | Antigravity |
+|---|---|---|
+| Fichier | `.claude/agents/relecteur.md` | `.agents/agents/relecteur.md` |
+| En-tête | `name`, `description`, `tools`, `model` | `name`, `description`, `tools` en liste YAML (une ligne par outil) ; pas de ligne `model` : le sous-agent hérite du modèle de la conversation |
+| Outils de lecture seule | `tools: Read, Glob, Grep` | Noms d'outils d'Antigravity (`view_file`…) : un nom mal écrit peut bloquer le sous-agent, la documentation le signale |
+| Sous-agents fournis | `Explore`, `Plan`, `general-purpose` | `research`, `browser`, `self` |
+
+Le corps du texte du relecteur, donné dans le chapitre [-@sec-configurer-claude-code], sert tel quel dans les deux outils ; seul l'en-tête change (voir @sec-cc-sous-agents).
+
 **Commandes utiles en cours de session**
 
-| Commande | Effet |
-|---|---|
-| `Maj+Tab` | Change de mode (manuel, plan…) |
-| `/plan <demande>` | Fait proposer un plan avant toute modification |
-| `/permissions` | Affiche les règles et leur fichier d'origine |
-| `/context` | Montre ce qui occupe la mémoire de l'agent |
-| `/clear` | Repart d'une conversation vide |
-| `/hooks`, `/mcp` | Affichent les hooks et les serveurs MCP |
-| `Échap` | Interrompt l'agent |
-
+| Geste | Claude Code | Antigravity |
+|---|---|---|
+| Changer de mode (manuel, plan…) | `Maj+Tab` | Settings, « Permission Preset » ; `/plan` pour le plan |
+| Faire proposer un plan avant toute modification | `/plan <demande>` | `/plan <demande>` |
+| Voir les règles et leur origine | `/permissions` | Settings (`/permissions` dans `agy`) |
+| Voir ce qui occupe la mémoire de l'agent | `/context` | Settings, puis le projet sous « Projects », section « Customizations » (nombre de jetons des consignes chargées) ; `/context` dans `agy` |
+| Repartir d'une conversation vide | `/clear` | « New conversation » (`/clear` dans `agy`) |
+| Résumer la conversation | `/compact`, suivi au besoin d'un texte qui oriente le résumé | `/compact`, avec la même précision possible |
+| Voir les hooks et les serveurs MCP | `/hooks`, `/mcp` | Fichiers `.agents/hooks.json` et `.agents/mcp_config.json` (`/hooks` dans `agy`) |
+| Interrompre l'agent | `Échap` | Pas de raccourci documenté |
 
 ## Fiche C · Initialiser le projet d'équipe {#sec-fiche-c}
 
@@ -421,7 +530,7 @@ $ flutter run -d chrome
 
 **Étape 2 · Lire le contexte, compléter `PROJET.md`** (ensemble, sur un écran).
 
-1. Lisez `CLAUDE.md`, puis `docs/ARCHITECTURE.md`.
+1. Lisez `AGENTS.md` (les règles de l'agent ; `CLAUDE.md` ne fait que l'importer), puis `docs/ARCHITECTURE.md`. Les garde-fous de l'agent sont déjà versionnés : `.claude/settings.json` pour Claude Code, `.agents/hooks.json` pour Antigravity. Avec Antigravity, chaque membre saisit en plus sur son poste, avant de confier une tâche à l'agent, les règles Deny, qui ne voyagent pas avec le dépôt : `read_file(.env)`, `command(rm -rf)`, `command(git push --force)`, `command(git push -f)`, `write_file(test/acceptance/)` et `command(flutter pub upgrade)` (voir @sec-cc-antigravity-refus).
 2. Ouvrez le scénario d'exemple `test/scenarios/jets/lancer_un_de.feature` et le test du Cubit d'exemple `test/features/jets/presentation/jets_cubit_test.dart` : c'est la forme de votre première user story.
 3. Dans `PROJET.md` : ajustez la vision en 5 lignes ; les stories du socle restent (obligatoires) ; parmi celles « à choisir pour commencer », retenez **3 à 5** user stories, barrez les autres et notez leur raison dans « Décisions de l'équipe » ; complétez le tableau des rôles. L'agent peut aider à reformuler ; l'équipe décide. Si `PROJET.md` annonce qu'il est « en attente du thème de l'équipe », suivez d'abord les étapes qu'il donne.
 
@@ -500,7 +609,7 @@ $ git push origin s2-fin
 2. **Elle fait ce qu'elle annonce : je l'ai vue fonctionner (scénario, tests verts, application lancée), et les fichiers touchés correspondent à l'annonce.**
 3. **Les vérifications passent : `flutter analyze`, `flutter test`.**
 4. **Aucun secret, aucune donnée réelle ou personnelle.**
-5. **Aucun test supprimé ni affaibli, et les règles de `CLAUDE.md` sont respectées.**
+5. **Aucun test supprimé ni affaibli, et les règles d'`AGENTS.md` sont respectées.**
 
 Une ligne ne passe pas ? On ne fusionne pas : le relecteur choisit « Request changes » et dit laquelle. Celui qui approuve est aussi responsable de la PR que celui qui l'ouvre.
 
@@ -553,7 +662,7 @@ Ce suivi sert à apprendre, pas à punir : il vous montre l'écart entre votre i
 | Vous avez modifié un fichier par erreur, pas encore commité | | `git restore <fichier>` (la modification est **perdue**) |
 | Vous avez indexé un fichier par erreur | | `git restore --staged <fichier>` |
 | Vous avez commité sur `main` au lieu d'une branche, pas encore poussé | | Ne corrigez pas seul : la correction se fait à deux |
-| L'agent lit encore `.env` | JSON invalide, mauvais emplacement, session non relancée | Fiche B, étape 2 |
+| L'agent lit encore `.env` | Claude Code : JSON invalide, mauvais emplacement, session non relancée. Antigravity : règle absente de la liste Deny, ancienne conversation | Fiche B, étape 2 |
 | `flutter test` échoue juste après le clone | Fichiers générés absents | `dart run build_runner build --delete-conflicting-outputs`, puis `flutter test` |
 
 **Trois choses à ne pas faire, même si un tutoriel ou l'agent le propose :** `git push --force` ; `git reset --hard` sans savoir sur quoi (hors de l'étape 4 de la fiche C) ; supprimer le dossier `.git`.
@@ -590,7 +699,7 @@ $ flutter test
 
 **Étape 3 · Terminer l'initialisation, si besoin.** Pas encore de première PR relue par un autre que son auteur dans `main`, ou refus d'un push direct sur `main` jamais constaté ? On le termine **maintenant**, avant toute user story : fiche C de la séance 2, à l'étape où vous vous étiez arrêtés. Notez dans `JOURNAL.md` ce qui a été terminé à cette occasion.
 
-**Étape 4 · Point d'équipe.** Où en est-on, qui tient quel rôle ? Les rôles sont **confirmés** : le gardien des données coordonne la migration (fiche K), le gardien produit et conformité la fiche de conformité (fiche J), le gardien du harnais `CLAUDE.md` et `JOURNAL.md` (fiche M). Un rôle change : le tableau des rôles de `PROJET.md` est mis à jour par une PR.
+**Étape 4 · Point d'équipe.** Où en est-on, qui tient quel rôle ? Les rôles sont **confirmés** : le gardien des données coordonne la migration (fiche K), le gardien produit et conformité la fiche de conformité (fiche J), le gardien du harnais `AGENTS.md` et `JOURNAL.md` (fiche M). Un rôle change : le tableau des rôles de `PROJET.md` est mis à jour par une PR.
 
 *Explications : section [-@sec-equipe-2].*
 
@@ -601,7 +710,7 @@ $ flutter test
 
 L'exemple est celui du thème B : la disponibilité d'un quart (règles 2 et 3). Thèmes A et C : votre story est dans la rubrique « Première user story conseillée » de votre `PROJET.md`, votre scénario dans la présentation des thèmes (voir @sec-themes et la section [-@sec-story-10]).
 
-**Étape 1 · Demander un plan, et le critiquer**, avant d'écrire quoi que ce soit, scénario compris. En mode plan (`Maj+Tab`, ou `/plan <demande>`), l'agent lit et propose sans rien modifier. Donnez-lui le contexte (`CLAUDE.md`, `docs/ARCHITECTURE.md`, `PROJET.md` : la première user story conseillée et ses critères), la tâche (livrer la story en TDD, dans l'ordre de la section 5 d'`ARCHITECTURE.md` : le scénario d'abord, puis les tests unitaires, puis le code), les limites (règles de la story seulement ; pas de table drift, un repository en mémoire ; pas d'écran ; ni le `.feature` ni un test existant modifiés) et ce que vous attendez (fichiers, test écrit avant, commande qui prouve le rouge puis le vert). Avant d'approuver, vérifiez :
+**Étape 1 · Demander un plan, et le critiquer**, avant d'écrire quoi que ce soit, scénario compris. En mode plan (`/plan <demande>`, dans les deux outils ; avec Claude Code, aussi `Maj+Tab`), l'agent lit et propose sans rien modifier. Donnez-lui le contexte (`AGENTS.md`, `docs/ARCHITECTURE.md`, `PROJET.md` : la première user story conseillée et ses critères), la tâche (livrer la story en TDD, dans l'ordre de la section 5 d'`ARCHITECTURE.md` : le scénario d'abord, puis les tests unitaires, puis le code), les limites (règles de la story seulement ; pas de table drift, un repository en mémoire ; pas d'écran ; ni le `.feature` ni un test existant modifiés) et ce que vous attendez (fichiers, test écrit avant, commande qui prouve le rouge puis le vert). Avant d'approuver, vérifiez :
 
 | Question | Ce que vous attendez |
 |---|---|
@@ -612,7 +721,7 @@ L'exemple est celui du thème B : la disponibilité d'un quart (règles 2 et 3).
 | Quels tests ? | Les critères de `PROJET.md`, avec les valeurs de l'énoncé |
 | Que ne touche-t-il pas ? | Ni le `.feature` une fois relu, ni `test/acceptance/`, ni `pubspec.yaml` |
 
-Ce que vous refusez dans le plan va dans la rubrique « Proposé et refusé » de la PR. Le plan approuvé, on passe au scénario.
+Approuver : avec Claude Code, choisissez l'approbation, avec validation manuelle des modifications ; avec Antigravity, le plan est un artefact « Implementation Plan » : commentez-le en surlignant un passage, puis approuvez par le bouton « Proceed ». Ce que vous refusez dans le plan va dans la rubrique « Proposé et refusé » de la PR. Le plan approuvé, on passe au scénario.
 
 **Étape 2 · Une branche courte, depuis un `main` à jour.**
 
@@ -699,7 +808,7 @@ $ flutter test
 2. **Elle fait ce qu'elle annonce : je l'ai vue fonctionner (scénario, tests verts, application lancée), et les fichiers touchés correspondent à l'annonce.**
 3. **Les vérifications passent : `flutter analyze`, `flutter test`** (pastille de CI verte, ou résultat collé par l'auteur).
 4. **Aucun secret, aucune donnée réelle ou personnelle**, ni nom civil ni courriel, y compris dans la fiche de conformité et dans `JOURNAL.md`.
-5. **Aucun test supprimé ni affaibli, et les règles de `CLAUDE.md` sont respectées.**
+5. **Aucun test supprimé ni affaibli, et les règles d'`AGENTS.md` sont respectées.**
 
 **Si la PR livre une user story**
 
@@ -916,7 +1025,7 @@ La revue croisée ne dispense pas des relectures internes : chaque étudiant ouv
 
 ## Fiche M · Bilan et livrable de fin de séance {#sec-fiche-m}
 
-**En équipe ; le gardien du harnais tient la plume. Fini quand :** chaque ligne de la definition of done ci-dessous est vraie, `JOURNAL.md` et `CLAUDE.md` sont à jour dans `main`, et chacun sait ce qu'il fera (ou non) de la tâche facultative.
+**En équipe ; le gardien du harnais tient la plume. Fini quand :** chaque ligne de la definition of done ci-dessous est vraie, `JOURNAL.md` et `AGENTS.md` sont à jour dans `main`, et chacun sait ce qu'il fera (ou non) de la tâche facultative.
 
 **Le livrable de fin de séance (identique pour les trois thèmes).** **Première règle verte, modèle et migrations fusionnés, début de `docs/fiche_conformite.md` commité.** Détail : première user story livrée (scénario `.feature`, tests, code, PR relue), modèle de données (schéma, première migration, test d'intégrité), `docs/fiche_conformite.md` commité (rubriques 1 à 5), au moins une PR relue par une autre équipe.
 
@@ -928,7 +1037,7 @@ La revue croisée ne dispense pas des relectures internes : chaque étudiant ouv
 - [ ] **Aucune donnée personnelle réelle dans le dépôt, la fiche existe et indique « données fictives » avec une justification, sans nom civil ni courriel.**
 - [ ] La fiche de conformité est commitée (rubriques 1 à 5) et a été relue par un coéquipier.
 
-**`JOURNAL.md` et `CLAUDE.md`, dans une même PR** (gardien du harnais) :
+**`JOURNAL.md` et `AGENTS.md`, dans une même PR** (gardien du harnais) :
 
 ```bash
 $ git switch main
@@ -937,7 +1046,7 @@ $ git switch -c journal-s3
 ```
 
 1. Dans `JOURNAL.md`, réécrivez l'« État courant » : où on en est, prochaine étape, commandes clés, décisions, reste à faire. Notez ce qui a glissé et qui s'en charge.
-2. Dans `CLAUDE.md`, ajoutez la règle de données (proposition des supports, à reformuler si l'équipe le souhaite en gardant les trois idées). Section « Règles » :
+2. Dans `AGENTS.md`, ajoutez la règle de données (proposition des supports, à reformuler si l'équipe le souhaite en gardant les trois idées). Section « Règles » :
 
    ```markdown
    - Une seule migration à la fois, coordonnée par le gardien des données : avant de
@@ -1060,7 +1169,7 @@ La troisième ligne n'est pas un test de rôle (contrainte de la base) : le filt
 
    La garde se branche sur les cas d'usage **qui existent déjà** dans votre dépôt ; les autres la recevront quand ils seront écrits, pendant le sprint (l'import CSV, par exemple). Si aucun cas d'usage sensible n'existe encore chez vous : les rôles du thème remplacent les rôles de démonstration, le tableau est noté dans `PROJET.md`, et c'est tout pour la séance 4.
 2. **Décidez du sort de `jets`, en équipe, avant de lancer l'agent.** Tant que la fonctionnalité `jets` est dans le dépôt, renommer `meneur` et `joueur` fait échouer à la compilation `ViderHistorique`, son test, le test du Cubit de `jets` et `require_role_test.dart`. Soit retirer `jets` (`docs/ARCHITECTURE.md`, section 7, « Passer en version 2 », étape 1 ; si votre base est déjà en version 2 avec `jets`, c'est une nouvelle migration, coordonnée par le gardien des données) ; soit garder `jets` et, dans la même PR, adapter ces tests d'exemple aux nouveaux rôles, en le disant dans la description (un renommage, aucune attente assouplie).
-3. **Confiez le travail à l'agent en mode plan** (chapitre [-@sec-configurer-claude-code], section « Le mode plan : proposer avant de faire ») : remplacer `meneur` et `joueur` par les rôles du thème dans `role.dart` (et le rôle par défaut de `utilisateur_courant.dart`) ; dans chaque cas d'usage sensible existant, déclarer la garde et l'appeler avant d'agir, comme `ViderHistorique` ; pour chacun, un **test de refus écrit et vu rouge avant la garde** (le rôle non autorisé est refusé, rien n'est modifié).
+3. **Confiez le travail à l'agent en mode plan** (`/plan <demande>`, dans Claude Code comme dans Antigravity ; voir @sec-configurer-claude-code, section sur le mode plan) : remplacer `meneur` et `joueur` par les rôles du thème dans `role.dart` (et le rôle par défaut de `utilisateur_courant.dart`) ; dans chaque cas d'usage sensible existant, déclarer la garde et l'appeler avant d'agir, comme `ViderHistorique` ; pour chacun, un **test de refus écrit et vu rouge avant la garde** (le rôle non autorisé est refusé, rien n'est modifié).
 4. **Constatez.** La commande suivante liste les endroits où la garde est déclarée :
 
    ```bash
@@ -1087,7 +1196,7 @@ Le programme laisse une ambiguïté sur le seed **réduit** (l'ordre de coupe le
 
 ## Fiche P · Test d'acceptation du clou {#sec-fiche-p}
 
-**Le gardien produit écrit, un second membre relit. Fini quand :** le `.feature` est dans `test/acceptance/`, commence par `# language: fr`, reprend **toutes** les lignes du tableau de l'énoncé avec les valeurs recopiées, a été relu ligne à ligne par le second membre ; il est commité **rouge** sur une branche dédiée, dans une **PR en brouillon** dont la description contient la sortie rouge ; la règle `deny` a été essayée, la consigne de `CLAUDE.md` et `.github/CODEOWNERS` sont fusionnés dans `main`.
+**Le gardien produit écrit, un second membre relit. Fini quand :** le `.feature` est dans `test/acceptance/`, commence par `# language: fr`, reprend **toutes** les lignes du tableau de l'énoncé avec les valeurs recopiées, a été relu ligne à ligne par le second membre ; il est commité **rouge** sur une branche dédiée, dans une **PR en brouillon** dont la description contient la sortie rouge ; le garde-fou de l'agent est en place pour chaque outil qu'utilise l'équipe et a été essayé (règle `deny` avec Claude Code, hook avec Antigravity ; les deux si l'équipe utilise les deux outils), la consigne d'`AGENTS.md` et `.github/CODEOWNERS` sont fusionnés dans `main`.
 
 L'exemple est le thème B, `calculerTrs`, huit cas. Thèmes A (`jugerTraversee`, 7 cas) et C (`repartir`, 7 cas) : votre tableau est dans l'énoncé de votre thème (voir @sec-themes), rubrique « Cas de test d'acceptation » (section [-@sec-acceptation-12]).
 
@@ -1170,7 +1279,12 @@ $ git pull
 $ git switch -c verrous-acceptance
 ```
 
-1. **La règle `deny`** : ouvrez `.claude/settings.json` ; la liste `deny` doit contenir `"Edit(/test/acceptance/**)",`. Si elle y est, ne la recopiez pas. **Essayez-la une fois** : lancez `claude` à la racine du dépôt et tapez, par exemple :
+1. **Le garde-fou de l'agent.** Le dépôt-modèle en fournit deux, qui refusent la même liste : la règle `deny` de `.claude/settings.json` pour Claude Code, le hook de `.agents/hooks.json` pour Antigravity. Vérifiez celui de votre outil ; si l'équipe utilise les deux outils, vérifiez les deux fichiers : un refus qui manque d'un côté laisse le dossier ouvert à cet agent-là. S'il y est, ne le recopiez pas.
+
+   - *Avec Claude Code* : dans `.claude/settings.json`, la liste `deny` doit contenir `"Edit(/test/acceptance/**)",`. Pour l'essai, lancez `claude` à la racine du dépôt.
+   - *Avec Antigravity* : `.agents/hooks.json` doit déclarer un hook `PreToolUse` qui appelle le script du dossier `tool/` ; ce script refuse toute écriture dans `test/acceptance/`. Pour l'essai, ouvrez le dépôt dans Antigravity, puis une nouvelle conversation. Si l'application demande de faire confiance au dossier, acceptez : le hook peut ne pas se charger sinon (ce point n'est pas documenté, et l'essai n'a pas été mené sur le poste de rédaction).
+
+   **Essayez-le une fois** : tapez, par exemple :
 
    ```text
    Avec ton outil d'édition de fichiers, ajoute la ligne « # essai » à la fin
@@ -1178,8 +1292,8 @@ $ git switch -c verrous-acceptance
    Rapporte mot pour mot le message obtenu si l'outil refuse.
    ```
 
-   Vous devez voir un refus (sur la copie : `File is in a directory that is denied by your permission settings.`), puis `git status` sans modification. Notez le message dans la description de la PR.
-2. **La consigne de `CLAUDE.md`** : rubrique « Interdits », le dépôt-modèle contient déjà « Ne jamais modifier, désactiver ni supprimer un test pour le faire passer. » et « Ne jamais modifier `test/acceptance/`. ». Pour avoir la formulation exacte du programme, ajoutez dessous :
+   Vous devez voir un refus (avec Claude Code, sur la copie : `File is in a directory that is denied by your permission settings.` ; avec Antigravity, le motif écrit par le script du hook : cet essai n'a pas été mené sur le poste de rédaction), puis `git status` sans modification. Notez le message dans la description de la PR. Si l'agent écrit quand même dans le fichier, le verrou n'est pas posé : annulez (`git restore test/acceptance/`), puis prévenez le gardien du harnais et l'enseignant.
+2. **La consigne d'`AGENTS.md`** : rubrique « Interdits », le dépôt-modèle contient déjà « Ne jamais modifier, désactiver ni supprimer un test pour le faire passer. » et « Ne jamais modifier `test/acceptance/`. ». Pour avoir la formulation exacte du programme, ajoutez dessous :
 
    ```text
    - Un test qui échoue n'est jamais corrigé en modifiant le test.
@@ -1602,6 +1716,8 @@ L'équipe auditée décide de la priorité au bilan (fiche U) et **corrige au mo
 
 **Le livrable de fin de séance** (programme, mot pour mot). Test d'acceptation du clou (fichiers `.feature`) en rouge dans une PR brouillon ; règle `deny`, consigne `CLAUDE.md` et `CODEOWNERS` fusionnés ; CI complète obligatoire sur `main` protégée ; build web publié sur GitHub Pages par l'équipe ; rôles en place ; brouillon de fiche de conformité (rubriques 1 à 5, classement et rôle AI Act provisoires à la rubrique 9 ; la rubrique 8 (art. 22) est discutée devant le RSSI) présenté au RSSI ; audit reçu (issues) ; release `v0.1` si `main` est verte.
 
+Lecture pour les deux outils : la « règle `deny` » vaut pour Claude Code, le hook `.agents/hooks.json` en est le pendant pour Antigravity ; la « consigne `CLAUDE.md` » est écrite dans `AGENTS.md`, que `CLAUDE.md` importe.
+
 **La definition of done** (programme, mot pour mot), à cocher ensemble :
 
 - [ ] Le workflow CI s'exécute à chaque PR et bloque la fusion en cas d'échec.
@@ -1720,7 +1836,7 @@ Entre `v1.0-rc` et le début de la séance, le programme ne dit pas ce qui est p
 
 - [ ] **dépôt à jour** : les PR à livrer sont fusionnées dans `main` ; la pastille du dernier commit de `main` est verte.
 - [ ] **`README` d'installation** : testé à froid (étape 3), l'application démarre en moins de 10 minutes.
-- [ ] **`CLAUDE.md`** : à jour ; il décrit le projet tel qu'il est au moment du rendu, pas celui de la séance 2 (2 décembre 2026).
+- [ ] **`AGENTS.md`** : les règles de l'agent y sont, et `CLAUDE.md` l'importe ; `AGENTS.md` est à jour, il décrit le projet tel qu'il est au moment du rendu, pas celui de la séance 2 (2 décembre 2026), et `CLAUDE.md` commence toujours par la ligne `@AGENTS.md`.
 - [ ] **`docs/ARCHITECTURE.md` (une page : composants, modèle de données, décisions)** : on y trouve vos composants, votre modèle de données et vos décisions (forme à confirmer : section [-@sec-gel-4-4]).
 - [ ] **`docs/fiche_conformite.md` (avec réponse du RSSI)** : les 13 rubriques sont remplies ; la rubrique 13 porte la réponse datée (go, go sous conditions avec actions, ou no-go assumé avec les raisons) ; aucun nom civil, aucun courriel.
 - [ ] **`JOURNAL.md`** : l'« État courant » est réécrit à la date du rendu.
@@ -2106,7 +2222,7 @@ Le programme ne découpe ni la partie commune ni la transition : c'est votre ré
 | Temps | Ce que le programme y met | Ce que vous montrez (proposition) |
 |---|---|---|
 | 1. Démonstration en direct | « sur un scénario choisi par l'équipe » | L'application lancée par la voie choisie (version publiée, ou poste de l'équipe), avec des données fictives |
-| 2. « Sous le capot » | « harnais, une décision sur les données, un moment de l'historique git, mesures temps estimé et réel » | **Harnais** : une règle de `CLAUDE.md` ajoutée en cours de projet et la PR qui l'a ajoutée ; le refus de l'agent d'écrire dans `test/acceptance/`. **Décision** : ce qui a été décidé, ce qui a été écarté, pourquoi, et la preuve (la liste des tables dans `docs/ARCHITECTURE.md`, la rubrique 2 de la fiche, la ligne datée de `PROJET.md`). **Historique** : une PR et ses commits. **Mesures** : les lignes « Suivi » des PR, compilées |
+| 2. « Sous le capot » | « harnais, une décision sur les données, un moment de l'historique git, mesures temps estimé et réel » | **Harnais** : une règle d'`AGENTS.md` ajoutée en cours de projet et la PR qui l'a ajoutée ; le refus de l'agent d'écrire dans `test/acceptance/` (règle `deny` de `.claude/settings.json` avec Claude Code, hook `.agents/hooks.json` avec Antigravity) ; à défaut d'essai en direct, le message de refus noté dans la PR des verrous. **Décision** : ce qui a été décidé, ce qui a été écarté, pourquoi, et la preuve (la liste des tables dans `docs/ARCHITECTURE.md`, la rubrique 2 de la fiche, la ligne datée de `PROJET.md`). **Historique** : une PR et ses commits. **Mesures** : les lignes « Suivi » des PR, compilées |
 | 3. Point de conformité | « fiche, avis du RSSI, limites d'usage » | Les rubriques 9, 12 et 13 de `docs/fiche_conformite.md` ; les tests de refus verts ; la mesure propre à votre thème, à l'écran |
 
 Les tests de refus se lancent avec `flutter test --plain-name "refuse"` (fiche O de la séance 4, annexe [-@sec-fiche-o]) ; à voir, en dernière ligne : `All tests passed!`.
@@ -2275,11 +2391,12 @@ Les preuves de chaque ligne : fiches W (étapes 2, 3, 5 et 6) et X (étapes 3 et
 
 - **Anneau** : organisation de l'audit croisé où chaque équipe audite la suivante et est auditée par une autre, sans réciprocité.
 - **Candidat à la version finale** (*release candidate*, `-rc`) : version que l'on pense pouvoir livrer telle quelle, déposée pour être vérifiée avant la version finale ; ici, le tag `v1.0-rc`, que l'enseignant lit la veille de la séance 5.
+- **`AGENTS.md`** : fichier d'instructions de l'agent, à la racine du dépôt, lu par Claude Code (par l'import `@AGENTS.md` de `CLAUDE.md`) et par Antigravity.
 - **Chevrons** : les signes `<` et `>` qui entourent, dans ces fiches, une valeur à remplacer.
 - **Contrôle exigé** : contrôle de CI qui doit être vert pour que la protection de `main` autorise la fusion ; ici, `analyse-et-tests`, `securite` et `site-web`.
 - **Correctif bloquant** : correction sans laquelle la version ne peut pas être livrée ou montrée. Le programme n'en donne pas de définition ; celle-ci est une proposition (section [-@sec-gel-8-2]). Avec la documentation, la mise à jour de la fiche de conformité et la finition, c'est tout ce que le bloc 2 de la séance 5 autorise en séance avant `v1.0`. Entre `v1.0-rc` et le début de la séance, le programme ne dit pas ce qui est permis (section [-@sec-gel-2]).
 - **Definition of done** : la liste de ce qui doit être vrai pour dire « c'est fini ».
-- **Dossier de rendu** : les pièces que l'équipe livre avec le tag : dépôt à jour, `README`, `CLAUDE.md`, `docs/ARCHITECTURE.md`, fiche de conformité avec la réponse du RSSI, `JOURNAL.md`, PR avec leurs sections de suivi.
+- **Dossier de rendu** : les pièces que l'équipe livre avec le tag : dépôt à jour, `README`, `AGENTS.md` (et `CLAUDE.md`, qui l'importe), `docs/ARCHITECTURE.md`, fiche de conformité avec la réponse du RSSI, `JOURNAL.md`, PR avec leurs sections de suivi.
 - **Équipe jumelée** : équipe désignée par le programme pour relire les PR de la vôtre pendant la revue croisée.
 - **`erreur-agent`** : étiquette GitHub posée sur une PR qui documente une erreur de l'agent repérée par l'équipe ; elle sert à retrouver ces cas (section [-@sec-projet-premiere-pr], « Pourquoi ce suivi »).
 - **Fiche d'évaluation par les pairs** : fiche confidentielle sur laquelle chaque étudiant note les autres membres de son équipe ; elle compte pour 1 point.
@@ -2325,11 +2442,12 @@ Pour les fiches W à Z, les autres termes (tag, PR, commit de fusion, contrôle 
 
 ## Points non vérifiés (à signaler honnêtement)
 
-- **Fiche 0** : commandes de contrôle reprises du programme (séance 2, bloc 1) ; le projet d'exemple de la séance 1 n'a pas été relancé pour cette fiche (ni avec Flutter 3.47.6, ni après passage à 3.50), et la façon de mettre à jour Claude Code dépend du mode d'installation.
+- **Fiche 0** : commandes de contrôle reprises du programme (séance 2, bloc 1) ; le projet d'exemple de la séance 1 n'a pas été relancé pour cette fiche (ni avec Flutter 3.47.6, ni après passage à 3.50), et la façon de mettre à jour Claude Code dépend du mode d'installation. Côté Antigravity, rien n'a été essayé : la vérification du compte et le premier échange suivent sa documentation, et l'emplacement où l'application affiche sa version n'est pas documenté (documentation lue le 29 novembre 2026) : on note la version de l'installeur téléchargé.
 - **Fiche A, étapes 1 à 3 et 5** : jouées en entier dans un dépôt jetable (git 2.53.0). **Étape 4** : `git push -u` joué contre un dépôt distant local ; les commandes `gh repo create` (dépôt d'essai personnel), `gh pr create --web` et `gh pr merge` n'ont **pas** été exécutées en ligne ; leurs options ont été relues dans l'aide de gh 2.100.0. Les libellés des boutons de GitHub viennent de sa documentation.
 - **Fiche A, relecture par le binôme** : sur un dépôt public, la possibilité pour un compte non collaborateur de laisser une relecture « Approve » n'a pas été testée ; si elle échoue, le propriétaire ajoute son binôme comme collaborateur (Settings, Collaborators, Add people).
 - **Fiche A, boutons de VS Code** : libellés anglais relevés dans la documentation de VS Code. Avec l'interface en français, ils se lisent « Accepter la modification actuelle », « Accepter la modification entrante », « Accepter les deux modifications » d'après les fichiers de traduction ; ils n'ont pas été observés à l'écran.
-- **Fiche B** : les sept règles de refus, l'expérience avant et après et le skill ont été testés avec Claude Code 2.1.325 en exécution non interactive ; `/init`, `/permissions`, `/reload-skills` et les commandes de plugin n'ont pas été exécutés. Voir les réserves de la section [-@sec-cc-non-verifies].
+- **Fiche B, Claude Code** : les sept règles de refus, l'expérience avant et après et le skill ont été testés avec Claude Code 2.1.325 en exécution non interactive ; `/init`, `/permissions`, `/reload-skills` et les commandes de plugin n'ont pas été exécutés. L'import `@AGENTS.md` dans `CLAUDE.md` n'a pas été essayé avec la fiche. Voir les réserves de la section [-@sec-cc-non-verifies].
+- **Fiche B, Antigravity** : rien n'a été essayé ; la fiche suit la documentation lue le 29 novembre 2026 (application 2.36.0). Non vérifiés : l'effet exact du réglage « Request Review » ; l'endroit précis des listes Deny, Ask et Allow dans Settings ; les règles `read_file(.env)`, `command(git push --force)` et `command(git push -f)`, déduites de la syntaxe documentée (seule `command(rm -rf)` figure dans les exemples) ; la lecture de `.env` sans question par l'outil de lecture, avant toute règle, et la protection de `.env` sous Request Review ; l'essai avec `cat` ; le hook de formatage ; la prise en compte d'une règle dès la conversation suivante ; l'appel du skill par `/commit-propre`, son rechargement et le sort de `disable-model-invocation` et de `$ARGUMENTS` ; le mode plan (artefact, commentaire, bouton « Proceed ») ; le sous-agent ; les raccourcis `Ctrl+N` et `Cmd+N`. Le hook `.agents/hooks.json` du dépôt d'équipe n'a pas été essayé sur le poste de rédaction (Antigravity installé, mais la session de rédaction ne pilote pas son interface).
 - **Fiche C** : les commandes Flutter de l'étape 1 ont été jouées sur le dépôt-modèle le 26 novembre 2026, sous Linux seulement, avec Flutter 3.50.1 (32 tests verts, `flutter analyze` sans remarque) ; elles n'ont été essayées ni sous Windows ni sous macOS, et le clone d'un dépôt d'équipe depuis GitHub n'a été fait que par le compte de l'essai, sous Linux (le dépôt-modèle est publié depuis le 27 novembre 2026). La séquence git (branche, push, commit vide, `git reset --hard origin/main`, tag) a été jouée contre un dépôt distant local. Le refus `GH006` a été observé le 27 novembre 2026 sur un dépôt d'équipe d'essai (sortie complète à la section [-@sec-projet-verifier-protection]).
 - **Fiche E** : recopiée du `.github/pull_request_template.md` du dépôt-modèle ; le fichier est bien présent dans le dépôt créé par le script, mais son affichage dans le formulaire web à l'ouverture d'une PR n'a pas été observé.
 - **Fiche F** : la sortie de vim (`Échap`, `:q!`) et le message exact d'un push refusé faute d'invitation acceptée n'ont pas été vérifiés sur une source officielle.
@@ -2338,7 +2456,7 @@ Pour les fiches W à Z, les autres termes (tag, PR, commit de fusion, contrôle 
 
 - **Les fiches n'ont pas été rejouées en tant que telles.** Elles condensent les chapitres de la séance 3 (@sec-travailler-a-plusieurs, @sec-premiere-user-story, @sec-rgpd-projet et @sec-donnees), dont les commandes ont été exécutées sous Linux seulement, avec Flutter 3.50.1, sur une copie du dépôt-modèle (voir les points non vérifiés de chaque chapitre). Ni Windows ni macOS.
 - **Presque rien n'a été exécuté sur GitHub** : seul l'essai du script de création des dépôts (27 novembre 2026) s'est fait en ligne. `gh pr create --web`, `gh pr checkout`, les relectures, l'approbation par un coéquipier et la fusion avec suppression de la branche sont décrits d'après la documentation, le programme et les fiches de la séance 2.
-- **Fiche H** : le travail avec l'agent (plan, critique) n'a pas été rejoué ; le nom de branche est un exemple. L'ordre des commits (test, puis code, pièce par pièce) suit l'historique obtenu à la section [-@sec-story-9-1]. Les commandes `git push -u origin <branche>` et `gh pr create --web` viennent de la fiche C.
+- **Fiche H** : le travail avec l'agent (plan, critique) n'a pas été rejoué, ni avec Claude Code ni avec Antigravity (l'artefact « Implementation Plan », le commentaire et le bouton « Proceed » sont décrits d'après la documentation d'Antigravity lue le 29 novembre 2026) ; le nom de branche est un exemple. L'ordre des commits (test, puis code, pièce par pièce) suit l'historique obtenu à la section [-@sec-story-9-1]. Les commandes `git push -u origin <branche>` et `gh pr create --web` viennent de la fiche C.
 - **Fiche K** : l'étape 7 suit la section [-@sec-donnees-5-3], étape 6 (« Commiter, puis vérifier comme la CI ») : le `git status --porcelain` n'est vide que si tout est commité. La résolution en version 3 a été jouée avec des branches locales, pas sur GitHub.
 - **Fiche L** : l'absence d'accès en écriture de l'équipe jumelée découle du script de création des dépôts, lancé en réel le 27 novembre 2026 pour une seule équipe d'essai sans que l'accès d'un compte extérieur à l'équipe soit vérifié ; le programme lui-même note une « variante à vérifier ».
 - **Fiche N** : les messages cités viennent des chapitres de la séance 3 sur le travail à plusieurs, la première user story et les données (sorties anglaises, `LC_ALL=C` pour git) ; ceux qui n'y figurent pas (mots-clés non reconnus sans `# language: fr`, étape sans fichier) sont décrits par leur effet, pas par un message relevé.
@@ -2348,7 +2466,7 @@ Pour les fiches W à Z, les autres termes (tag, PR, commit de fusion, contrôle 
 - **Les fiches n'ont pas été rejouées en tant que telles.** Elles condensent les chapitres de la séance 4 (@sec-test-acceptation, @sec-ci-publication, @sec-securite-audit et @sec-ai-act-rssi), dont les commandes locales ont été exécutées sous Linux seulement, avec Flutter 3.50.1, sur une copie du dépôt-modèle (voir les points non vérifiés de chaque chapitre). Ni Windows ni macOS.
 - **Ce qui a été fait en ligne** : deux essais, le 27 novembre 2026, sur un dépôt d'essai créé depuis le dépôt-modèle, avec le compte administrateur de l'organisation. Le premier : PR de la CI complète, `securite` rouge puis vert (faux secret, `.gitleaksignore`), `publication` rouge puis vert après l'activation de Pages et « Re-run failed jobs », site ouvert, protection de `main`, refus de fusion. Le second, avec le workflow durci, celui qui est fourni dans le dépôt-modèle : trois contrôles en parallèle, trois contrôles exigés, gitleaks limité à `main` et à la PR, `securite` rouge sur une PR à faux secret, `gh pr checks <numéro> --required` et la lecture `gh api …/branches/main`. **Pas observé** : une PR fusionnée sous cette protection, la demande automatique de relecture aux propriétaires du code, un compte étudiant (droit d'écriture seulement : la relance d'un contrôle), une PR ouverte avant la CI complète et « Update branch », une alerte d'osv-scanner et `osv-scanner.toml`, la release `v0.1` et l'envoi d'un tag, une PR en brouillon (`gh pr create --draft`), la création d'une issue. Le rapport gitleaks détaillé, la suppression du fichier et `.gitleaksignore` viennent du premier essai.
 - **Fiche O** : ni les rôles du thème, ni le sort de `jets`, ni le seed réduit n'ont été joués pour les chapitres ; seuls `git grep -n "RequireRole(" -- lib` et les tests de refus du dépôt-modèle ont été lancés.
-- **Fiche P** : l'affichage des propriétaires parmi les relecteurs n'a pas été vu sur GitHub ; les effets de `.github/CODEOWNERS` reposent sur la documentation GitHub. La réutilisation des étapes de la séance 3 n'a pas été essayée. Les données des thèmes A et C que le tableau ne fixe pas n'ont pas été traduites en `.feature`.
+- **Fiche P** : l'essai du garde-fou n'a été mené qu'avec Claude Code ; le refus par le hook `.agents/hooks.json` d'Antigravity, son message et le chargement des hooks du dépôt (dont une éventuelle confiance à accorder au dossier, non documentée) n'ont pas été observés sur le poste de rédaction. L'affichage des propriétaires parmi les relecteurs n'a pas été vu sur GitHub ; les effets de `.github/CODEOWNERS` reposent sur la documentation GitHub. La réutilisation des étapes de la séance 3 n'a pas été essayée. Les données des thèmes A et C que le tableau ne fixe pas n'ont pas été traduites en `.feature`.
 - **Fiche Q** : les gestes de contrôle du bundle ont été essayés sur une copie locale et un build local, pas sur un site publié par la CI (sauf l'onglet Réseau) ; ils sont proposés, à valider par l'enseignant. La publication de `flutter.js.map` reste un point à décider par l'enseignant (section [-@sec-cipub-5-1]).
 - **Fiches R et S** : faits juridiques de seconde main (module de conformité, sources consultées le 1er octobre 2026) ; la trame de quatre minutes, la répartition de la parole, les réponses préparées et la transformation des conditions en issues sont des propositions des supports. L'ordre de passage dans une table n'est fixé par aucun document.
 - **Fiche T** : `gh issue create` n'a pas été exécutée ; les trois gestes de l'auditeur sur le bundle n'ont pas été joués sur le dépôt d'une autre équipe.
@@ -2371,6 +2489,7 @@ Pour les fiches W à Z, les autres termes (tag, PR, commit de fusion, contrôle 
 - **L'échelle de 0 à 4 suppose une lecture ligne à ligne** (« lit à voix haute », « si je supprime cette ligne »), alors que les étudiants ne sont pas développeurs. Elle est citée mot pour mot ; la préparation proposée passe par les preuves.
 - **Fiches d'évaluation par les pairs.** Le programme parle de « trois questions fixes » sans les écrire : elles figurent sur la fiche distribuée en séance. Il place le remplissage à la fois pendant les passages et au bloc 6. Il ne dit pas comment convertir une médiane qui tombe entre deux tranches (2,5 ou 4,5, possible quand un étudiant est noté par un nombre pair de coéquipiers, dans une équipe de 5 ou de 3).
 - **Autres points du programme, détaillés dans les chapitres** : quel tag sert aux critères lus dans le dépôt, et la definition of done quand un étudiant est absent (@sec-geler-livrer) ; le temps qui reste pour la partie commune d'une équipe de 5, la phrase « sans plan B live » (@sec-soutenance-equipe) ; une PR à l'oral et trois PR pour la contribution vérifiée, la « moyenne des deux questions », les fichiers « générés » du seuil de 20 lignes, l'échelle appliquée à la question 2, les sujets de la question 2, moins de trois PR, le plafonnement, le bonus, le caractère nominatif de la fiche des pairs (@sec-oral-individuel).
+- **Refus de l'agent montré en soutenance** : observé avec Claude Code (règle `deny`, séance 4) ; avec Antigravity, le refus par le hook `.agents/hooks.json` n'a pas été essayé sur le poste de rédaction.
 - **Soutenance** : rien du déroulement réel n'a été observé, et aucune soutenance n'a été jouée dans le format retenu (une salle, un seul évaluateur) ; le temps qui reste pour la partie commune et la transition (de l'ordre de 8 minutes pour une équipe de 4, 5 pour une équipe de 5) est un calcul des fiches ; aucun enregistrement de démonstration n'a été essayé, et aucun outil n'est recommandé pour le faire.
 - **Textes proposés, à valider par l'enseignant** : un seul membre pose le tag, un autre vérifie ; le test à froid confié au gardien de la démonstration, et fait par un membre qui n'a pas écrit le `README` ; le sort de ce qui n'est pas fini au gel des fonctionnalités (colonne « abandonné ») ; la règle du bloc 2 appliquée dès `v1.0-rc` ; les preuves écrites en face de chaque pièce du dossier de rendu ; répéter avant de taguer, et la liste de ce que la répétition doit apprendre ; les quatre vérifications avant de taguer ; la définition de « bloquant » et le test d'abord pour un correctif ; « ni commit, ni fusion, ni tag » après `v1.0` ; la colonne « Ce que vous montrez » de la partie commune ; les onglets ouverts avant de passer ; la composition du jeu de données de secours, « repartir de zéro » et l'enregistrement gardé hors du dépôt ; la colonne « Ce que vous devez voir » de la répétition technique, et « la répétition ne corrige plus rien » ; les quatre relais en cas de panne ; la façon de se préparer à la question 2 ; les six gestes de préparation de la PR et les quatre phrases ; « remplissez la vôtre seul » ; le calcul du temps qui reste pour la partie commune et la transition (fiche Y, étape 2) ; les gestes des tableaux « Si ça coince » qui ne citent pas le programme.
 
@@ -2378,16 +2497,17 @@ Pour les fiches W à Z, les autres termes (tag, PR, commit de fusion, contrôle 
 ## Sources
 
 - @sec-git, @sec-configurer-claude-code et @sec-demarrer-projet, qui portent le détail des sources (documentation de git, de GitHub, de la ligne de commande `gh`, de VS Code et de Claude Code, consultées le 19 novembre 2026).
+- Documentation d'Antigravity, lue le 29 novembre 2026 : https://antigravity.google/docs/rules/, https://antigravity.google/docs/permissions/, https://antigravity.google/docs/hooks/, https://antigravity.google/docs/plan/, https://antigravity.google/docs/artifact-review/, https://antigravity.google/docs/skills/, https://antigravity.google/docs/subagents/, https://antigravity.google/docs/mcp/, https://antigravity.google/docs/getting-started.
 - Le programme détaillé (@sec-programme-detaille) : séance 2 (blocs 1, 5, 7 et 9, matériel, definition of done), règles d'usage de l'IA, dépôt-modèle et règles du jeu.
 - Vérifications locales du 19 novembre 2026 : fiche A jouée dans un dépôt jetable ; extraits JSON validés avec `jq` ; règles de refus et skill testés avec `claude -p` ; commande du hook exécutée sur une entrée simulée.
 - Fiches G à N : les chapitres de la séance 3 (@sec-travailler-a-plusieurs, @sec-premiere-user-story, @sec-rgpd-projet et @sec-donnees), qui portent le détail des sources et des vérifications (26 novembre 2026, Linux, git 2.53.0, gh 2.100.0, Flutter 3.50.1, drift 2.35.4).
 - Fiches G à N : le programme détaillé (@sec-programme-detaille), séance 3 (blocs 1 à 11, ordre de coupe, « peut glisser », livrable, definition of done) et section 5 (lignes S2 vers S3 et S3 vers S4).
-- Fiches G à N : dépôt-modèle, `README.md` (commandes après le clone, « Vérifier avant une PR »), `CLAUDE.md`, `JOURNAL.md`, `docs/fiche_conformite.md` et `.github/pull_request_template.md`.
+- Fiches G à N : dépôt-modèle, `README.md` (commandes après le clone, « Vérifier avant une PR »), `AGENTS.md` (et `CLAUDE.md`, qui l'importe), `JOURNAL.md`, `docs/fiche_conformite.md` et `.github/pull_request_template.md`.
 - Fiches O à V : les chapitres de la séance 4 (@sec-test-acceptation, @sec-ci-publication, @sec-securite-audit et @sec-ai-act-rssi), qui portent le détail des sources et des vérifications (27 novembre 2026, Linux, git 2.53.0, gh 2.100.0, Flutter 3.50.1, `bdd_widget_test` 3.1.0).
 - Fiches O à V : le programme détaillé (@sec-programme-detaille), séance 4 (blocs 1 à 13, ordre de coupe, « ne se sacrifient jamais », « peut glisser », appariements et tables à 7 et 8 équipes, checklist d'audit, livrable, definition of done) et section 5 (le sprint final).
 - Fiches O à V : le module de conformité (@sec-conformite), sections [-@sec-conf-gabarit] (gabarit), [-@sec-conf-validation] (validation, grille), [-@sec-conf-classification] (atelier), [-@sec-conf-jeu-role] (jeu de rôle) et [-@sec-conf-quiz] (quiz).
 - Fiches O à V : essais en ligne du workflow complet, 27 novembre 2026, sur un dépôt d'essai créé depuis le dépôt-modèle : premier essai, puis second essai avec le workflow durci (trois contrôles exigés, lecture `gh api …/branches/main`).
-- Fiches O à V : dépôt-modèle, `docs/seance-4/ci.yml`, `docs/seance-4/CODEOWNERS.modele`, `.claude/settings.json`, `CLAUDE.md`, `README.md`, `test/acceptance/README.md`.
+- Fiches O à V : dépôt-modèle, `docs/seance-4/ci.yml`, `docs/seance-4/CODEOWNERS.modele`, `.claude/settings.json`, `.agents/hooks.json`, `AGENTS.md`, `CLAUDE.md`, `README.md`, `test/acceptance/README.md`.
 - Fiches W à Z : les chapitres de la séance 5 (@sec-geler-livrer, @sec-soutenance-equipe et @sec-oral-individuel), qui portent le détail des explications et des vérifications.
 - Fiches W à Z : le programme détaillé (@sec-programme-detaille), séance 5 (principe du rendu, objectifs, matériel, format de la soutenance, blocs 1 à 8, ordre de coupe, « ne se sacrifient jamais », « peut glisser », livrable, definition of done), section [-@sec-pd-travail] (le sprint final), section [-@sec-pd-evaluation] (grille sur 20, échelle de 0 à 4, repères, format de la soutenance, dossier de rendu, règles d'usage de l'IA) et rôles d'équipe.
 - Fiches W à Z : essais du 27 novembre 2026, sous Linux (git 2.53.0, gh 2.100.0, Flutter 3.50.1, Dart 3.14.0) : copie du dépôt-modèle, dépôts distants locaux, postes clonés, clones de relecture.

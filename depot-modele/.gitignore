@@ -34,8 +34,11 @@ migrate_working_dir/
 Thumbs.db
 *.log
 
-# Réglages personnels de Claude Code (non partagés)
+# Réglages personnels de l'agent (non partagés).
+# Claude Code : .claude/settings.local.json (.claude/settings.json, lui, est partagé).
 .claude/settings.local.json
+# Antigravity : les réglages personnels (Permission Preset, règles Deny/Ask/Allow) se font
+# dans l'application, hors du dépôt : rien à ignorer ici. .agents/, lui, est partagé.
 
 # Fichiers d'état d'un outil de l'enseignant
 .omc/

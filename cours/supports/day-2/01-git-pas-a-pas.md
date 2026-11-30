@@ -715,13 +715,13 @@ Ce cas est fréquent le premier jour, et il rend service : l'adresse refusée n'
 
 ### 10.1 Ce que l'agent fera avec git
 
-Claude Code sait lancer toutes les commandes de ce chapitre, et il le fera sur demande : créer une branche, commiter, ouvrir une PR. Trois habitudes vous gardent aux commandes :
+Votre agent de code, Claude Code comme Antigravity, sait lancer toutes les commandes de ce chapitre, et il le fera sur demande : créer une branche, commiter, ouvrir une PR. Trois habitudes vous gardent aux commandes :
 
 - **Lire avant d'accepter.** Quand l'agent propose une commande git, vous savez maintenant la lire. `git add .` suivi d'un commit sans que vous ayez vu quels fichiers changent (`git status`) mérite un refus.
 - **Vérifier la branche.** Avant de lui confier une tâche : `git status`. Un agent lancé sur `main` travaille sur `main`.
 - **Vérifier par les preuves, pas par le résumé.** L'agent décrit ce qu'il a fait ; la liste des fichiers modifiés et les tests montrent ce qui a réellement changé. Ce sont ces preuves qui font foi, et ce sont elles que votre relecteur regardera.
 
-Les commandes dangereuses (`git push --force`, `rm -rf`) seront refusées par configuration, et non par simple consigne : c'est l'objet du chapitre 2.
+Les commandes dangereuses (`git push --force`, `rm -rf`) seront refusées par configuration, et non par simple consigne, dans un outil comme dans l'autre : c'est l'objet du chapitre 2 (section 5).
 
 ### 10.2 Les règles de git dans le projet d'équipe
 

@@ -229,12 +229,12 @@ Le programme y revient ailleurs : le bloc 4 fait vérifier « affichage, jeu de 
 
 ### 6.1 Le harnais
 
-Le **harnais** est ce qui encadre l'agent : contexte, règles, tests, permissions (programme, philosophie pédagogique). Vous l'avez construit en séance 2 (chapitre 2 de la séance 2 : `CLAUDE.md` en section 4, permissions en section 5, hooks en section 7) et complété en séance 4 (les trois verrous de `test/acceptance/`, chapitre 1 de la séance 4, section 9). Ce qui se montre, sans lire de code :
+Le **harnais** est ce qui encadre l'agent : contexte, règles, tests, permissions (programme, philosophie pédagogique). Le critère « Harnais et tests » (2 points) le détaille : « `AGENTS.md` utile et à jour, garde-fous de l'agent (permissions et hooks, dont `test/acceptance/**` protégé), tests pertinents (unitaires, intégrité, scénarios BDD, acceptation), aucun test supprimé ou assoupli ». Vous l'avez construit en séance 2 (chapitre 2 de la séance 2 : le fichier d'instructions `AGENTS.md` en section 4, les permissions et garde-fous en section 5, les hooks en section 7, pour Claude Code comme pour Antigravity) et complété en séance 4 (les trois verrous de `test/acceptance/`, chapitre 1 de la séance 4, section 9). Ce qui se montre, sans lire de code :
 
 | Pièce du harnais | La preuve observable |
 |---|---|
-| `CLAUDE.md` « utile et à jour » | Une règle ajoutée en cours de projet, et la PR qui l'a ajoutée (règle du jeu n° 9 : « Toute règle apprise y est ajoutée ») |
-| Les permissions, dont `test/acceptance/**` protégé | Le refus de l'agent quand on lui demande d'écrire dans ce dossier (chapitre 1 de la séance 4, section 9.1) |
+| `AGENTS.md` « utile et à jour » | Une règle ajoutée en cours de projet, et la PR qui l'a ajoutée (règle du jeu n° 9 : « Toute règle apprise y est ajoutée ») |
+| Les garde-fous de l'agent (permissions et hooks), dont `test/acceptance/**` protégé | Le refus de l'agent quand on lui demande d'écrire dans ce dossier, avec l'outil de l'équipe : règle `deny` de `.claude/settings.json` pour Claude Code, hook de `.agents/hooks.json` pour Antigravity (chapitre 1 de la séance 4, section 9.1) ; à défaut d'essai en direct, le message de refus noté dans la PR des verrous |
 | Les tests | La dernière ligne de `flutter test`, et la pastille verte du dernier commit de `main` |
 | Le test d'architecture de votre thème | Thème B : le test qui échoue si un `60` ou un `3600` apparaît dans `domain/` ailleurs que dans `unites.dart` (énoncé du thème) |
 
@@ -366,7 +366,7 @@ Sur le dépôt du cours, qui n'a pas cette étiquette, la commande a répondu un
 |---|---|
 | Ce que l'agent a fait | Il a divisé des secondes par des minutes sans convertir : la performance était 60 fois trop élevée, et le plafond à 100 % masquait l'erreur. |
 | Comment vous l'avez repéré | Par une preuve : un cas d'acceptation rouge, une valeur affichée à 100 % partout, un test modifié dans la liste des fichiers de la PR. |
-| Ce que vous en avez fait | Modification refusée, correction demandée, règle ajoutée à `CLAUDE.md`, test d'architecture ajouté. |
+| Ce que vous en avez fait | Modification refusée, correction demandée, règle ajoutée à `AGENTS.md`, test d'architecture ajouté. |
 
 L'énoncé de chaque thème décrit un piège, avec la mention « À documenter comme cas d'erreur d'agent » : la lune en dur (A), les unités mélangées (B), les données réelles collées (C). Vos deux cas peuvent être ceux-là ou d'autres ; ce qui compte est qu'ils soient **arrivés**.
 

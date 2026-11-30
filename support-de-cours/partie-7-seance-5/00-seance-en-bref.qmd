@@ -1,4 +1,4 @@
-<!-- source: cours/presentations/day-5/index.html, cours/presentations/day-5/notes.html · synchro: 2026-11-28 -->
+<!-- source: cours/presentations/day-5/index.html, cours/presentations/day-5/notes.html · synchro: 2026-11-29 -->
 
 # La séance 5 en bref {#sec-s5}
 
@@ -34,7 +34,7 @@ Le programme classe **Indispensable** (à ne pas sacrifier) le gel du code, les 
 
 **Livrable de fin de séance.** Tag `v1.0`, dossier de rendu à jour et soutenance passée. Il se vérifie avec la fiche Z (annexe [-@sec-fiche-z]).
 
-Le dossier de rendu réunit le dépôt à jour, le `README` d'installation, `CLAUDE.md`, `docs/ARCHITECTURE.md` (une page : composants, modèle de données, décisions), `docs/fiche_conformite.md` avec la réponse du RSSI, `JOURNAL.md`, et les PR avec leurs sections de suivi. Voir @sec-gel-4.
+Le dossier de rendu réunit le dépôt à jour, le `README` d'installation, `AGENTS.md`, `docs/ARCHITECTURE.md` (une page : composants, modèle de données, décisions), `docs/fiche_conformite.md` avec la réponse du RSSI, `JOURNAL.md`, et les PR avec leurs sections de suivi. Voir @sec-gel-4.
 
 ## Les idées clés
 
@@ -58,7 +58,7 @@ Les critères sont ceux de la grille sur 20, que vous connaissez déjà : 14 poi
 |---|---|---|
 | Fonctionnalité | 3 | Démonstration en direct, socle obligatoire, cas d'acceptation verts : le clou est noté sur les cas verts, pas sur l'appréciation |
 | Process git et équipe | 2 | PR relues, TDD visible, deux cas `erreur-agent` documentés, contrôlés en soutenance |
-| Harnais et tests | 2 | `CLAUDE.md` à jour, permissions, aucun test supprimé ou assoupli |
+| Harnais et tests | 2 | `AGENTS.md` à jour, garde-fous de l'agent (permissions et hooks), aucun test supprimé ou assoupli |
 | Données et conformité | 3 | 1 point pour les données, 2 points pour la conformité, avec la réponse du RSSI datée |
 | Qualité, sécurité et livraison | 3 | CI verte sur le tag, audit traité, `README` testé à froid, aucun secret |
 | Soutenance | 1 | Clarté, respect du temps, démonstration maîtrisée, plan de secours, mesures compilées |
@@ -76,7 +76,7 @@ Trois règles complètent la grille. La première, annoncée dès la séance 1 e
 Avant le tag final, seuls les correctifs bloquants sont autorisés. Le travail de ce temps, en équipe, tient en cinq points :
 
 1. **les correctifs de bugs bloquants**, comme d'habitude : une branche, une PR relue, des contrôles verts, la fusion, puisque `main` est protégée ;
-2. **la documentation** : `README`, `CLAUDE.md`, `docs/ARCHITECTURE.md`, `JOURNAL.md` ;
+2. **la documentation** : `README`, `AGENTS.md`, `docs/ARCHITECTURE.md`, `JOURNAL.md` ;
 3. **la mise à jour de la fiche de conformité** : ses 13 rubriques, dont la réponse du RSSI, datée (go, go sous conditions avec actions, ou no-go assumé avec les raisons) ;
 4. **la finition**, sans rien ajouter à ce que fait l'application ;
 5. **un dernier passage de la CI** : la pastille du dernier commit de `main` est verte avant le gel.

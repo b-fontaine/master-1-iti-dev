@@ -10,7 +10,7 @@
 - ChatGPT (30 novembre 2022) n'est pas une rupture technique soudaine : c'est la rencontre d'un modèle puissant, d'un **réglage par retour humain** (RLHF) et d'une interface grand public.
 - Entre 2022 et 2026, trois ajouts transforment l'outil : le **raisonnement** (le modèle « réfléchit » avant de répondre), l'**usage d'outils** (il peut agir) et la **boucle d'agent** (il enchaîne les actions et vérifie leur résultat).
 - Un modèle de langage a des limites structurelles : **hallucinations**, **non-déterminisme**, **biais**, **dépendance à ce qu'il a sous les yeux** (le contexte) et **coût**. Aucune n'est un bug passager : on les gère par la méthode.
-- Un **agent** = un modèle + des outils + un environnement + des garde-fous, dans une boucle. C'est ce que vous utiliserez dès la séance 2 avec Claude Code.
+- Un **agent** = un modèle + des outils + un environnement + des garde-fous, dans une boucle. C'est ce que vous utiliserez dès la séance 2 avec Claude Code ou Antigravity.
 
 ## Comment lire ce chapitre
 
@@ -444,7 +444,7 @@ Ce que montre l'exemple :
 
 ### 12.3 Les garde-fous dans un vrai outil
 
-Dans Claude Code, les garde-fous prennent la forme de modes de permission que l'on parcourt avec les touches Maj+Tab : *Auto* (un classificateur bloque les actions risquées), *Manual* (l'agent demande avant de modifier un fichier ou d'exécuter une commande), *Accept edits* et *Plan* (l'agent explore et propose un plan sans modifier le code). Les modifications de fichiers sont sauvegardées avant l'intervention (*checkpoints*) et peuvent être annulées, mais ces points de restauration ne couvrent pas les actions sur des systèmes distants (bases de données, API, déploiements) [36]. Le mode de démarrage par défaut dépend de la version et de l'offre : vérifiez-le sur la documentation officielle avant la séance 2.
+Dans Claude Code, les garde-fous prennent la forme de modes de permission que l'on parcourt avec les touches Maj+Tab : *Auto* (un classificateur bloque les actions risquées), *Manual* (l'agent demande avant de modifier un fichier ou d'exécuter une commande), *Accept edits* et *Plan* (l'agent explore et propose un plan sans modifier le code). Dans Antigravity, le même rôle revient aux préréglages de permissions (« Request Review », « Default », « Auto », « Turbo ») : voir le chapitre 6, section 7.3. Les modifications de fichiers sont sauvegardées avant l'intervention (*checkpoints*) et peuvent être annulées, mais ces points de restauration ne couvrent pas les actions sur des systèmes distants (bases de données, API, déploiements) [36]. Le mode de démarrage par défaut dépend de la version et de l'offre : vérifiez-le sur la documentation officielle avant la séance 2.
 
 ### 12.4 Ce qu'un agent n'est pas
 
@@ -506,7 +506,7 @@ Les dossiers de sources du cours rappellent un point de méthode : une grande pa
 
 - Lisez l'article de Turing de 1950 (en anglais, accessible) [1] et la proposition de Dartmouth [2] : ils sont courts et étonnamment actuels.
 - Lisez « Building effective agents » d'Anthropic [33] pour la distinction workflow / agent et les conseils de prudence.
-- Parcourez la page « How Claude Code works » [36] avant la séance 2 : c'est la boucle d'agent, vue de l'intérieur.
+- Parcourez la page « How Claude Code works » [36] avant la séance 2 : c'est la boucle d'agent, vue de l'intérieur. Avec Antigravity, partez de sa documentation officielle, `antigravity.google/docs` (voir le chapitre 6, section 2).
 - Modifiez le mini-modèle de la section 9.2 : ajoutez des phrases au corpus, changez la température, et observez comment les probabilités bougent. C'est la meilleure façon de sentir pourquoi la même question peut donner des réponses différentes.
 - Pour l'esprit critique, relisez la section 13 avant de lire un article de presse sur l'IA : qui mesure, avec quel intérêt, sur quel contexte ?
 

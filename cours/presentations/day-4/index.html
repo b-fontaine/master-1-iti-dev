@@ -149,8 +149,8 @@
 <section class="slide" data-id="verrous">
   <div class="label">Protéger le juge · trois verrous et un geste</div>
   <div class="cols c3 cards-sm" style="flex:0 0 auto;gap:3rem">
-    <div class="card step"><span class="chip i" style="align-self:flex-start">.claude/settings.json</span><h3 class="mt">Règle <code>deny</code> : déjà là</h3><p class="mt"><code>Edit(/test/acceptance/**)</code>. Essayée : l'agent est refusé, création de fichier comprise.</p><p class="cap">on vérifie, on ne recopie pas</p></div>
-    <div class="card step"><span class="chip i" style="align-self:flex-start">CLAUDE.md</span><h3 class="mt">Une consigne</h3><p class="mt">«&nbsp;Un test qui échoue n'est jamais corrigé en modifiant le test.&nbsp;»</p><p class="cap">une demande au modèle, pas une contrainte</p></div>
+    <div class="card step"><span class="chip i" style="align-self:flex-start">garde-fous versionnés</span><h3 class="mt">Le refus posé à l'agent : déjà là</h3><p class="mt">Claude Code : règle <code>deny</code>, essayée, l'agent est refusé. Antigravity : hook <code>PreToolUse</code>, à essayer.</p><p class="cap">on vérifie, on ne recopie pas</p></div>
+    <div class="card step"><span class="chip i" style="align-self:flex-start">AGENTS.md</span><h3 class="mt">Une consigne</h3><p class="mt">«&nbsp;Un test qui échoue n'est jamais corrigé en modifiant le test.&nbsp;»</p><p class="cap">une demande au modèle, pas une contrainte</p></div>
     <div class="card step"><span class="chip i" style="align-self:flex-start">.github/CODEOWNERS</span><h3 class="mt">Deux propriétaires</h3><p class="mt"><code>/test/acceptance/</code> : le gardien produit et le second membre qui a relu les valeurs.</p><p class="cap">modèle : docs/seance-4/CODEOWNERS.modele</p></div>
   </div>
   <div class="card warn mt2 step"><h3 style="font-size:4.2rem">Les étapes de <code>test/steps/</code> ne sont protégées que par la relecture</h3><p class="mt" style="font-size:3rem">Le geste : fausser une valeur attendue (<code>'92,8 %'</code> devient <code>'92,9 %'</code>), le cas doit <span class="neg">rougir</span>. Puis <code>git restore test/</code>.</p></div>
@@ -164,7 +164,7 @@
       <div class="it"><b>2</b><div><h3>Un second membre relit ligne à ligne</h3><p>chaque valeur au caractère près : '92,8 %', pas '92.8%'</p></div></div>
       <div class="it"><b>3</b><div><h3><code>build_runner</code>, puis <code>flutter test test/acceptance</code></h3><p>un squelette abîmé se répare avant de commiter</p></div></div>
       <div class="it"><b>4</b><div><h3>Commit rouge, branche dédiée, PR en brouillon</h3><p>elle le reste jusqu'à ce que tous les cas soient verts</p></div></div>
-      <div class="it"><b>5</b><div><h3>PR des verrous, fusionnée</h3><p>deny vérifiée · consigne CLAUDE.md · CODEOWNERS</p></div></div>
+      <div class="it"><b>5</b><div><h3>PR des verrous, fusionnée</h3><p>refus de l'agent vérifié · consigne AGENTS.md · CODEOWNERS</p></div></div>
     </div>
     <div class="side">
       <div class="done"><b>Fini quand</b><p>Les cas sont <strong>rouges</strong>, dans une PR en brouillon, et les trois verrous sont <strong>fusionnés</strong>.</p></div>
@@ -433,7 +433,7 @@ INF 3 commits scanned.
   <div class="row" style="gap:4rem;align-items:flex-start">
     <div class="check grow">
       <div class="it step"><b>1</b><h3>Test d'acceptation du clou (<code>.feature</code>) en rouge dans une PR brouillon</h3></div>
-      <div class="it step"><b>2</b><h3>Règle <code>deny</code>, consigne <code>CLAUDE.md</code> et <code>CODEOWNERS</code> fusionnés</h3></div>
+      <div class="it step"><b>2</b><h3>Refus posé à l'agent, consigne <code>AGENTS.md</code> et <code>CODEOWNERS</code> fusionnés</h3></div>
       <div class="it step"><b>3</b><h3>CI complète obligatoire sur <code>main</code> protégée ; build web publié sur GitHub Pages par l'équipe</h3></div>
       <div class="it step"><b>4</b><h3>Rôles en place</h3></div>
       <div class="it step"><b>5</b><h3>Brouillon de fiche présenté au RSSI : rubriques 1 à 5, rubrique 9 provisoire ; la rubrique 8 (art. 22) est discutée devant le RSSI</h3></div>

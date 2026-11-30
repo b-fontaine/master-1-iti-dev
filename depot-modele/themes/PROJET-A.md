@@ -54,7 +54,7 @@ Critères d'acceptation :
 |---|---|---|
 | Gardien produit et conformité | ce fichier, `docs/monde.md`, les cas d'acceptation, la fiche de conformité | à compléter |
 | Gardien des données | modèle, migrations, seed, import CSV | à compléter |
-| Gardien du harnais et de la CI | `CLAUDE.md`, hooks, permissions, GitHub Actions, test d'architecture sur l'aléa | à compléter |
+| Gardien du harnais et de la CI | `AGENTS.md`, garde-fous de l'agent (permissions et hooks : `.claude/settings.json`, `.agents/hooks.json`), GitHub Actions, test d'architecture sur l'aléa | à compléter |
 | Gardien conformité (équipe de 4 ou 5) | fiche, pseudonymisation, originalité du monde, contact avec le RSSI | à compléter |
 | Gardien de la démonstration (équipe de 5) | README testé à froid, lexique et jeu de données de soutenance, scénario de démonstration | à compléter |
 

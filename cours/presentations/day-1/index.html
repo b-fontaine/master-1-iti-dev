@@ -810,7 +810,7 @@ heros.attaque = Brutale();      <span class="d">// on change de stratégie</span
   <h2 style="font-size:9rem;max-width:none">Un nom de pattern,<br>c'est un <span class="grad">vocabulaire partagé</span>.</h2>
   <div class="cols c3 mt2" style="flex:0 0 auto;gap:3rem">
     <div class="card step"><h3>Nommer</h3><p class="cap mt">« utilise le pattern Repository pour cet accès aux données »</p></div>
-    <div class="card step"><h3>Écrire</h3><p class="cap mt">couches et interdits dans AGENTS.md ou CLAUDE.md</p></div>
+    <div class="card step"><h3>Écrire</h3><p class="cap mt">couches et interdits dans AGENTS.md</p></div>
     <div class="card step"><h3>Questionner</h3><p class="cap mt">« quel problème ce pattern résout-il ici ? »</p></div>
   </div>
   <div class="chips mt2 step"><span class="chip r">pas de pattern sans problème à résoudre</span></div>
@@ -878,7 +878,7 @@ heros.attaque = Brutale();      <span class="d">// on change de stratégie</span
       <text x="500" y="278" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="52" fill="#fff">Agent</text>
       <text x="500" y="326" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="20" fill="#DDE3FF">modèle + harnais</text>
       <g font-family="JetBrains Mono" font-weight="700" text-anchor="middle">
-        <rect x="0" y="210" width="290" height="160" rx="28" fill="#fff" stroke="#4338F5" stroke-width="4"/><text x="145" y="280" font-size="34" fill="#4338F5">GUIDES</text><text x="145" y="326" font-size="20" fill="#7780A3">CLAUDE.md · specs</text>
+        <rect x="0" y="210" width="290" height="160" rx="28" fill="#fff" stroke="#4338F5" stroke-width="4"/><text x="145" y="280" font-size="34" fill="#4338F5">GUIDES</text><text x="145" y="326" font-size="20" fill="#7780A3">AGENTS.md · specs</text>
         <rect x="710" y="210" width="290" height="160" rx="28" fill="#fff" stroke="#00A8C6" stroke-width="4"/><text x="855" y="280" font-size="34" fill="#007C93">CAPTEURS</text><text x="855" y="326" font-size="20" fill="#7780A3">tests · linters · CI</text>
         <rect x="330" y="470" width="340" height="110" rx="28" fill="#fff" stroke="#EE3D5F" stroke-width="4"/><text x="500" y="518" font-size="34" fill="#C21F42">CADRE</text><text x="500" y="556" font-size="20" fill="#7780A3">permissions · bac à sable</text>
       </g>
@@ -895,14 +895,14 @@ heros.attaque = Brutale();      <span class="d">// on change de stratégie</span
   <h2 style="font-size:9rem">La fenêtre est<br><span class="grad">limitée</span>.</h2>
   <div class="mt2 step"><div class="gauge"><i></i></div>
     <div class="gtick"><span style="color:var(--lime)">tout va bien</span><span style="color:var(--amber)">ça se dilue</span><span style="color:var(--coral)">l'agent perd le fil</span></div></div>
-  <div class="chips mt2 step"><span class="chip i">context rot</span><span class="chip">sessions courtes</span><span class="chip">CLAUDE.md court</span></div>
+  <div class="chips mt2 step"><span class="chip i">context rot</span><span class="chip">sessions courtes</span><span class="chip">AGENTS.md court</span></div>
 </section>
 
 <section class="slide" data-id="claudemd">
   <div class="label">Le fichier d'instructions</div>
   <div class="row grow" style="gap:8rem">
-    <div style="flex:0 0 50rem"><h2 style="font-size:10rem"><span class="grad">CLAUDE</span>.md</h2><p class="mt2 step">Court. Précis. Lu à chaque session.</p></div>
-    <div class="grow"><div class="term code  step" ><div class="bar"><i></i><i></i><i></i><span>CLAUDE.md</span></div><pre><span class="y"># Mon projet</span>
+    <div style="flex:0 0 50rem"><h2 style="font-size:10rem"><span class="grad">AGENTS</span>.md</h2><p class="mt2 step">Court. Précis. Lu à chaque session.</p><p class="cap mt step">importé par CLAUDE.md (@AGENTS.md) · lu par Antigravity</p></div>
+    <div class="grow"><div class="term code  step" ><div class="bar"><i></i><i></i><i></i><span>AGENTS.md</span></div><pre><span class="y"># Mon projet</span>
 <span class="d">-</span> Tests : <span class="c">flutter test</span>
 <span class="d">-</span> Flutter 3.x, code dans <span class="c">lib/</span>
 <span class="d">-</span> Clean Architecture (domain, data, presentation)
@@ -916,7 +916,7 @@ heros.attaque = Brutale();      <span class="d">// on change de stratégie</span
   <div class="row grow" style="gap:7rem">
     <div class="grow step">
       <div class="stack">
-        <div class="blk a">instructions · outils · CLAUDE.md<span>stable · relu à tarif réduit</span></div>
+        <div class="blk a">instructions · outils · AGENTS.md<span>stable · relu à tarif réduit</span></div>
         <div class="blk b">échanges précédents<span>stable tant qu'on n'y touche pas</span></div>
         <div class="blk c">votre nouvelle question<span>nouveau</span></div>
       </div>
@@ -1049,7 +1049,7 @@ heros.attaque = Brutale();      <span class="d">// on change de stratégie</span
   <div class="label">La prochaine séance · mercredi 2 décembre</div>
   <div class="cols c3" style="flex:0 0 auto;gap:4rem">
     <div class="card step"><span class="num grad" style="font-size:8rem">1</span><h3 class="mt">Git au clavier</h3><p class="cap mt">commit · branche · PR · conflit</p></div>
-    <div class="card step"><span class="num grad" style="font-size:8rem">2</span><h3 class="mt">Configurer Claude Code</h3><p class="cap mt">CLAUDE.md · permissions · hooks · skills</p></div>
+    <div class="card step"><span class="num grad" style="font-size:8rem">2</span><h3 class="mt">Configurer son agent</h3><p class="cap mt">AGENTS.md · permissions · hooks · skills</p></div>
     <div class="card hl step"><span class="num grad" style="font-size:8rem">3</span><h3 class="mt">Lancer le projet</h3><p class="cap mt">dépôt d'équipe · PROJET.md · première PR</p></div>
   </div>
 </section>

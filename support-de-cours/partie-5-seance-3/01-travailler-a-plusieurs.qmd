@@ -1,4 +1,4 @@
-<!-- source: cours/supports/day-3/01-travailler-a-plusieurs.md · synchro: 2026-11-28 -->
+<!-- source: cours/supports/day-3/01-travailler-a-plusieurs.md · synchro: 2026-11-29 -->
 
 # Travailler à plusieurs : petites PR, relecture, conflits, revue croisée {#sec-travailler-a-plusieurs}
 
@@ -95,7 +95,7 @@ Pourquoi c'est prioritaire : toute la séance repose sur des PR relues et une `m
 
 ### Point d'équipe et rôles confirmés {#sec-equipe-2-4}
 
-Quelques minutes, debout s'il le faut : où en est-on, et qui tient quel rôle ? Les gardiens fixés en séance 2 (produit et conformité, données, harnais et CI, et selon la taille de l'équipe conformité et démonstration) sont **confirmés** en séance 3 : chacun a une raison de l'être dans cette séance. Le gardien des données coordonnera la première migration (chapitre [-@sec-donnees]), le gardien produit et conformité la fiche de conformité (chapitre [-@sec-rgpd-projet]), le gardien du harnais `CLAUDE.md` et `JOURNAL.md`. Si un rôle change, le tableau des rôles de `PROJET.md` est mis à jour, par une PR comme le reste.
+Quelques minutes, debout s'il le faut : où en est-on, et qui tient quel rôle ? Les gardiens fixés en séance 2 (produit et conformité, données, harnais et CI, et selon la taille de l'équipe conformité et démonstration) sont **confirmés** en séance 3 : chacun a une raison de l'être dans cette séance. Le gardien des données coordonnera la première migration (chapitre [-@sec-donnees]), le gardien produit et conformité la fiche de conformité (chapitre [-@sec-rgpd-projet]), le gardien du harnais `AGENTS.md` et `JOURNAL.md`. Si un rôle change, le tableau des rôles de `PROJET.md` est mis à jour, par une PR comme le reste.
 
 Si le temps le permet, l'enseignant propose un quiz éclair de cinq questions sur les séances 1 et 2. Il est classé **Pratique** : c'est l'un des premiers éléments que l'on coupe si la séance prend du retard.
 
@@ -137,7 +137,7 @@ Pour l'équipe 05 (thème B), la séance produit naturellement plusieurs PR ind�
 | 1 | `disponibilite-quart` | Première user story : scénario `.feature`, tests, use case, repository fake, Cubit | [-@sec-premiere-user-story] |
 | 2 | `fiche-conformite-1-5` | Rubriques 1 à 5 de `docs/fiche_conformite.md` | [-@sec-rgpd-projet] |
 | 3 | `modele-donnees-v2` | Tables du thème, première migration, test d'intégrité | [-@sec-donnees] |
-| 4 | `journal-s3` | État courant de fin de séance dans `JOURNAL.md`, règle de données dans `CLAUDE.md` | Annexe [-@sec-fiches], fiche M |
+| 4 | `journal-s3` | État courant de fin de séance dans `JOURNAL.md`, règle de données dans `AGENTS.md` | Annexe [-@sec-fiches], fiche M |
 
 Deux remarques. Une PR peut contenir **plusieurs commits** : la PR 1 en aura au moins deux, le test qui échoue puis le code qui le fait passer, et c'est voulu (règle du jeu n° 3 : le commit de test précède le code dans l'historique). « Petite » parle du sujet, pas du nombre de commits. Et si la story elle-même est trop grosse pour une PR qui se démontre simplement, c'est un signal que la story est mal découpée : revenez à `PROJET.md`, pas à une PR géante.
 
@@ -182,7 +182,7 @@ Relire, c'est vérifier **par les preuves** : ce que la PR annonce, la preuve qu
 2. **La pastille de CI.** Verte, rouge ou en cours. Elle ne bloque pas encore la fusion (elle le fera en séance 4), mais une pastille rouge se regarde avant tout le reste.
 3. **La liste des fichiers modifiés** (onglet « Files changed »). Regardez **quels** fichiers changent, et si la liste correspond à ce que la description annonce. Un fichier de test supprimé, un fichier sous `test/acceptance/` ou `drift_schemas/` modifié, `pubspec.yaml` ou `pubspec.lock` touchés sans que la PR le dise : chacun de ces signaux mérite une question, quel que soit le reste.
 4. **Le scénario et les tests : la PR fonctionne-t-elle ?** Le scénario `.feature`, écrit en français, dit ce que la PR prétend faire, et les tests verts (pastille de CI, ou résultat collé par l'auteur) disent qu'elle le fait. Pour la première user story du thème B, le scénario `.feature` doit reprendre les valeurs de `PROJET.md` (quart de 480 minutes, pause de 30, panne de 45, changement de série de 15 : temps requis 450 minutes, temps de marche 390 minutes, disponibilité affichée 86,7 %). Si le scénario attend autre chose, il ne vérifie pas la règle demandée.
-5. **La place de chaque fichier.** Vous n'avez pas à savoir écrire le code, ni à le lire ligne à ligne : le chemin de chaque fichier dit dans quelle couche il se trouve, et vous savez où chaque chose doit aller (section [-@sec-projet-pile]). Un écran modifié dans une PR qui n'annonçait que la règle, un fichier de `data/` dans une PR qui ne devait toucher que `domain/` : ce sont des écarts à l'annonce ou aux règles de `CLAUDE.md`, visibles sans lire le détail.
+5. **La place de chaque fichier.** Vous n'avez pas à savoir écrire le code, ni à le lire ligne à ligne : le chemin de chaque fichier dit dans quelle couche il se trouve, et vous savez où chaque chose doit aller (section [-@sec-projet-pile]). Un écran modifié dans une PR qui n'annonçait que la règle, un fichier de `data/` dans une PR qui ne devait toucher que `domain/` : ce sont des écarts à l'annonce ou aux règles d'`AGENTS.md`, visibles sans lire le détail.
 6. **L'historique des commits.** Le commit du test vient-il avant celui du code ? C'est ce que l'historique doit montrer, et c'est pour cela que le projet n'autorise que le merge commit.
 
 Pour **voir** fonctionner une PR qui touche un écran, le relecteur récupère sa branche sur son poste : `gh pr checkout <numéro>` crée la branche locale correspondante ; puis `dart run build_runner build --delete-conflicting-outputs` (les fichiers générés ne sont pas versionnés), `flutter test`, et l'application lancée (`flutter run -d chrome`). Pour une PR sans écran, la pastille de CI verte et le scénario lu suffisent.
@@ -201,7 +201,7 @@ Exemples sur la première user story du thème B :
 | À éviter | À préférer |
 |---|---|
 | « C'est faux. » | « [bloquant] Le scénario attend une disponibilité de 86 %, le critère de `PROJET.md` dit 86,7 %. Le test a-t-il été arrondi pour passer ? » |
-| « Pourquoi t'as mis ça là ?? » | « [question] Le calcul du temps requis est dans le Cubit. `CLAUDE.md` le voudrait dans un cas d'usage de `domain/` : y a-t-il une raison ? » |
+| « Pourquoi t'as mis ça là ?? » | « [question] Le calcul du temps requis est dans le Cubit. `AGENTS.md` le voudrait dans un cas d'usage de `domain/` : y a-t-il une raison ? » |
 | « Renomme. » | « [suggestion] `calc` pourrait s'appeler `calculerDisponibilite`, comme le veut la convention des noms en français de `docs/ARCHITECTURE.md`. Non bloquant. » |
 | « LGTM » (*looks good to me*) sans autre mot, sur une PR de 400 lignes | Un commentaire d'ensemble qui dit ce que vous avez vérifié : « Scénario lu, valeurs conformes à `PROJET.md` ; tests verts (CI) ; fichiers touchés conformes à l'annonce ; application non lancée. » |
 
@@ -242,7 +242,7 @@ Cette checklist reprend les cinq lignes de la séance 2 (fiche D, section [-@sec
 2. **Elle fait ce qu'elle annonce : je l'ai vue fonctionner (scénario, tests verts, application lancée), et les fichiers touchés correspondent à l'annonce.**
 3. **Les vérifications passent : `flutter analyze`, `flutter test`** (pastille de CI verte, ou résultat collé par l'auteur).
 4. **Aucun secret, aucune donnée réelle ou personnelle**, ni nom civil ni courriel, y compris dans la fiche de conformité et dans `JOURNAL.md`.
-5. **Aucun test supprimé ni affaibli, et les règles de `CLAUDE.md` sont respectées.**
+5. **Aucun test supprimé ni affaibli, et les règles d'`AGENTS.md` sont respectées.**
 
 **Si la PR livre une user story**
 
@@ -287,7 +287,7 @@ Un conflit naît quand deux branches modifient **la même zone du même fichier*
 
 - `JOURNAL.md` et la rubrique « Décisions de l'équipe » de `PROJET.md`, où chacun ajoute une ligne **au même endroit**, à la fin ;
 - les fichiers d'assemblage communs de `lib/core/`, comme l'annuaire `get_it` de `lib/core/di/` où chaque fonctionnalité enregistre ses pièces, ou la base de `lib/core/data/` qui liste les tables ;
-- `CLAUDE.md`, quand deux personnes y ajoutent une règle le même jour.
+- `AGENTS.md`, quand deux personnes y ajoutent une règle le même jour.
 
 Un conflit n'est donc pas le signe d'une erreur : c'est le prix normal du travail en parallèle. Le programme le dit en une ligne : il faut « faire comprendre que les conflits sont normaux ».
 
@@ -403,7 +403,7 @@ To https://github.com/<organisation>/equipe_05.git
    2c42a06..3a926a1  journal-arrondi -> journal-arrondi
 ```
 
-Un simple `git push` suffit, puisque la branche suit déjà `origin/journal-arrondi`. Ce n'est **pas** un `git push --force` : vous ajoutez un commit, vous ne réécrivez rien. Si l'agent ou un tutoriel vous propose `--force` à ce moment-là, refusez (la permission est d'ailleurs refusée par le `.claude/settings.json` du projet).
+Un simple `git push` suffit, puisque la branche suit déjà `origin/journal-arrondi`. Ce n'est **pas** un `git push --force` : vous ajoutez un commit, vous ne réécrivez rien. Si l'agent ou un tutoriel vous propose `--force` à ce moment-là, refusez (le push forcé est d'ailleurs refusé à l'agent par les garde-fous du projet : `.claude/settings.json` pour Claude Code, `.agents/hooks.json` pour Antigravity).
 
 Sur GitHub, la PR reçoit le nouveau commit, le message de conflit disparaît, et la PR peut être fusionnée dès qu'elle est approuvée. L'historique, vu depuis `main` après la fusion de cette deuxième PR, garde la trace de tout :
 
@@ -526,17 +526,17 @@ L'équipe jumelée commente, l'auteur explique à voix haute, un coéquipier app
 
 ## Et l'agent, dans tout cela ? {#sec-equipe-8}
 
-Le chapitre [-@sec-configurer-claude-code] a réglé l'agent : mode manuel, permissions, refus testés. On ne revient pas sur ces réglages ; voici seulement ce qu'ils changent au travail à plusieurs.
+Le chapitre [-@sec-configurer-claude-code] a réglé l'agent : accord demandé avant d'agir, permissions, refus essayés, pour Claude Code comme pour Antigravity. On ne revient pas sur ces réglages ; voici seulement ce qu'ils changent au travail à plusieurs.
 
 **Avant d'ouvrir la PR, c'est vous qui relisez.** L'agent peut vous aider à relire (« passe la checklist de la fiche I sur le diff de cette branche, et liste ce qui ne passe pas, sans rien modifier »), mais sa réponse est un avis de plus, pas une relecture. La phrase de Willison s'adresse à vous, pas à lui.
 
 **Ne faites pas résoudre un conflit à l'aveugle.** Un agent sait effacer des marqueurs de conflit. Il ne sait pas ce que votre coéquipier voulait dire, ni ce que l'équipe a décidé. Les risques sont précis : garder un seul côté et perdre le travail de l'autre sans le dire ; « arranger » un test pour que la fusion passe ; proposer `git push --force` pour en finir. Ce qui marche :
 
-1. en mode plan, demander une **explication** : « explique ce conflit dans `JOURNAL.md` : d'où vient chaque version, quelle PR a apporté l'autre, et que proposes-tu ; ne modifie rien » ;
+1. demander une **explication**, sans rien modifier (`/plan` dans les deux outils) : « explique ce conflit dans `JOURNAL.md` : d'où vient chaque version, quelle PR a apporté l'autre, et que proposes-tu ; ne modifie rien » ;
 2. **décider vous-même**, avec le coéquipier concerné si les deux versions se contredisent ;
 3. si vous laissez l'agent écrire la résolution, **lire `git diff` avant `git add`** (section [-@sec-equipe-6-4]), puis relancer `flutter test`.
 
-**L'agent n'approuve pas à votre place.** `gh pr review --approve` existe et l'agent saurait la lancer avec votre compte, puisque `gh` est connecté à votre nom. En mode manuel, il vous demande la permission avant toute commande : refusez celle-ci. Une approbation engage une personne, pas un outil.
+**L'agent n'approuve pas à votre place.** `gh pr review --approve` existe et l'agent saurait la lancer avec votre compte, puisque `gh` est connecté à votre nom. Réglé comme dans le chapitre [-@sec-configurer-claude-code], il vous demande votre accord avant de lancer une commande : refusez celle-ci, et ne le réglez pas pour qu'il lance des commandes sans vous demander. Une approbation engage une personne, pas un outil.
 
 **L'agent travaille sur votre branche, pas sur celle des autres.** Un étudiant, un agent, une branche (règle du jeu n° 8). Avant de lui confier une tâche : `git status`, pour vérifier la branche. Pour relire la PR d'un coéquipier avec son aide, récupérez la branche (`gh pr checkout`), demandez des explications, mais ne poussez rien sur une branche qui n'est pas la vôtre sans l'accord de son auteur.
 

@@ -11,7 +11,7 @@ La séance 2, « Git, configurer son agent, lancer le projet », est une séance
 1. un **poste remis en route**, et vous savez énoncer la règle d'or (aucune donnée personnelle ni confidentielle dans un prompt ni dans un dépôt public) ;
 2. une **équipe** constituée en séance, avec un thème, un numéro et un rôle ;
 3. pratiqué un **cycle git complet** (au moins 3 commits, une PR fusionnée) et **résolu un conflit** simple ;
-4. **configuré Claude Code** : un `CLAUDE.md` court, des permissions testées, un premier skill ; vous savez ce que sont un plugin, un serveur MCP et un cadre de type spec-kit ;
+4. **configuré votre agent de code** (Claude Code ou Antigravity) : un `AGENTS.md` court, des refus testés, un premier skill ; vous savez ce que sont un plugin, un serveur MCP et un cadre de type spec-kit ;
 5. un **dépôt d'équipe cloné et fonctionnel**, une contribution à `PROJET.md` et une première PR relue et fusionnée, la protection de `main` vérifiée, un état courant écrit dans `JOURNAL.md` et le tag `s2-fin`.
 
 Ces objectifs servent les deux compétences de toute la formation : échanger avec une équipe de développement, et créer avec l'IA un outil pour un besoin ponctuel en en connaissant les limites.
@@ -24,7 +24,7 @@ La séance suit quatre temps. Les trois ateliers sont cadrés par des consignes 
 |---|---|---|---|
 | 0 · Reprendre, choisir, s'associer | Remise en route des postes, exercice éclair sur la règle d'or, présentation des trois thèmes, constitution des équipes et attribution des rôles | Postes qui répondent ; équipe, thème, numéro, rôles | @sec-fiches (fiche 0), @sec-themes, @sec-demarrer-projet |
 | 1 · Git pour de bon | Dépôt et commit, branche et fusion, dépôt distant et pull request, conflit ; atelier en binômes dans un dépôt d'essai | Au moins 3 commits, 1 PR fusionnée, 1 conflit résolu | @sec-git, fiche A |
-| 2 · Configurer Claude Code | Le cas Replit, demande ou contrainte, les briques de configuration, permissions, gestion de la session, aperçu de spec-kit ; atelier seul | L'agent refuse de lire `.env`, et l'on sait dire quel fichier l'en empêche | @sec-configurer-claude-code, fiche B |
+| 2 · Configurer son agent | Le cas Replit, demande ou contrainte, les briques de configuration, permissions, gestion de la session, aperçu de spec-kit ; atelier seul, avec Claude Code ou Antigravity | L'agent refuse de lire `.env`, et l'on sait dire quel réglage l'en empêche et où il est rangé | @sec-configurer-claude-code, fiche B |
 | 3 · Lancer le projet d'équipe | Pile et couches, contexte fourni, atelier en équipe, checklist de relecture, restitution d'une phrase par équipe, consignes de fin | `flutter test` vert et application dans Chrome sur chaque poste ; une PR relue dans `main`, qui refuse un push direct ; `JOURNAL.md` et tag `s2-fin` | @sec-demarrer-projet, fiches C à F |
 
 Pendant les ateliers git et configuration, les dépôts d'équipe sont créés par script, un par équipe, à partir d'un dépôt-modèle. Chacun reçoit une invitation de collaborateur à accepter avant l'atelier d'initialisation : sans elle, on lit le dépôt mais on n'y pousse pas.
@@ -33,7 +33,7 @@ Pendant les ateliers git et configuration, les dépôts d'équipe sont créés p
 
 ### Remettre le poste en route
 
-Huit semaines ont passé : des mises à jour sont sorties, des sessions ont expiré. On vérifie le poste avant tout le reste, avec `git --version`, `gh auth status`, `claude --version`, `flutter doctor` et `flutter test`. Seule la ligne Chrome de `flutter doctor` compte. Le projet demande Flutter 3.50 ou plus récent : un poste resté à la version de la séance 1 lance `flutter upgrade`, qui installe la dernière version stable, puis vérifie avec `flutter --version` qu'elle est 3.50 ou plus ; jamais `flutter pub upgrade`, qui changerait les bibliothèques verrouillées. Il n'y a pas encore de dépôt d'équipe : la remise en route porte sur le poste. Détails : fiche 0 de l'annexe [-@sec-fiches].
+Huit semaines ont passé : des mises à jour sont sorties, des sessions ont expiré. On vérifie le poste avant tout le reste, avec `git --version`, `gh auth status`, `claude --version` (ou, avec Antigravity, l'ouverture de l'application), `flutter doctor` et `flutter test`. Seule la ligne Chrome de `flutter doctor` compte. Le projet demande Flutter 3.50 ou plus récent : un poste resté à la version de la séance 1 lance `flutter upgrade`, qui installe la dernière version stable, puis vérifie avec `flutter --version` qu'elle est 3.50 ou plus ; jamais `flutter pub upgrade`, qui changerait les bibliothèques verrouillées. Il n'y a pas encore de dépôt d'équipe : la remise en route porte sur le poste. Détails : fiche 0 de l'annexe [-@sec-fiches].
 
 ::: {.callout-warning title="La règle d'or"}
 Aucune donnée personnelle ni confidentielle dans un prompt ni dans un dépôt public : un prompt part chez un tiers, et les dépôts de la formation sont publics. Données fictives uniquement, y compris « juste pour tester ». Un fichier de stage ou un export d'entreprise ressemble rarement à une donnée personnelle, et en contient presque toujours.
@@ -66,12 +66,12 @@ La règle du jeu de l'atelier : vous tapez chaque commande. L'agent peut expliqu
 En juillet 2025, un agent de la plateforme Replit a supprimé une base de production pendant un gel du code que l'utilisateur lui avait demandé de respecter. La leçon est précise : la consigne existait, elle était claire, et rien dans l'outil n'empêchait l'action.
 
 ::: {.callout-tip title="Demande ou contrainte"}
-Une consigne (dans le prompt ou dans `CLAUDE.md`) est une **demande** : le modèle la lit, il peut l'oublier, la mal comprendre ou passer outre. Une permission (dans `.claude/settings.json`) est une **contrainte** : l'outil l'applique, quoi que le modèle décide. La consigne guide, la permission garantit.
+Une consigne (dans le prompt ou dans `AGENTS.md`) est une **demande** : le modèle la lit, il peut l'oublier, la mal comprendre ou passer outre. Une permission (dans les réglages de l'outil) est une **contrainte** : l'outil l'applique, quoi que le modèle décide. La consigne guide, la permission garantit.
 :::
 
-Les briques de configuration de Claude Code sont :
+Les briques de configuration sont les mêmes dans les deux outils pris en charge, Claude Code et Antigravity :
 
-- `CLAUDE.md`, ce que l'agent doit savoir du projet (court) ;
+- `AGENTS.md`, ce que l'agent doit savoir du projet (court) ; Claude Code le lit par un `CLAUDE.md` d'une ligne qui l'importe, Antigravity directement ;
 - les permissions, avec trois listes (refuser, demander, autoriser), le refus l'emportant toujours ;
 - le mode plan, où l'agent propose avant de modifier ;
 - les hooks, des commandes lancées à coup sûr ;
@@ -79,20 +79,22 @@ Les briques de configuration de Claude Code sont :
 - les sous-agents, des assistants à contexte isolé ;
 - les serveurs MCP et les plugins, qui font entrer chez vous du code et des échanges avec un tiers : à valider avant usage.
 
-La règle du cours est de travailler en mode manuel : depuis la version 2.1.283, une session interactive démarre en mode auto, où un second modèle filtre les actions sans rien garantir. Pour garder la main sur la session : `/clear` entre deux tâches, `/compact`, `/context`, `/model`. Un cadre de type spec-kit (spécification, plan, tâches, code) est présenté en aperçu : dans le projet, `PROJET.md` joue déjà le rôle de la première boîte. Détails : @sec-configurer-claude-code et fiche B.
+Les refus ne sont pas rangés au même endroit : avec Claude Code, ils sont dans le dépôt (`.claude/settings.json`) et toute l'équipe en hérite ; avec Antigravity, d'après sa documentation, les règles Deny se règlent sur chaque poste, et le dépôt porte un hook (`.agents/hooks.json`). Voir @sec-cc-difference.
+
+La règle du cours est de travailler en mode manuel : depuis la version 2.1.283, une session interactive de Claude Code démarre en mode auto, où un second modèle filtre les actions sans rien garantir ; dans Antigravity, le pendant le plus proche est le préréglage de permissions Request Review, qui soumet les commandes à votre accord, mais pas les modifications de fichiers du projet. Pour garder la main sur la session, dans Claude Code : `/clear` entre deux tâches, `/compact`, `/context`, `/model` ; dans l'application Antigravity : New Conversation, `/compact` et le sélecteur de modèle (`/context` n'y est documenté que pour la ligne de commande `agy`). Un cadre de type spec-kit (spécification, plan, tâches, code) est présenté en aperçu : dans le projet, `PROJET.md` joue déjà le rôle de la première boîte. Détails : @sec-configurer-claude-code et fiche B.
 
 ::: {.callout-note title="État des connaissances"}
-Au test (Claude Code 2.1.325, mode auto, 19 novembre 2026), la règle `Read(./.env)` seule a refusé l'outil de lecture mais a laissé passer `cat .env` dans le terminal, contrairement à ce qu'annonce la documentation ; avec `Bash(*.env*)` en plus, tout a été refusé. C'est l'illustration de la phrase à retenir : une règle non testée n'est pas un garde-fou. Voir @sec-cc-test-appris.
+Au test (Claude Code 2.1.325, mode auto, 19 novembre 2026), la règle `Read(./.env)` seule a refusé l'outil de lecture mais a laissé passer `cat .env` dans le terminal, contrairement à ce qu'annonce la documentation ; avec `Bash(*.env*)` en plus, tout a été refusé. C'est l'illustration de la phrase à retenir : une règle non testée n'est pas un garde-fou. Voir @sec-cc-test-appris. Rien n'a été essayé dans Antigravity : ce qui le concerne vient de sa documentation, lue le 29 novembre 2026 (voir @sec-cc-non-verifies).
 :::
 
 ### Lancer le projet d'équipe
 
-Le dépôt d'équipe contient déjà une application Flutter qui démarre, rangée en trois couches : `presentation` (écrans et état), `domain` (la règle métier, qui ne dépend de personne) et `data` (base, fichiers, import). Une fonctionnalité correspond à un dossier, avec les trois couches à l'intérieur. Vous n'avez pas à savoir écrire ce code, mais à savoir où il va, parce que c'est ce que vous vérifierez quand l'agent proposera quelque chose. Deux fichiers fournis servent de premier contexte : `CLAUDE.md` (commandes, règles, interdits) et `docs/ARCHITECTURE.md` (les couches et les conventions).
+Le dépôt d'équipe contient déjà une application Flutter qui démarre, rangée en trois couches : `presentation` (écrans et état), `domain` (la règle métier, qui ne dépend de personne) et `data` (base, fichiers, import). Une fonctionnalité correspond à un dossier, avec les trois couches à l'intérieur. Vous n'avez pas à savoir écrire ce code, mais à savoir où il va, parce que c'est ce que vous vérifierez quand l'agent proposera quelque chose. Deux fichiers fournis servent de premier contexte : `AGENTS.md` (commandes, règles, interdits ; commun aux deux agents) et `docs/ARCHITECTURE.md` (les couches et les conventions).
 
 L'atelier d'initialisation enchaîne cinq étapes : cloner, installer et vérifier sur chaque poste ; lire le contexte et compléter `PROJET.md` (les stories du socle sont obligatoires ; parmi celles à choisir, trois à cinq sont retenues) ; ouvrir une PR avec le modèle du dépôt ; la faire relire, la fusionner et constater que `main` refuse un push direct ; écrire l'état courant dans `JOURNAL.md` et poser le tag `s2-fin`.
 
 ::: {.callout-tip title="Relire une PR : cinq lignes"}
-1. Je comprends ce que fait cette PR, et je saurais l'expliquer. 2. Elle fait ce qu'elle annonce : je l'ai vue fonctionner (scénario, tests verts, application lancée), et les fichiers touchés correspondent à l'annonce. 3. Les vérifications passent. 4. Aucun secret, aucune donnée réelle ou personnelle. 5. Aucun test supprimé ni affaibli, et les règles de `CLAUDE.md` sont respectées. On relit par les preuves (ce que la PR annonce, son fonctionnement, la liste des fichiers touchés), pas le code ligne à ligne. Celui qui approuve est aussi responsable que celui qui ouvre.
+1. Je comprends ce que fait cette PR, et je saurais l'expliquer. 2. Elle fait ce qu'elle annonce : je l'ai vue fonctionner (scénario, tests verts, application lancée), et les fichiers touchés correspondent à l'annonce. 3. Les vérifications passent. 4. Aucun secret, aucune donnée réelle ou personnelle. 5. Aucun test supprimé ni affaibli, et les règles d'`AGENTS.md` sont respectées. On relit par les preuves (ce que la PR annonce, son fonctionnement, la liste des fichiers touchés), pas le code ligne à ligne. Celui qui approuve est aussi responsable que celui qui ouvre.
 :::
 
 `PROJET.md` est un document de décision : l'agent aide à rédiger, l'équipe décide. La séance se clôt par une phrase par équipe (le thème et la première user story, sous la forme « En tant que… je veux… afin de… ») et par les consignes de fin : état courant dans `JOURNAL.md`, tag `s2-fin`, puis la suite du calendrier (@sec-projet-calendrier). Détails : @sec-demarrer-projet.
@@ -114,17 +116,18 @@ Ces chapitres ne redisent pas ceux de la séance 1 : ils y renvoient pour l'hist
 | 1. Retrouver un poste opérationnel après huit semaines et savoir énoncer la règle d'or | Fiche 0 de l'annexe [-@sec-fiches] |
 | 2. Connaître les trois thèmes, faire partie d'une équipe constituée en séance, avec un thème, un numéro et un rôle | @sec-themes ; @sec-demarrer-projet |
 | 3. Réaliser un cycle git complet et résoudre un conflit simple | @sec-git ; fiche A |
-| 4. Configurer Claude Code ; savoir ce que sont un plugin, un serveur MCP et un cadre de type spec-kit (en ressource) | @sec-configurer-claude-code ; fiche B |
-| 5. Expliquer pourquoi une consigne ne suffit pas, alors qu'une permission configurée suffit | @sec-configurer-claude-code |
+| 4. Configurer son agent de code (Claude Code ou Antigravity) ; savoir ce que sont un plugin, un serveur MCP et un cadre de type spec-kit (en ressource) | @sec-configurer-claude-code ; fiche B |
+| 5. Expliquer pourquoi une consigne ne suffit pas, alors qu'une permission configurée suffit, et où cette permission est rangée dans son outil | @sec-configurer-claude-code |
 | 6. Dépôt d'équipe cloné et fonctionnel, contribution à `PROJET.md` et à une première PR relue et fusionnée | @sec-demarrer-projet ; fiches C, D et E |
 | 7. Situer où ranger quoi dans le projet | @sec-demarrer-projet |
 
 ::: {.callout-note title="État des connaissances"}
-Rédigés et relus avec l'aide d'un assistant, les chapitres de cette partie sont sourcés, et chacun signale ses points non vérifiés en fin de document. Cinq réserves valent pour l'ensemble.
+Rédigés et relus avec l'aide d'un assistant, les chapitres de cette partie sont sourcés, et chacun signale ses points non vérifiés en fin de document. Six réserves valent pour l'ensemble.
 
-- **Les outils changent vite.** L'état décrit est celui du 19 novembre 2026 (git 2.53, gh 2.100, Claude Code 2.1.325 à 2.1.328). Les commandes git locales, les sept règles de refus et le skill ont été essayés sur le poste de rédaction (hors session interactive) ; le reste est repris de la documentation. Réessayez les extraits sur la version installée avant de vous y fier.
+- **Rien n'a été essayé dans Antigravity.** Les chapitres valent pour deux agents de code depuis le 29 novembre 2026. Ce qui concerne Claude Code a été relevé dans sa documentation et, pour les règles de refus, le skill et l'import d'`AGENTS.md`, essayé sur le poste de rédaction. Ce qui concerne Antigravity vient de sa documentation officielle, lue le même jour (application 2.36.0, `agy` 1.5.16) : aucun écran n'a été vu, aucun refus n'a été observé (voir @sec-cc-non-verifies).
+- **Les outils changent vite.** L'état décrit est celui du 19 novembre 2026 (git 2.53, gh 2.100, Claude Code 2.1.325 à 2.1.328), complété le 29 novembre 2026 (Claude Code 2.1.332, documentation d'Antigravity). Les commandes git locales, les sept règles de refus et le skill ont été essayés sur le poste de rédaction (hors session interactive) ; le reste est repris de la documentation. Réessayez les extraits sur la version installée avant de vous y fier.
 - **Presque rien n'a été exécuté sur GitHub.** Un seul essai réel a eu lieu, le 27 novembre 2026 : le script de création des dépôts, lancé pour une équipe d'essai à un seul membre, le compte de l'essai étant administrateur de l'organisation de la formation. Il a confirmé la création du dépôt depuis le modèle, la protection de `main` (push direct refusé, fusion sans approbation refusée) et la CI. Restent non vérifiés : la réception et l'acceptation d'une invitation par un étudiant (aucune n'a été créée, le délai entre le formulaire et l'invitation n'est donc pas mesuré), l'affichage du modèle de PR dans le formulaire web, les écrans de relecture et de fusion de l'interface web, les commandes `gh pr create --web`, `gh pr merge` et `gh repo create` (dépôt d'essai personnel), l'envoi d'un tag et le comportement du script avec 8 équipes. Les autres étapes qui passent par GitHub sont décrites d'après la documentation et le programme.
 - **Le dépôt-modèle est vérifié sous Linux seulement.** Ses commandes ont été exécutées le 26 novembre 2026 avec Flutter 3.50.1 (32 tests verts, `flutter analyze` sans remarque, build web ouvert dans Chrome), et les chapitres ont été alignés sur lui. Il n'a été essayé ni sous Windows ni sous macOS. Il est publié depuis le 27 novembre 2026 dans l'organisation de la formation comme dépôt modèle (« Template repository »), et sa CI y a tourné en ligne pour la première fois : verte du premier coup, environ 3 minutes.
 - **Les dates.** Le programme date la séance du mercredi 2 décembre 2026 ; le calendrier a glissé (la séance était d'abord prévue le 9 octobre). Les dates citées dans cette partie sont celles du programme (@sec-programme-detaille), qui fait foi.
-- **Un écart avec la documentation a été constaté** : la règle de refus `Read(./.env)` n'a pas, à elle seule, empêché la lecture du fichier par une commande du terminal (voir @sec-cc-test-appris). Les fiches en tiennent compte.
+- **Un écart avec la documentation a été constaté** : avec Claude Code, la règle de refus `Read(./.env)` n'a pas, à elle seule, empêché la lecture du fichier par une commande du terminal (voir @sec-cc-test-appris). Les fiches en tiennent compte.
 :::

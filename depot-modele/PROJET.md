@@ -10,3 +10,5 @@ Si ce texte est encore là, la copie n'a pas été faite. Faites-la à la main :
 4. Passez par une branche et une pull request, comme pour toute modification.
 
 Une fois `PROJET.md` à jour, l'équipe le relit, retient 3 à 5 user stories, ajuste le texte et décide.
+
+Votre agent de code ne lit pas ce fichier de lui-même : il lit `AGENTS.md`, ses consignes (voir le `README.md`, « L'agent de code »). Pour qu'il travaille sur une user story, citez `PROJET.md` dans votre demande.
