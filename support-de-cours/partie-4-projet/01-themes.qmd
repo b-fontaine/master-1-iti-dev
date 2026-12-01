@@ -1,4 +1,4 @@
-<!-- source: cours/projets/themes.md, cours/presentations/themes/ · synchro: 2026-11-29 -->
+<!-- source: cours/projets/themes.md, cours/presentations/themes/ · synchro: 2026-12-01 -->
 
 # Les trois thèmes du projet {#sec-themes}
 
@@ -128,7 +128,57 @@ Pour choisir : A est le thème de l'état et de l'aléa, B celui des unités et 
 Dans ce thème, vous n'écrivez pas un outil *à propos* d'un monde imaginaire : vous y travaillez. Votre équipe tient le greffe d'un comptoir, votre commanditaire est une habitante de ce monde, et le besoin est le sien. La règle et ses chiffres sont fixés par l'énoncé ; **le monde autour est à vous** (voir « Votre part d'invention »).
 :::
 
-- **Pitch** : les Marches de Cendrelune sont la dernière frontière avant les terres que personne n'a cartographiées. Chaque automne, la brume s'y lève et ne retombe qu'au printemps. Pendant cette saison, les cartes mentent, et seuls les **Passeurs** savent encore mener un convoi d'un bourg à l'autre. Nul ne peut vérifier ce qui se passe dans la brume : la **Coutume des Marches** tranche donc chaque traversée d'après ce que tout le monde peut constater, c'est-à-dire la route empruntée, le passeur qui la mène et l'éclat de la **lune de cendre**, cet astre sans calendrier qui donne son nom au pays et dont personne ne sait prédire la lumière du soir. **Vous êtes les greffiers d'un comptoir de Passeurs**, le vôtre, que vous fondez et que vous nommez. Jusqu'ici le registre est tenu à la plume, les soldes sont contestées, et plus personne ne sait dire pourquoi telle pisteuse est au rang 4 quand tel veneur est resté au rang 2. Vous forgez le **registre du comptoir** : fiches de passeur, routes de brume, jugement d'une traversée selon l'éclat de la lune, usure du souffle, renom et changement de rang, avec un registre que l'on peut relire et contester.
+**En clair, sans le décor.** Le thème A est une application de **suivi de personnages**, comme la feuille de personnage d'un jeu de rôle ou la fiche d'un joueur dans un jeu vidéo. Il n'est pas nécessaire de connaître ni d'aimer le fantastique : le décor est un habillage, et la mécanique tient en quatre points.
+
+1. L'application tient la fiche de **guides** fictifs, les *passeurs*. Chaque guide a une spécialité (sa *voie*), un niveau de 1 à 5 (son *rang*), des points d'endurance (son *souffle*) et des points de réputation (son *renom*).
+2. Elle tient la liste de **trajets dangereux**, les *routes*. Chaque route a un type de danger (sa *nature*), une difficulté (son *péril*), un coût en endurance en cas d'échec (son *usure*) et une récompense en cas de réussite (son *renom promis*).
+3. Quand un guide tente un trajet (une *traversée*), l'utilisateur saisit **un nombre de 1 à 20**, l'*éclat* de la lune : en pratique, un dé à vingt faces lancé hors de l'application. L'application calcule alors si le trajet est réussi (*passage tenu*) ou raté (*passage rompu*) : c'est ce calcul que l'énoncé appelle « juger la traversée ».
+4. Elle met la fiche du guide à jour et garde la trace du trajet. Une réussite rapporte du renom ; assez de renom fait monter d'un rang, et chaque rang donne plus de souffle. Un échec coûte du souffle et ne rapporte qu'un quart du renom promis. À 0 de souffle, le guide est épuisé : il ne part plus tant qu'on ne lui a pas accordé un repos.
+
+**Le calcul, en une ligne** : `total = nombre saisi + bonus de spécialité + rang`. Le trajet est réussi si le total atteint la difficulté de la route (`total >= peril`). Le bonus de spécialité vaut 5 quand le danger de la route est celui que la voie du guide sait affronter, 0 ou 1 sinon (tableau des voies, plus bas). Deux exceptions : un 20 réussit toujours, un 1 rate toujours.
+
+**Un exemple, pas à pas** (ce sont les cas d'acceptation 1 et 2). Un veneur, spécialiste des bêtes, est au rang 1 avec 30 de souffle et 0 de renom. Il tente une route dont le danger est une bête : péril 17, usure 6, renom promis 100.
+
+| | Nombre saisi : 11 | Nombre saisi : 10 |
+|---|---|---|
+| Total | 11 + 5 + 1 = 17 | 10 + 5 + 1 = 16 |
+| Comparé au péril (17) | 17 ≥ 17 : réussi (`tenue`) | 16 < 17 : raté (`rompue`) |
+| Souffle | rien de perdu | 6 de perdu (l'usure) : 24 sur 30 |
+| Renom | + 100, soit 100 | + 25 (le quart de 100), soit 25 |
+| Rang | 100 de renom donne le rang 2 ; le souffle passe à 40 sur 40 | reste au rang 1 |
+
+Un seul point d'écart change tout le résultat : c'est pour cela que la règle est écrite au chiffre près, et testée.
+
+**Pourquoi le nombre est saisi, et non tiré par l'application.** Si l'application tirait elle-même le nombre au hasard, deux calculs du même trajet donneraient deux résultats, et aucun test ne pourrait prouver que la règle est juste. Le nombre vient donc de l'extérieur : avec le même nombre, le résultat est toujours le même. C'est le sens de la devise du thème, « même lune, même jugement », et c'est la difficulté d'ingénierie que ce thème fait travailler.
+
+**Le vocabulaire en clair.** Les mots du décor désignent des choses simples. La troisième colonne donne le nom utilisé dans le code et dans les fichiers.
+
+| Mot du thème | En clair | Nom dans le code |
+|---|---|---|
+| comptoir | l'agence de guides que votre équipe tient ; vous lui donnez un nom | aucun |
+| greffier | la personne qui tient le registre : elle crée les routes et saisit les trajets | rôle `greffier` |
+| passeur | un guide, personnage fictif dont l'application tient la fiche ; c'est aussi le nom du rôle de l'utilisateur qui possède cette fiche | `passeur`, rôle `passeur` |
+| voie | la spécialité du guide ; il y en a 4 | `voie` : `veneur`, `pisteur`, `lanternier`, `heraut` |
+| rang | le niveau du guide, de 1 à 5 | `rang` |
+| souffle | les points d'endurance ; à 0, le guide est épuisé | `souffle_actuel` |
+| renom | les points de réputation ; ils se cumulent et font monter de rang | `renom` |
+| saison | la période d'activité, qui regroupe les routes | `saison` |
+| route | un trajet proposé aux guides | `route` |
+| nature | le type de danger de la route ; il y en a 4 | `nature` : `bete`, `terrain`, `mirage`, `faction` |
+| péril | la difficulté de la route : le total à atteindre | `peril` |
+| usure | le souffle perdu quand le trajet est raté | `usure` |
+| renom promis | la récompense quand le trajet est réussi | `renom_promis` |
+| aptitude | le bonus de spécialité : ce que la voie apporte face à une nature de danger | `aptitude_bete`, `aptitude_terrain`, `aptitude_mirage`, `aptitude_faction` |
+| traversée | une tentative d'un guide sur une route, calculée une seule fois | `traversee` |
+| éclat (de la lune) | le nombre de 1 à 20 saisi pour la traversée | `eclat` |
+| lune noire, pleine cendrelune | le 1 (échec d'office) et le 20 (réussite d'office) | issues `rompue_lune_noire`, `tenue_pleine_lune` |
+| juger | calculer le résultat d'une traversée | fonction `jugerTraversee` |
+| passage tenu, passage rompu | trajet réussi, trajet raté | issues `tenue`, `rompue` |
+| registre | l'historique de toutes les traversées | les lignes de `traversee` |
+
+La suite de l'énoncé emploie les mots du thème : revenez à ce tableau au besoin.
+
+- **Le décor (pitch)** : les Marches de Cendrelune sont la dernière frontière avant les terres que personne n'a cartographiées. Chaque automne, la brume s'y lève et ne retombe qu'au printemps. Pendant cette saison, les cartes mentent, et seuls les **Passeurs** savent encore mener un convoi d'un bourg à l'autre. Nul ne peut vérifier ce qui se passe dans la brume : la **Coutume des Marches** tranche donc chaque traversée d'après ce que tout le monde peut constater, c'est-à-dire la route empruntée, le passeur qui la mène et l'éclat de la **lune de cendre**, cet astre sans calendrier qui donne son nom au pays et dont personne ne sait prédire la lumière du soir. **Vous êtes les greffiers d'un comptoir de Passeurs**, le vôtre, que vous fondez et que vous nommez. Jusqu'ici le registre est tenu à la plume, les soldes sont contestées, et plus personne ne sait dire pourquoi telle pisteuse est au rang 4 quand tel veneur est resté au rang 2. Vous forgez le **registre du comptoir** : fiches de passeur, routes de brume, jugement d'une traversée selon l'éclat de la lune, usure du souffle, renom et changement de rang, avec un registre que l'on peut relire et contester.
 - **Commanditaire (personnage de ce monde) et besoin** : Aubrée Vauclair, intendante des Marches (personnage fictif), ancienne passeuse devenue comptable des soldes. Elle commande le même registre à chaque comptoir pour la saison des brumes qui vient. Elle veut que chaque traversée soit jugée de façon équitable et reproductible : même lune, même jugement. Elle veut retrouver l'historique de chaque passeur, voir qui est à bout de souffle et qui approche d'un nouveau rang, et que les passeurs ne modifient que leur propre fiche.
 - **Votre rôle dans ce monde** : vous êtes le greffe du comptoir. Vous parlez à l'intendante comme à un client (c'est elle qui valide les cas d'acceptation), vous écrivez pour des passeurs qui liront leur fiche, et vous présentez votre comptoir en soutenance comme s'il existait.
 - **Votre part d'invention** (obligatoire, légère, et libre) : deux équipes sur ce thème livrent **deux mondes différents avec la même mécanique testable**.
@@ -153,7 +203,7 @@ Dans ce thème, vous n'écrivez pas un outil *à propos* d'un monde imaginaire :
 - **Données manipulées** :
   - Entités (5) : `voie` (code, nom, souffle_rang_1, gain_souffle_par_rang, aptitude_bete, aptitude_terrain, aptitude_mirage, aptitude_faction), `passeur` (nom, voie_code, rang, renom, souffle_actuel, proprietaire), `saison` (titre, annee), `route` (saison, titre, nature, peril, usure, renom_promis, statut `ouverte` ou `fermee`), `traversee` (passeur, route, eclat, total, issue, souffle_perdu, renom_gagne, rang_avant, rang_apres).
   - Relations : une saison a plusieurs routes ; une traversée lie un passeur à une route ; un passeur suit une voie et appartient à un utilisateur (`proprietaire`, identifiant de connexion). Le souffle maximum n'est pas stocké : il se calcule (voie et rang), ce qui évite les incohérences.
-  - Vocabulaire : le **souffle** est l'endurance du passeur (à 0, il est épuisé et ne prend plus la route) ; le **renom** se cumule de traversée en traversée et fait changer de **rang** ; le **péril** d'une route est le seuil à atteindre, son **usure** ce qu'elle coûte en souffle quand le passage est rompu ; l'**éclat** est la lecture de la lune de cendre le soir du départ, un entier de 1 (lune noire) à 20 (pleine cendrelune).
+  - Vocabulaire : chaque mot du thème est traduit dans le tableau « Le vocabulaire en clair », en tête du thème.
   - Volumes : 4 voies, 60 passeurs, 3 saisons, 30 routes, environ 600 traversées.
   - Seed : script à graine fixe ; noms de passeurs assemblés à partir des syllabes choisies par l'équipe ; jamais de noms de personnes réelles.
 - **Rôles applicatifs** : `greffier` (ouvre les routes, juge les traversées, corrige, accorde un repos à un passeur épuisé : correction manuelle qui remet le souffle au maximum, hors de la règle) et `passeur` (lit tout, modifie uniquement la fiche dont il est `proprietaire`).
