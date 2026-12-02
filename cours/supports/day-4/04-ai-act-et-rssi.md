@@ -233,7 +233,7 @@ La fiche se rédige **hors de la fiction** : elle décrit l'outil réel et ses u
 
 ### 5.2 Thème C : la répartition de sujets entre étudiants
 
-C'est le thème qui demande le plus de travail de conformité (module de conformité, section 7 ; programme, section 10). Trois questions s'y croisent : la classification AI Act, la décision automatisée (art. 22 du RGPD) et le droit à l'explication. Prenez-les dans cet ordre.
+C'est le thème qui demande le plus de travail de conformité (module de conformité, section 7 ; programme, section 10). Aucune équipe de la promotion 2026-2027 ne l'a choisi : cette section reste un exemple de raisonnement, utile à tous pour la décision automatisée et le droit à l'explication. Trois questions s'y croisent : la classification AI Act, la décision automatisée (art. 22 du RGPD) et le droit à l'explication. Prenez-les dans cet ordre.
 
 **Étape 0.** L'algorithme d'affectation est déterministe (« mêmes vœux, même résultat ») : il **peut** être hors champ de l'AI Act (module de conformité, section 3 et section 7, thème C). C'est précisément le point à discuter avec le RSSI (à vérifier).
 
@@ -472,13 +472,13 @@ Le RSSI peut en poser d'autres. Les critères de la section 7.1 vous disent lesq
 
 **Trois tables en parallèle**, un RSSI par table : l'enseignant à l'une, un étudiant volontaire muni de la grille go/no-go à chacune des deux autres (un volontaire ne juge pas sa propre équipe). La décision rendue à une table, quelle qu'elle soit, est provisoire : la réponse écrite est celle de l'enseignant. Les équipes passent à tour de rôle devant leur table ; le jeu de rôle **est** le passage, ce n'est pas une activité en plus (programme, bloc 10 ; module de conformité, section 8.2).
 
-| 8 équipes (3-3-2) | 7 équipes (3-2-2) |
-|---|---|
-| Table 1 : 01, 04, 07 | Table 1 : 01, 04, 06 |
-| Table 2 : 02, 05, 08 | Table 2 : 02, 05 |
-| Table 3 : 03, 06 | Table 3 : 03, 07 |
+| Table | Équipes | Thèmes |
+|---|---|---|
+| Table 1 | 01, 04, 06 | A, A, B |
+| Table 2 | 02, 05, 07 | A, A, B |
+| Table 3 | 03, 08 | A, B |
 
-Les équipes étant numérotées par thème (8 équipes : A de 01 à 03, B de 04 à 06, C en 07 et 08 ; 7 équipes : A de 01 à 03, B en 04 et 05, C en 06 et 07 ; programme, section 9), chaque table mélange les thèmes : vous verrez passer au moins une équipe d'un autre thème que le vôtre.
+La répartition décidée en séance 2 compte cinq équipes sur le thème A (01 à 05), trois sur le thème B (06 à 08) et aucune sur le thème C (programme, séance 2, bloc 3). Chaque table reçoit une équipe du thème B : vous verrez passer au moins une équipe d'un autre thème que le vôtre.
 
 ### 8.2 Le déroulement d'un passage
 
@@ -641,7 +641,7 @@ Et, pour vous-même, ce que ce chapitre ajoute : la décision provisoire et ses 
 - **Choix de la case pour le thème C.** Le module ne dit pas quelle case cocher quand l'outil est traité « comme si » haut risque. La consigne de la section 5.2 (cocher « hors champ » si l'étape 0 répond « non », avec la mention de la démarche de précaution) découle de ce que la démarche n'est « pas une qualification juridique » ; elle est à confirmer par l'enseignant.
 - **Rubrique 8 : discutée ou remplie en séance 4 ?** Le programme se contredit : le bloc 9 et le livrable de la séance 4 disent que la rubrique 8 est « discutée devant le RSSI », alors que sa section 10 annonce « classement et rôle provisoires (rubriques 8 et 9) ». Ce chapitre suit le bloc 9 et le livrable : la rubrique 8 est rédigée pour la v1.
 - **Exemples rédigés pour ce chapitre** : la fiche du thème B (rubrique 9 en version 0.2, rubrique 8 pour la v1), le squelette de la rubrique 8 et les trois réponses du thème C (section 5.2), la trame de quatre minutes, la répartition de la parole, les réponses préparées aux trois questions pour le thème B, la façon de transformer des conditions en issues et les exemples de conditions de la section 9.2. Ils sont à valider par l'enseignant.
-- **Organisation de la séance.** Le programme fait désigner en début de séance les deux étudiants volontaires qui tiennent deux des trois tables, sans dire comment ils sont choisis, ni si un volontaire passe aussi avec son équipe ; l'ordre de passage dans une table n'est fixé par aucun document, d'où la consigne de la section 3.5 pour l'équipe qui passe la première (rubrique 9 rédigée pendant la mise en commun de l'atelier, ou présentée à l'oral et rédigée après le passage) ; la présence d'un DPO au passage du thème C n'est pas organisée par le programme.
+- **Organisation de la séance.** Le programme fait désigner en début de séance les deux étudiants volontaires qui tiennent deux des trois tables, sans dire comment ils sont choisis, ni si un volontaire passe aussi avec son équipe ; l'ordre de passage dans une table n'est fixé par aucun document, d'où la consigne de la section 3.5 pour l'équipe qui passe la première (rubrique 9 rédigée pendant la mise en commun de l'atelier, ou présentée à l'oral et rédigée après le passage) ; la présence d'un DPO au passage du thème C n'est pas organisée par le programme (sans objet pour la promotion 2026-2027, qui n'a pas d'équipe sur le thème C).
 - **Dates et calendrier** (16 et 18 décembre 2026, vacances, séance 5 le vendredi 29 janvier 2027 après-midi) : repris du programme, susceptibles d'ajustement par l'enseignant.
 
 ---
@@ -650,7 +650,7 @@ Et, pour vous-même, ce que ce chapitre ajoute : la décision provisoire et ses 
 
 Documents du cours :
 
-- `cours/programme-detaille.md` : séance 4 (objectifs, matériel, blocs 8, 9, 10 et 13, ordre de coupe, « peut glisser », tables à 7 équipes, livrable, definition of done) ; section 5 (le sprint final, calendrier) ; section 9 (numérotation des équipes) ; section 10 (conformité : AI Act, RGPD et validation RSSI) ; section 11 (RSSI en retard) ; séance 5 (definition of done, fiche complète).
+- `cours/programme-detaille.md` : séance 4 (objectifs, matériel, blocs 8, 9, 10 et 13, ordre de coupe, « peut glisser », appariements de la promotion, livrable, definition of done) ; section 5 (le sprint final, calendrier) ; section 9 (numérotation des équipes) ; séance 2, bloc 3 (répartition décidée en séance) ; section 10 (conformité : AI Act, RGPD et validation RSSI) ; section 11 (RSSI en retard) ; séance 5 (definition of done, fiche complète).
 - `cours/conformite-ai-act-rgpd.md` (module de conformité) : sections 0, 1, 2 (décision automatisée), 3, 4, 5, 6.1, 6.2, 7, 8.1, 8.2, 8.3 et 8.4.
 - `cours/projets/themes.md` : « Règle d'or et conformité (RGPD et AI Act) » et rubrique « Conformité (RGPD et AI Act) » des thèmes A, B et C.
 - Dépôt-modèle du projet (`depot-modele/`, relu le 27 novembre 2026) : `docs/fiche_conformite.md` ; `themes/PROJET-A.md`, `themes/PROJET-B.md`, `themes/PROJET-C.md` (vision, rôles, mesures de conformité obligatoires, ce que l'outil ne fera pas).

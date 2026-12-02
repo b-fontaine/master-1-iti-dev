@@ -349,18 +349,18 @@ Le `git status --porcelain` ne doit **rien** afficher : `make-migrations` n'a ri
 
 ## Fiche L · Revue croisée entre équipes
 
-**Deux équipes (ou trois), auteurs présents. Fini quand :** au moins une PR de chaque équipe a été relue par l'équipe jumelée, auteur présent, avec des commentaires **écrits** sur GitHub ; chaque commentaire a reçu une réponse ; la fusion a été approuvée par un coéquipier de l'auteur.
+**Deux équipes, auteurs présents. Fini quand :** au moins une PR de chaque équipe a été relue par l'équipe jumelée, auteur présent, avec des commentaires **écrits** sur GitHub ; chaque commentaire a reçu une réponse ; la fusion a été approuvée par un coéquipier de l'auteur.
 
-**Les paires** (numéros attribués en séance 2 ; si l'attribution réelle s'en écarte, l'annonce de l'enseignant fait foi).
+**Les paires** (numéros attribués en séance 2 : thème A de 01 à 05, thème B de 06 à 08, aucune équipe sur le thème C ; en cas de changement, l'annonce de l'enseignant fait foi).
 
-| Avec 8 équipes | Avec 7 équipes |
+| Paire | Thèmes |
 |---|---|
-| 01–04 | 02–05 |
-| 02–05 | 03–06 |
-| 03–06 | Trio circulaire 01, 04, 07 : **07 relit 01, 01 relit 04, 04 relit 07** |
-| 07–08 (même thème : toléré en séance 3, évité en séance 4) | |
+| 01–06 | A et B |
+| 02–07 | A et B |
+| 03–08 | A et B |
+| 04–05 | A et A (même thème : toléré, inévitable avec cinq équipes A) |
 
-Avec 8 équipes, quatre paires ; avec 7 équipes, deux paires et un trio circulaire. Dans une paire, chaque équipe relit l'autre. Dans le trio, chacune relit une équipe et est relue par une autre.
+Quatre paires ; dans une paire, chaque équipe relit l'autre. La paire 04–05 connaît déjà la règle métier : elle relit comme un lecteur extérieur, par les preuves, et ne reprend aucun code de l'autre équipe.
 
 **Le déroulé.**
 
@@ -368,7 +368,7 @@ Avec 8 équipes, quatre paires ; avec 7 équipes, deux paires et un trio circula
 2. **L'auteur la présente à voix haute**, en quelques minutes : ce qu'elle fait, pourquoi, ce que l'agent a proposé et ce qu'il a refusé.
 3. **L'équipe jumelée relit avec la fiche I**, pose ses questions à l'oral, puis **les écrit sur GitHub** : commentaires de ligne, relecture de type **Comment**. Un commentaire oral non écrit est perdu.
 4. **L'auteur répond à chaque commentaire** : par un nouveau commit sur la même branche, poussé, ou par une explication.
-5. **Les rôles s'inversent** (dans le trio : l'équipe suivante).
+5. **Les rôles s'inversent**.
 
 Pour voir la PR fonctionner sur son poste (facultatif si la CI est verte et que la PR ne touche pas d'écran) :
 
@@ -488,7 +488,6 @@ $ git switch -c journal-s3
 - **Insertion orpheline** : tentative d'enregistrer une ligne dont la clé étrangère pointe vers une ligne qui n'existe pas.
 - **Livrable** : ce que l'équipe doit avoir fusionné à la fin de la séance.
 - **Tâche facultative** : travail de 2 h au plus par étudiant, entre la séance 3 et la séance 4, pour terminer ce qui a glissé.
-- **Trio circulaire** : groupe de trois équipes où chacune relit la suivante, utilisé avec un nombre impair d'équipes.
 
 Les autres termes (PR, conflit, scénario, étape, cas d'usage, Cubit, migration, clé étrangère, donnée personnelle, base légale…) sont définis dans les glossaires des chapitres 1 à 4.
 

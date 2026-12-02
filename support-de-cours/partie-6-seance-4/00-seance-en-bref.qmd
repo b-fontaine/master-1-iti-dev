@@ -1,4 +1,4 @@
-<!-- source: cours/presentations/day-4/index.html, cours/presentations/day-4/notes.html · synchro: 2026-11-29 -->
+<!-- source: cours/presentations/day-4/index.html, cours/presentations/day-4/notes.html · synchro: 2026-12-02 -->
 
 # La séance 4 en bref {#sec-s4}
 
@@ -144,7 +144,7 @@ Avant son passage, l'équipe ouvre ses preuves dans des onglets : la fiche, la p
 
 ### L'audit croisé en 5 points
 
-Le dépôt tient-il debout aux yeux de quelqu'un qui ne l'a pas écrit ? Chaque équipe audite le dépôt public d'une équipe d'un **autre thème**, sur cinq points, chacun avec la commande ou l'écran à regarder.
+Le dépôt tient-il debout aux yeux de quelqu'un qui ne l'a pas écrit ? Chaque équipe audite le dépôt public d'une autre équipe, d'un **autre thème** autant que possible, sur cinq points, chacun avec la commande ou l'écran à regarder.
 
 1. **Installation à froid** : `git clone`, `flutter pub get`, `build_runner`, `flutter test`, `flutter run -d chrome`, selon le README : l'application démarre en moins de 10 minutes.
 2. **CI** : pastille verte sur `main`, CI obligatoire pour fusionner, audit des dépendances sans alerte non traitée, GitHub Pages qui fonctionne.
@@ -156,12 +156,11 @@ Le dépôt tient-il debout aux yeux de quelqu'un qui ne l'a pas écrit ? Chaque 
 Ne signaler que ce qui existe dans le dépôt : un fait observé, avec l'endroit où on l'a vu, pas une opinion. On clone dans un dossier vide, on suit les commandes du README dans l'ordre où il les donne, et l'on note pour chaque point « conforme », « constat » ou « non vérifié, et pourquoi ». Chaque constat devient une issue dans le dépôt audité : ce qui a été fait, vu, attendu, et une priorité proposée. On constate, on n'intervient pas. Un secret trouvé ne se recopie nulle part : on prévient l'équipe et l'enseignant à l'oral, et l'équipe le révoque.
 :::
 
-L'audit se fait en anneau : chaque équipe audite une équipe et est auditée par une autre, et l'on n'audite jamais l'équipe qui vous audite. Les tables du passage devant le RSSI suivent la même logique ; les paires de même thème, tolérées en séance 3, sont évitées en séance 4.
+L'audit se fait en anneau : chaque équipe audite une équipe et est auditée par une autre ; l'on n'audite jamais l'équipe qui vous audite, ni votre équipe jumelée de la séance 3. Pour la promotion 2026-2027 (thème A de 01 à 05, thème B de 06 à 08, aucune équipe sur le thème C), deux audits de même thème sont inévitables : 01 audite 03 et 02 audite 04. Ces équipes connaissent déjà la règle métier ; elles auditent quand même par les preuves, et personne ne reprend de code du dépôt audité. Chaque table du passage devant le RSSI reçoit une équipe du thème B.
 
-| Promotion | Audit croisé (X audite Y) | Tables du passage devant le RSSI |
-|---|---|---|
-| 8 équipes | 01→04→07→02→05→08→03→06→01 | Table 1 : 01, 04, 07 ; table 2 : 02, 05, 08 ; table 3 : 03, 06 |
-| 7 équipes | 01→04→02→06→03→05→07→01 | Table 1 : 01, 04, 06 ; table 2 : 02, 05 ; table 3 : 03, 07 |
+| Audit croisé (X audite Y) | Tables du passage devant le RSSI |
+|---|---|
+| 01→03→07→05→06→02→04→08→01 | Table 1 : 01, 04, 06 ; table 2 : 02, 05, 07 ; table 3 : 03, 08 |
 
 Un constat reçu se corrige pendant le sprint, en commençant par un test qui le reproduit. Détails : @sec-audit-6, @sec-audit-7, @sec-audit-9 et la fiche T (annexe [-@sec-fiche-t]).
 

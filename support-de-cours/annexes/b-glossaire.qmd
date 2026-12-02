@@ -1,4 +1,4 @@
-<!-- source: README.md, glossaires des chapitres, cours/supports/day-3/01-travailler-a-plusieurs.md, cours/supports/day-3/02-premiere-user-story.md, cours/supports/day-3/03-rgpd-applique-au-projet.md, cours/supports/day-3/04-les-donnees.md, cours/supports/day-3/05-fiches-de-seance.md, cours/supports/day-4/01-test-d-acceptation.md, cours/supports/day-4/02-ci-cd-et-publication.md, cours/supports/day-4/03-securite-et-audit-croise.md, cours/supports/day-4/04-ai-act-et-rssi.md, cours/supports/day-4/05-fiches-de-seance.md, cours/supports/day-5/01-geler-et-livrer.md, cours/supports/day-5/02-la-soutenance-d-equipe.md, cours/supports/day-5/03-l-oral-individuel-et-la-note.md, cours/supports/day-5/04-fiches-de-seance.md · synchro: 2026-11-29 -->
+<!-- source: README.md, glossaires des chapitres, cours/supports/day-3/01-travailler-a-plusieurs.md, cours/supports/day-3/02-premiere-user-story.md, cours/supports/day-3/03-rgpd-applique-au-projet.md, cours/supports/day-3/04-les-donnees.md, cours/supports/day-3/05-fiches-de-seance.md, cours/supports/day-4/01-test-d-acceptation.md, cours/supports/day-4/02-ci-cd-et-publication.md, cours/supports/day-4/03-securite-et-audit-croise.md, cours/supports/day-4/04-ai-act-et-rssi.md, cours/supports/day-4/05-fiches-de-seance.md, cours/supports/day-5/01-geler-et-livrer.md, cours/supports/day-5/02-la-soutenance-d-equipe.md, cours/supports/day-5/03-l-oral-individuel-et-la-note.md, cours/supports/day-5/04-fiches-de-seance.md · synchro: 2026-12-02 -->
 
 # Glossaire {#sec-glossaire}
 
@@ -80,7 +80,7 @@ Attention
 :   mécanisme qui permet au modèle de se concentrer sur les parties pertinentes du texte à chaque étape. (voir @sec-histoire-ia)
 
 Audit croisé
-:   examen du dépôt d'une équipe par une équipe d'un autre thème, sur cinq points fixés, dont les constats deviennent des issues. (voir @sec-securite-audit)
+:   examen du dépôt d'une équipe par une autre équipe, d'un autre thème autant que possible, sur cinq points fixés, dont les constats deviennent des issues. (voir @sec-securite-audit)
 
 Augmented coding
 :   usage de l'IA en gardant les exigences de qualité du code écrit à la main (Kent Beck, 2025). (voir @sec-craft-ia)
@@ -975,9 +975,6 @@ Transfert
 
 Transformer
 :   architecture de réseau de neurones fondée sur l'attention (2017), base des modèles de langage actuels. (voir @sec-histoire-ia)
-
-Trio circulaire
-:   groupe de trois équipes où chacune relit la suivante (07 relit 01, 01 relit 04, 04 relit 07), utilisé quand le nombre d'équipes est impair. (voir @sec-travailler-a-plusieurs)
 
 Troncature d'un arrêt
 :   ne compter que la partie d'un arrêt comprise dans le quart. (voir @sec-premiere-user-story)

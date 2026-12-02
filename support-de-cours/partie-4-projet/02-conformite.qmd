@@ -1,4 +1,4 @@
-<!-- source: cours/conformite-ai-act-rgpd.md · synchro: 2026-11-28 -->
+<!-- source: cours/conformite-ai-act-rgpd.md · synchro: 2026-12-02 -->
 
 # Conformité : RGPD et règlement européen sur l'IA {#sec-conformite}
 
@@ -199,7 +199,7 @@ Une validation « go sous conditions » doit lister des actions datées. Sans r�
 
 Rappel : tous les thèmes de la formation sont en données **fictives**. L'analyse ci-dessous porte sur ce qui se passerait en usage réel : c'est précisément ce que la fiche doit faire apparaître.
 
-**Répartition des thèmes** : le thème C demande plus de travail de conformité. Les mesures décrites ci-dessous sont incluses dans les 15 à 20 h du projet ; elles ne s'ajoutent pas.
+**Répartition des thèmes** : le thème C demande plus de travail de conformité. Pour la promotion 2026-2027, aucune équipe ne l'a choisi (cinq équipes sur le thème A, trois sur le thème B). Les mesures décrites ci-dessous sont incluses dans les 15 à 20 h du projet ; elles ne s'ajoutent pas.
 
 ### Thème A : registre d'un comptoir de Passeurs (mise en situation fantastique)
 Le monde est inventé, ses utilisateurs ne le sont pas : la fiche de conformité se rédige hors de la fiction.

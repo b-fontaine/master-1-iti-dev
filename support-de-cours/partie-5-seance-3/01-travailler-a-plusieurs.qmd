@@ -1,4 +1,4 @@
-<!-- source: cours/supports/day-3/01-travailler-a-plusieurs.md · synchro: 2026-11-29 -->
+<!-- source: cours/supports/day-3/01-travailler-a-plusieurs.md · synchro: 2026-12-02 -->
 
 # Travailler à plusieurs : petites PR, relecture, conflits, revue croisée {#sec-travailler-a-plusieurs}
 
@@ -25,7 +25,7 @@ Jusqu'ici, une seule personne de l'équipe a porté une PR (`PROJET.md`) pendant
 
 Le chapitre ne redit pas ce qui est déjà écrit. Les gestes de base (branche, commit, push, PR, relecture, fusion) sont dans le chapitre [-@sec-git] (sections « Une branche, un commit, un push » et « GitHub : pousser, ouvrir une pull request, relire, fusionner ») ; le conflit pas à pas dans VS Code est dans la section [-@sec-git-conflit] ; le modèle de PR et la checklist en cinq lignes sont dans le chapitre [-@sec-demarrer-projet] (sections [-@sec-projet-premiere-pr] et [-@sec-projet-relire]) et dans les fiches D et E de l'annexe [-@sec-fiches]. La configuration de l'agent (modes, permissions) est dans le chapitre [-@sec-configurer-claude-code]. La première user story elle-même, celle dont vous ouvrirez la PR, est dans le chapitre [-@sec-premiere-user-story].
 
-Les exemples s'appuient, comme en séance 2, sur le **thème B** (le TRS d'un atelier) et sur une équipe fictive, l'équipe 05.
+Les exemples s'appuient, comme en séance 2, sur le **thème B** (le TRS d'un atelier) et sur une équipe fictive, l'équipe 05 (un numéro d'exemple : dans la promotion, l'équipe 05 réelle est sur le thème A).
 
 Le circuit d'une modification, du début à la fin :
 
@@ -467,28 +467,18 @@ Dans le dépôt d'équipe : `git switch ma-branche`, `git pull origin main`, ré
 
 ### Les paires {#sec-equipe-7-1}
 
-Chaque équipe relit au moins une PR de l'**équipe jumelée**, fixée par le programme d'après les numéros attribués en séance 2. Les numéros vont par thème : avec 8 équipes, 01 à 03 pour le thème A, 04 à 06 pour le B, 07 et 08 pour le C ; avec 7 équipes, 01 à 03 pour le A, 04 et 05 pour le B, 06 et 07 pour le C.
+Chaque équipe relit au moins une PR de l'**équipe jumelée**, fixée par le programme d'après les numéros attribués en séance 2. Le 2 décembre 2026, chaque équipe a obtenu son premier choix, l'enseignant ayant dérogé à la règle des trois équipes au plus par thème : les équipes 01 à 05 sont sur le thème A, les équipes 06 à 08 sur le thème B, aucune sur le thème C.
 
-**Avec 8 équipes**, quatre paires ; dans chaque paire, chaque équipe relit l'autre :
+Quatre paires ; dans chaque paire, chaque équipe relit l'autre :
 
 | Paire | Thèmes |
 |---|---|
-| 01–04 | A et B |
-| 02–05 | A et B |
-| 03–06 | A et B |
-| 07–08 | C et C |
+| 01–06 | A et B |
+| 02–07 | A et B |
+| 03–08 | A et B |
+| 04–05 | A et A |
 
-**Avec 7 équipes**, deux paires et un trio :
-
-| Groupe | Qui relit qui |
-|---|---|
-| 02–05 | 02 relit 05, 05 relit 02 |
-| 03–06 | 03 relit 06, 06 relit 03 |
-| Trio 01, 04, 07 (circulaire) | 07 relit 01, 01 relit 04, 04 relit 07 |
-
-Dans le trio, chaque équipe relit une équipe et est relue par une autre : personne ne relit deux équipes, personne n'est oublié. L'équipe 07 rejoint la paire 01–04 parce que le nombre d'équipes est impair.
-
-La paire 07–08 réunit deux équipes du même thème : c'est **toléré** pour cette séance ; les paires de même thème sont évitées en séance 4. Relire un autre thème a un avantage : vous ne connaissez pas la règle métier, donc vous voyez tout de suite si le scénario `.feature` la rend compréhensible pour un lecteur extérieur. L'équipe 05 de nos exemples relit donc l'équipe 02 (thème A), et réciproquement.
+Relire un autre thème a un avantage : vous ne connaissez pas la règle métier, donc vous voyez tout de suite si le scénario `.feature` la rend compréhensible pour un lecteur extérieur. Avec cinq équipes A pour trois équipes B, une paire de même thème est inévitable : la paire 04–05 est **tolérée** pour cette séance. Ces deux équipes connaissent déjà la règle métier ; qu'elles relisent comme un lecteur extérieur, par les preuves, et posent la question « qu'est-ce qu'un lecteur qui ne connaît pas le thème comprendrait ? ». Leurs dépôts restent séparés : on commente, on ne reprend aucun code de l'autre équipe (règle d'intégrité).
 
 ### Ce que l'équipe jumelée peut faire, et ce qu'elle ne peut pas {#sec-equipe-7-2}
 
@@ -509,7 +499,7 @@ Le programme laisse une variante « à vérifier » : l'enseignant peut décider
 2. **L'auteur est présent** et présente sa PR **à voix haute**, en quelques minutes : ce qu'elle fait, pourquoi, ce que l'agent a proposé et ce qu'il a refusé. C'est l'exercice de la règle du jeu n° 2, et une répétition des deux questions individuelles de la soutenance, dont l'une porte sur une PR tirée au sort.
 3. **L'équipe jumelée relit avec la checklist** de la section [-@sec-equipe-5] et pose ses questions, d'abord à l'oral, puis **par écrit sur GitHub** : un commentaire oral qui n'est pas écrit est perdu pour l'auteur et pour l'évaluation.
 4. **L'auteur répond** à chaque commentaire (section [-@sec-equipe-4-4]) : par un commit ou par une explication.
-5. **Les rôles s'inversent** : l'autre équipe présente à son tour (ou, dans le trio, l'équipe suivante).
+5. **Les rôles s'inversent** : l'autre équipe présente à son tour.
 
 Pour l'auteur, expliquer à quelqu'un qui ne connaît pas votre thème est le meilleur test de compréhension : si vous ne savez pas dire pourquoi un fichier est là, l'équipe jumelée le verra tout de suite.
 
@@ -570,7 +560,6 @@ L'agent explique un conflit, vous le résolvez. L'agent peut lister ce qui ne pa
 - **Petite PR** : PR qui annonce une seule chose, et qui se démontre et se vérifie donc facilement.
 - **Relecture (*review*)** : vérification d'une PR par un autre que son auteur, par les preuves (ce qu'elle annonce, son fonctionnement, la liste des fichiers touchés), conclue par un commentaire, une approbation ou une demande de modifications.
 - **Revue croisée** : relecture de la PR d'une équipe par une autre équipe.
-- **Trio circulaire** : groupe de trois équipes où chacune relit la suivante (07 relit 01, 01 relit 04, 04 relit 07), utilisé quand le nombre d'équipes est impair.
 
 
 ## Pour aller plus loin
@@ -593,7 +582,7 @@ L'agent explique un conflit, vous le résolvez. L'agent peut lister ce qui ne pa
 - **Approbation après un nouveau commit** : le script de protection ne demande pas l'invalidation des approbations anciennes quand un commit est poussé ; une approbation donnée avant la résolution d'un conflit resterait donc valable. Comportement par défaut de GitHub non vérifié ; dans le doute, demandez une nouvelle relecture après une résolution qui touche du code.
 - **`gh pr checkout` et `gh pr review --approve`** : options relues dans l'aide de gh 2.100.0, non exécutées contre GitHub.
 - **Exemples illustratifs** : les entrées de `JOURNAL.md`, les commentaires de relecture et le découpage en quatre PR de la section [-@sec-equipe-3-2] sont rédigés pour ce chapitre. Les noms de branches sont des exemples.
-- **Paires de revue croisée** : reprises du programme. Elles supposent la numérotation par thème de la séance 2 ; si l'attribution réelle s'en écarte, c'est l'annonce de l'enseignant en séance qui fait foi.
+- **Paires de revue croisée** : reprises du programme, établies sur la répartition réelle décidée en séance 2 (A de 01 à 05, B de 06 à 08). En cas d'absence ou de changement annoncé en séance, c'est l'annonce de l'enseignant qui fait foi.
 - **Libellés français de VS Code** (*Accepter les deux modifications*) : repris du chapitre [-@sec-git], qui les a relevés dans les fichiers de traduction, non observés dans une interface.
 
 :::

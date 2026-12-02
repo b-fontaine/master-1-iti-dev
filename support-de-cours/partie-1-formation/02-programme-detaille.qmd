@@ -1,4 +1,4 @@
-<!-- source: cours/programme-detaille.md · synchro: 2026-11-29 -->
+<!-- source: cours/programme-detaille.md · synchro: 2026-12-02 -->
 
 # Le programme détaillé {#sec-programme-detaille}
 
@@ -295,7 +295,7 @@ Ne se sacrifient jamais : l'accueil, les installations indispensables (git, VS C
 
 **Bloc 3. Constitution des équipes et attribution des thèmes** · **Indispensable** · discussion
 
-- *Contenu.* Dans l'ordre : (1) les étudiants forment des **équipes de 3 à 5** (8 équipes de 4 par défaut ; 7 équipes de 4 ou 5 si l'effectif l'impose) ; (2) chaque équipe remplit **sur place le formulaire** : composition, identifiants GitHub, classement des trois thèmes ; (3) **attribution des thèmes** par l'enseignant, avec **au plus 3 équipes par thème** (répartition visée : 8 équipes : 3-3-2 ; 7 équipes : 3-2-2 ou 3-3-1) et **tirage au sort si un thème dépasse 3 candidats**, la perdante passant à son choix suivant ; (4) les équipes sont **numérotées par thème** (8 équipes : 01 à 03 : A ; 04 à 06 : B ; 07 et 08 : C) : cette numérotation sert aux appariements de S3 et S4 ; (5) **attribution des rôles d'équipe**. L'enseignant relit les identifiants GitHub et met la liste au format du script (`numero_equipe,login_github`) et note le thème de chaque équipe dans un second fichier (`numero_equipe,theme`). Les dépôts étant créés après l'attribution, aucun dépôt n'est à renommer.
+- *Contenu.* Dans l'ordre : (1) les étudiants forment des **équipes de 3 à 5** (8 équipes de 4 par défaut ; 7 équipes de 4 ou 5 si l'effectif l'impose) ; (2) chaque équipe remplit **sur place le formulaire** : composition, identifiants GitHub, classement des trois thèmes ; (3) **attribution des thèmes** par l'enseignant, avec **au plus 3 équipes par thème** (répartition visée : 8 équipes : 3-3-2 ; 7 équipes : 3-2-2 ou 3-3-1) et **tirage au sort si un thème dépasse 3 candidats**, la perdante passant à son choix suivant ; (4) les équipes sont **numérotées par thème** (8 équipes : 01 à 03 : A ; 04 à 06 : B ; 07 et 08 : C) : cette numérotation sert aux appariements de S3 et S4 ; (5) **attribution des rôles d'équipe**. L'enseignant relit les identifiants GitHub et met la liste au format du script (`numero_equipe,login_github`) et note le thème de chaque équipe dans un second fichier (`numero_equipe,theme`). Les dépôts étant créés après l'attribution, aucun dépôt n'est à renommer. **Décidé en séance le 2 décembre 2026** : 8 équipes (effectifs de 3 à 5), toutes sur leur premier choix ; l'enseignant a dérogé à la règle des 3 équipes au plus par thème. Répartition réelle : thème A pour les équipes 01 à 05, thème B pour les équipes 06 à 08, aucune équipe sur le thème C. Ces numéros ne changent plus ; les appariements de S3 et S4 sont établis sur cette répartition.
 - *Intention.* Fixer une fois pour toutes équipes, thèmes, numéros et rôles, dont dépendent la création des dépôts et les appariements de S3 et S4.
 
 **Bloc 4. Git, le modèle mental** · **Indispensable** · exposé et démonstration
@@ -366,7 +366,7 @@ Ne se sacrifient jamais : la remise en route des postes, la présentation des th
 **Definition of done.**
 
 - Chaque poste passe la checklist de remise en route (`git`, agent de code, `flutter doctor`, `flutter test` sur le projet d'exemple), ou l'étudiant travaille en binôme avec un plan de dépannage noté.
-- Chaque étudiant appartient à une équipe de 3 à 5 constituée en séance ; le formulaire (composition, identifiants GitHub, classement des thèmes) est rempli ; chaque équipe a un thème attribué (3 équipes au plus par thème), un numéro et des rôles.
+- Chaque étudiant appartient à une équipe de 3 à 5 constituée en séance ; le formulaire (composition, identifiants GitHub, classement des thèmes) est rempli ; chaque équipe a un thème attribué (3 équipes au plus par thème, sauf dérogation décidée par l'enseignant : voir le bloc 3), un numéro et des rôles.
 - Chaque étudiant a fait au moins un commit, une PR et résolu un conflit de fusion.
 - La demande de lecture de `.env` est **refusée** par la configuration de l'agent.
 - Chaque équipe a un dépôt dans l'organisation, créé par script pendant la séance, un accès en écriture pour chaque membre (invitation de collaborateur acceptée), et `main` contient la première PR relue par un autre que l'auteur.
@@ -402,7 +402,7 @@ Ne se sacrifient jamais : la remise en route des postes, la présentation des th
 
 **Bloc 2. Git en équipe** · **Important** · exposé et démonstration
 
-- *Contenu.* Petites PR, branches courtes, relecture (quoi regarder, comment commenter, checklist), pourquoi les conflits arrivent et comment les résoudre. Démonstration courte : deux branches qui modifient le même fichier, conflit, résolution. Willison : « Don't file pull requests with code you haven't reviewed yourself ». Les paires d'équipes pour la revue croisée sont annoncées. **8 équipes** : 01–04, 02–05, 03–06, 07–08. **7 équipes** : 01–04, 02–05, 03–06, et l'équipe 07 rejoint la paire 01–04 en trio circulaire (07 relit 01, 01 relit 04, 04 relit 07). Les paires de même thème (07–08) sont **tolérées en S3** ; elles sont évitées en S4.
+- *Contenu.* Petites PR, branches courtes, relecture (quoi regarder, comment commenter, checklist), pourquoi les conflits arrivent et comment les résoudre. Démonstration courte : deux branches qui modifient le même fichier, conflit, résolution. Willison : « Don't file pull requests with code you haven't reviewed yourself ». Les paires d'équipes pour la revue croisée sont annoncées, sur la répartition réelle (A de 01 à 05, B de 06 à 08) : 01–06, 02–07, 03–08 et 04–05. La paire de même thème (04–05, inévitable avec cinq équipes A) est **tolérée en S3** ; en S4, l'audit se fait entre thèmes différents, sauf les deux audits A sur A inévitables.
 - *Intention.* Donner les règles de la revue croisée avant de la pratiquer, et faire comprendre que les conflits sont normaux.
 
 **Bloc 3. Première user story en TDD et en BDD** · **Indispensable** · atelier
@@ -442,7 +442,7 @@ Ne se sacrifient jamais : la remise en route des postes, la présentation des th
 
 **Bloc 10. Revue croisée entre équipes** · **Indispensable** · atelier
 
-- *Contenu.* Chaque équipe relit par commentaires sur GitHub une PR de l'équipe jumelée (au moins une PR par équipe, auteur présent pour expliquer à voix haute). L'approbation qui débloque la fusion vient d'un coéquipier de l'auteur (les équipes jumelées n'ont pas d'accès en écriture ; variante à vérifier).
+- *Contenu.* Chaque équipe relit par commentaires sur GitHub une PR de l'équipe jumelée (au moins une PR par équipe, auteur présent pour expliquer à voix haute). L'approbation qui débloque la fusion vient d'un coéquipier de l'auteur (les équipes jumelées n'ont pas d'accès en écriture ; variante à vérifier). Paires (répartition réelle : A de 01 à 05, B de 06 à 08) : 01–06, 02–07, 03–08 (thèmes A et B) et 04–05 (deux équipes du thème A, tolérée : avec cinq équipes A et trois équipes B, une paire de même thème est inévitable). Dans une paire, chaque équipe relit l'autre.
 - *Intention.* Pratiquer la revue entre équipes et l'explication orale de sa propre PR.
 
 **Bloc 11. Bilan** · **Important** · discussion
@@ -544,12 +544,12 @@ Ne se sacrifient jamais : contrôle d'ouverture, première user story en TDD et 
 **Bloc 10. Passage devant le RSSI, en jeu de rôle** · **Indispensable** · atelier en jeu de rôle
 
 - *Forme.* **Trois tables en parallèle**, un RSSI par table : l'enseignant à l'une, un étudiant volontaire muni de la grille go/no-go à chacune des deux autres (un volontaire ne juge pas sa propre équipe). Les équipes passent à tour de rôle devant leur table (rotation), le jeu de rôle est intégré au passage. La décision rendue à une table, quelle qu'elle soit, est provisoire : la réponse écrite est celle de l'enseignant.
-- *Contenu.* Chaque équipe présente le brouillon de sa fiche, répond aux questions du RSSI (« où partent les prompts ? », « qui peut contester ? », « que se passe-t-il à la fin de vie de l'outil ? ») et reçoit une décision provisoire (go, go sous conditions, no-go). Tables à 8 équipes (3-3-2) : table 1 : 01, 04, 07 ; table 2 : 02, 05, 08 ; table 3 : 03, 06. Chaque table fait au plus 3 passages. Les équipes qui ne passent pas observent au moins un autre passage avec la grille go/no-go, ou avancent l'audit croisé. La réponse écrite et datée du RSSI suit sur la v1 de la fiche, au plus tard une semaine avant S5. *Sensibilisation, pas avis juridique.*
+- *Contenu.* Chaque équipe présente le brouillon de sa fiche, répond aux questions du RSSI (« où partent les prompts ? », « qui peut contester ? », « que se passe-t-il à la fin de vie de l'outil ? ») et reçoit une décision provisoire (go, go sous conditions, no-go). Tables (répartition réelle : A de 01 à 05, B de 06 à 08) : table 1 : 01, 04, 06 ; table 2 : 02, 05, 07 ; table 3 : 03, 08. Chaque table fait au plus 3 passages et reçoit une équipe du thème B. Les équipes qui ne passent pas observent au moins un autre passage avec la grille go/no-go, ou avancent l'audit croisé. La réponse écrite et datée du RSSI suit sur la v1 de la fiche, au plus tard une semaine avant S5. *Sensibilisation, pas avis juridique.*
 - *Intention.* Mettre chaque équipe en situation de défendre son choix devant le RSSI qui validera la mise en usage.
 
 **Bloc 11. Audit croisé entre équipes, en 5 points** · **Indispensable** · atelier
 
-- *Contenu.* Checklist ci-dessous. Chaque équipe audite le dépôt public d'une équipe d'un **autre thème** (8 équipes : anneau X audite Y : 01→04, 04→07, 07→02, 02→05, 05→08, 08→03, 03→06, 06→01) ; chaque équipe audite une équipe et est auditée par une autre. Les constats sont ouverts en **issues GitHub** priorisées ; chaque équipe corrige un constat reçu (en commençant par un test qui le reproduit) pendant le sprint.
+- *Contenu.* Checklist ci-dessous. Chaque équipe audite le dépôt public d'une autre équipe, en anneau (X audite Y : 01→03, 03→07, 07→05, 05→06, 06→02, 02→04, 04→08, 08→01) ; chaque équipe audite une équipe et est auditée par une autre, et personne n'audite l'équipe avec laquelle il était jumelé en S3. L'**autre thème** est la règle, avec deux exceptions inévitables (cinq équipes A pour trois équipes B) : 01→03 et 02→04, audits entre équipes du thème A. Ces auditeurs connaissent déjà la règle métier : ils auditent quand même par les preuves (`README`, CI, tests), et la règle d'intégrité vaut dans les deux sens : on constate, on ne reprend aucun code du dépôt audité. Les constats sont ouverts en **issues GitHub** priorisées ; chaque équipe corrige un constat reçu (en commençant par un test qui le reproduit) pendant le sprint.
 - *Intention.* Regarder un dépôt avec l'œil d'un tiers et alimenter le backlog du sprint.
 
 **Bloc 12. Bilan et consignes du sprint** · **Important** · discussion
@@ -573,7 +573,7 @@ Ne se sacrifient jamais : le test d'acceptation en rouge, la CI verte et obligat
 
 **Peut glisser dans le sprint.** Seed complet, publication sur GitHub Pages si elle a bloqué en séance, release `v0.1`, quiz de 8 questions du module, suite du clou.
 
-**Appariements si 7 équipes** (3 équipes A : 01 à 03 ; 2 équipes B : 04 et 05 ; 2 équipes C : 06 et 07) : anneau 01→04, 04→02, 02→06, 06→03, 03→05, 05→07, 07→01. Chaque équipe audite une équipe d'un autre thème et est auditée une fois (aucune paire de même thème). Tables du passage devant le RSSI (3-2-2) : table 1 : 01, 04, 06 ; table 2 : 02, 05 ; table 3 : 03, 07. Les paires de même thème sont tolérées en S3 mais évitées en S4.
+**Appariements de la promotion** (répartition réelle décidée en S2 : A de 01 à 05, B de 06 à 08, aucune équipe C ; bloc 3 de S2). Revue croisée de S3 : 01–06, 02–07, 03–08, 04–05. Audit croisé de S4 : anneau 01→03→07→05→06→02→04→08→01. Tables du RSSI : table 1 : 01, 04, 06 ; table 2 : 02, 05, 07 ; table 3 : 03, 08. Contraintes : avec cinq équipes A pour trois B, une paire A–A est inévitable en S3 (tolérée) et deux audits A sur A au moins en S4 (01→03 et 02→04, le minimum) ; aucune équipe n'audite en S4 l'équipe avec laquelle elle était jumelée en S3 ; chaque table a une équipe B. Les anneaux et tables prévus pour une répartition 3-3-2 ou à 7 équipes ne s'appliquent plus.
 
 **Checklist d'audit croisé, en 5 points** (une page fournie ; ne signaler que ce qui existe dans le dépôt). *Pour des non-développeurs, chaque point est formulé avec la commande ou l'écran à regarder.*
 
@@ -883,6 +883,8 @@ Les trois thèmes ont la même charge estimée (15 à 20 h d'équipe, à calibre
 3. L'enseignant attribue les premiers choix ; si un thème dépasse 3 candidats, **tirage au sort** entre les équipes concernées, les équipes non retenues passant à leur choix suivant. L'attribution est définitive : les dépôts sont créés ensuite (pendant les ateliers git et configuration), il n'y a donc aucun dépôt à renommer.
 4. Les équipes sont **numérotées par thème** (8 équipes : A : 01 à 03 ; B : 04 à 06 ; C : 07 et 08 ; 7 équipes : A : 01 à 03 ; B : 04 et 05 ; C : 06 et 07) ; la numérotation sert aux appariements de S3 et de S4.
 5. Deux équipes sur un même thème construisent chacune leur propre dépôt, sans partage de code (le code d'un dépôt public est visible : c'est une raison de plus de s'en tenir à la règle d'intégrité).
+
+**Décidé en séance le 2 décembre 2026** : 8 équipes (effectifs de 3 à 5), toutes sur leur premier choix ; l'enseignant a dérogé à la règle des 3 équipes au plus par thème. Répartition réelle : thème A pour les équipes 01 à 05, thème B pour les équipes 06 à 08, aucune équipe sur le thème C. Ces numéros ne changent plus ; les appariements de S3 et S4 sont établis sur cette répartition (séance 4, « Appariements de la promotion »). Avec cinq équipes sur le thème A, la règle 5 compte d'autant plus.
 
 ## Conformité : AI Act, RGPD et validation RSSI {#sec-pd-conformite}
 

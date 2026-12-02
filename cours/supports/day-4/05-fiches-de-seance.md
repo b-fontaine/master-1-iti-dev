@@ -462,13 +462,11 @@ L'exemple du thème B (rubrique 9, version 0.2, puis rubrique 8 pour la v1) est 
 
 *Sensibilisation, pas avis juridique. Le RSSI est simulé par l'enseignant ou, à deux des trois tables, par un étudiant volontaire muni de la grille.*
 
-**Étape 1 · Les tables.** Trois tables en parallèle, un RSSI par table ; les équipes passent à tour de rôle. Si l'attribution réelle des numéros s'en écarte, l'annonce de l'enseignant fait foi.
+**Étape 1 · Les tables.** Trois tables en parallèle, un RSSI par table ; les équipes passent à tour de rôle. Thème A de 01 à 05, thème B de 06 à 08 : une équipe B par table. En cas de changement, l'annonce de l'enseignant fait foi.
 
-| 8 équipes (3-3-2) | 7 équipes (3-2-2) |
-|---|---|
-| Table 1 : 01, 04, 07 | Table 1 : 01, 04, 06 |
-| Table 2 : 02, 05, 08 | Table 2 : 02, 05 |
-| Table 3 : 03, 06 | Table 3 : 03, 07 |
+| Table 1 | Table 2 | Table 3 |
+|---|---|---|
+| 01, 04, 06 | 02, 05, 07 | 03, 08 |
 
 **Étape 2 · Préparer les écrans**, un ordinateur par équipe, onglets ouverts avant le bloc :
 
@@ -533,13 +531,15 @@ Pour chaque critère, notez ce que vous avez vu : une preuve montrée, une répo
 
 ## Fiche T · Audit croisé en 5 points
 
-**Toute l'équipe, sur le dépôt public d'une équipe d'un autre thème. Fini quand :** chacun des cinq points est noté « conforme », « constat » ou « non vérifié » (avec la raison) ; chaque constat est ouvert en issue dans le dépôt audité, sans secret, nom civil ni courriel ; votre équipe a reçu l'audit d'une autre équipe.
+**Toute l'équipe, sur le dépôt public d'une autre équipe. Fini quand :** chacun des cinq points est noté « conforme », « constat » ou « non vérifié » (avec la raison) ; chaque constat est ouvert en issue dans le dépôt audité, sans secret, nom civil ni courriel ; votre équipe a reçu l'audit d'une autre équipe.
 
-**Étape 1 · Qui audite qui** (« X audite Y » ; anneau, jamais deux équipes qui s'auditent mutuellement, jamais le même thème). Si l'attribution réelle des numéros s'en écarte, l'annonce de l'enseignant fait foi.
+**Étape 1 · Qui audite qui** (« X audite Y » ; anneau, jamais deux équipes qui s'auditent mutuellement, jamais l'équipe jumelée de la séance 3). En cas de changement, l'annonce de l'enseignant fait foi.
 
-| 8 équipes | 7 équipes |
-|---|---|
-| 01→04, 04→07, 07→02, 02→05, 05→08, 08→03, 03→06, 06→01 | 01→04, 04→02, 02→06, 06→03, 03→05, 05→07, 07→01 |
+| Anneau (A de 01 à 05, B de 06 à 08) |
+|---|
+| 01→03, 03→07, 07→05, 05→06, 06→02, 02→04, 04→08, 08→01 |
+
+Un autre thème, sauf **01→03** et **02→04** : avec cinq équipes A pour trois B, deux audits A sur A sont inévitables. Ces deux équipes connaissent la règle métier : elles suivent quand même le `README` à la lettre et ne notent que ce que les preuves montrent ; elles ne reprennent aucun code, test ou texte du dépôt audité (règle d'intégrité), et l'équipe auditée non plus.
 
 Vous pouvez cloner, lire l'onglet *Actions*, ouvrir le site publié, ouvrir des issues. Vous ne poussez rien, ne fusionnez rien, ne corrigez rien : le constat appartient à l'équipe auditée. Un rapporteur note le résultat de chaque point.
 
