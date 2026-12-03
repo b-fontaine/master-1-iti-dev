@@ -1,4 +1,4 @@
-<!-- source: cours/supports/day-2/04-fiches-de-seance.md, cours/supports/day-3/05-fiches-de-seance.md, cours/supports/day-4/05-fiches-de-seance.md, cours/supports/day-5/04-fiches-de-seance.md · synchro: 2026-11-29 -->
+<!-- source: cours/supports/day-2/04-fiches-de-seance.md, cours/supports/day-3/05-fiches-de-seance.md, cours/supports/day-4/05-fiches-de-seance.md, cours/supports/day-5/04-fiches-de-seance.md · synchro: 2026-12-02 -->
 
 # Fiches pratiques {#sec-fiches}
 
@@ -984,18 +984,18 @@ Le `git status --porcelain` ne doit **rien** afficher : `make-migrations` n'a ri
 
 ## Fiche L · Revue croisée entre équipes {#sec-fiche-l}
 
-**Deux équipes (ou trois), auteurs présents. Fini quand :** au moins une PR de chaque équipe a été relue par l'équipe jumelée, auteur présent, avec des commentaires **écrits** sur GitHub ; chaque commentaire a reçu une réponse ; la fusion a été approuvée par un coéquipier de l'auteur.
+**Deux équipes, auteurs présents. Fini quand :** au moins une PR de chaque équipe a été relue par l'équipe jumelée, auteur présent, avec des commentaires **écrits** sur GitHub ; chaque commentaire a reçu une réponse ; la fusion a été approuvée par un coéquipier de l'auteur.
 
-**Les paires** (numéros d'équipe attribués en séance 2 ; pour les variantes, voir @sec-equipe-7-1).
+**Les paires** (numéros d'équipe attribués en séance 2 ; pour la promotion 2026-2027, thème A de 01 à 05, thème B de 06 à 08, aucune équipe sur le thème C ; voir @sec-equipe-7-1).
 
-| Avec 8 équipes | Avec 7 équipes |
+| Paire | Thèmes |
 |---|---|
-| 01–04 | 02–05 |
-| 02–05 | 03–06 |
-| 03–06 | Trio circulaire 01, 04, 07 : **07 relit 01, 01 relit 04, 04 relit 07** |
-| 07–08 (même thème : toléré en séance 3, évité en séance 4) | |
+| 01–06 | A et B |
+| 02–07 | A et B |
+| 03–08 | A et B |
+| 04–05 | A et A (même thème : toléré, inévitable avec cinq équipes A) |
 
-Avec 8 équipes, quatre paires ; avec 7 équipes, deux paires et un trio circulaire. Dans une paire, chaque équipe relit l'autre. Dans le trio, chacune relit une équipe et est relue par une autre.
+Quatre paires ; dans une paire, chaque équipe relit l'autre. La paire 04–05 connaît déjà la règle métier : elle relit comme un lecteur extérieur, par les preuves, et ne reprend aucun code de l'autre équipe.
 
 **Le déroulé.**
 
@@ -1003,7 +1003,7 @@ Avec 8 équipes, quatre paires ; avec 7 équipes, deux paires et un trio circula
 2. **L'auteur la présente à voix haute**, en quelques minutes : ce qu'elle fait, pourquoi, ce que l'agent a proposé et ce qu'il a refusé.
 3. **L'équipe jumelée relit avec la fiche I**, pose ses questions à l'oral, puis **les écrit sur GitHub** : commentaires de ligne, relecture de type **Comment**. Un commentaire oral non écrit est perdu.
 4. **L'auteur répond à chaque commentaire** : par un nouveau commit sur la même branche, poussé, ou par une explication.
-5. **Les rôles s'inversent** (dans le trio : l'équipe suivante).
+5. **Les rôles s'inversent**.
 
 Pour voir la PR fonctionner sur son poste (facultatif si la CI est verte et que la PR ne touche pas d'écran) :
 
@@ -1543,13 +1543,11 @@ L'exemple du thème B (rubrique 9, version 0.2, puis rubrique 8 pour la v1) est 
 
 *Sensibilisation, pas avis juridique. Le RSSI est simulé par l'enseignant ou, à deux des trois tables, par un étudiant volontaire muni de la grille.*
 
-**Étape 1 · Les tables.** Trois tables en parallèle, un RSSI par table ; les équipes passent à tour de rôle. Si l'attribution réelle des numéros s'en écarte, l'annonce de l'enseignant fait foi.
+**Étape 1 · Les tables.** Trois tables en parallèle, un RSSI par table ; les équipes passent à tour de rôle. Pour la promotion 2026-2027 (thème A de 01 à 05, thème B de 06 à 08), une équipe B par table. En cas de changement, l'annonce de l'enseignant fait foi.
 
-| 8 équipes (3-3-2) | 7 équipes (3-2-2) |
-|---|---|
-| Table 1 : 01, 04, 07 | Table 1 : 01, 04, 06 |
-| Table 2 : 02, 05, 08 | Table 2 : 02, 05 |
-| Table 3 : 03, 06 | Table 3 : 03, 07 |
+| Table 1 | Table 2 | Table 3 |
+|---|---|---|
+| 01, 04, 06 | 02, 05, 07 | 03, 08 |
 
 **Étape 2 · Préparer les écrans**, un ordinateur par équipe, onglets ouverts avant le bloc :
 
@@ -1613,13 +1611,15 @@ Pour chaque critère, notez ce que vous avez vu : une preuve montrée, une répo
 
 ## Fiche T · Audit croisé en 5 points {#sec-fiche-t}
 
-**Toute l'équipe, sur le dépôt public d'une équipe d'un autre thème. Fini quand :** chacun des cinq points est noté « conforme », « constat » ou « non vérifié » (avec la raison) ; chaque constat est ouvert en issue dans le dépôt audité, sans secret, nom civil ni courriel ; votre équipe a reçu l'audit d'une autre équipe.
+**Toute l'équipe, sur le dépôt public d'une autre équipe. Fini quand :** chacun des cinq points est noté « conforme », « constat » ou « non vérifié » (avec la raison) ; chaque constat est ouvert en issue dans le dépôt audité, sans secret, nom civil ni courriel ; votre équipe a reçu l'audit d'une autre équipe.
 
-**Étape 1 · Qui audite qui** (« X audite Y » ; anneau, jamais deux équipes qui s'auditent mutuellement, jamais le même thème). Si l'attribution réelle des numéros s'en écarte, l'annonce de l'enseignant fait foi.
+**Étape 1 · Qui audite qui** (« X audite Y » ; anneau, jamais deux équipes qui s'auditent mutuellement, jamais l'équipe jumelée de la séance 3). En cas de changement, l'annonce de l'enseignant fait foi.
 
-| 8 équipes | 7 équipes |
-|---|---|
-| 01→04, 04→07, 07→02, 02→05, 05→08, 08→03, 03→06, 06→01 | 01→04, 04→02, 02→06, 06→03, 03→05, 05→07, 07→01 |
+| Anneau de la promotion 2026-2027 (A de 01 à 05, B de 06 à 08) |
+|---|
+| 01→03, 03→07, 07→05, 05→06, 06→02, 02→04, 04→08, 08→01 |
+
+Un autre thème, sauf **01→03** et **02→04** : avec cinq équipes A pour trois B, deux audits A sur A sont inévitables. Ces deux équipes connaissent la règle métier : elles suivent quand même le `README` à la lettre et ne notent que ce que les preuves montrent ; elles ne reprennent aucun code, test ou texte du dépôt audité (règle d'intégrité), et l'équipe auditée non plus.
 
 Vous pouvez cloner, lire l'onglet *Actions*, ouvrir le site publié, ouvrir des issues. Vous ne poussez rien, ne fusionnez rien, ne corrigez rien : le constat appartient à l'équipe auditée. Un rapporteur note le résultat de chaque point.
 
@@ -2418,7 +2418,6 @@ Les preuves de chaque ligne : fiches W (étapes 2, 3, 5 et 6) et X (étapes 3 et
 - **Push direct** : envoi de commits sur une branche sans passer par une pull request.
 - **Tâche facultative** : travail de 2 h au plus par étudiant, entre la séance 3 et la séance 4, pour terminer ce qui a glissé.
 - **Test à froid** : installation rejouée depuis un clone neuf, dans un dossier vide, en ne suivant que le `README`.
-- **Trio circulaire** : groupe de trois équipes où chacune relit la suivante, utilisé avec un nombre impair d'équipes.
 - **Valeur faussée** : valeur attendue changée exprès, sur son poste, pour vérifier qu'un cas la contrôle vraiment ; on annule ensuite.
 
 Les autres termes (commit, branche, PR, conflit, permission, skill, hook…) sont définis dans les glossaires des chapitres [-@sec-git], [-@sec-configurer-claude-code] et [-@sec-demarrer-projet]. Pour les fiches G à N, les autres termes (PR, conflit, scénario, étape, cas d'usage, Cubit, migration, clé étrangère, donnée personnelle, base légale…) sont définis dans les glossaires des chapitres [-@sec-travailler-a-plusieurs], [-@sec-premiere-user-story], [-@sec-rgpd-projet] et [-@sec-donnees]. Pour les fiches O à V, les autres termes (self-grading, test d'acceptation indépendant, `CODEOWNERS`, PR en brouillon, artefact, bundle, gitleaks, osv-scanner, variable liée, système d'IA, fournisseur, déployeur…) sont définis dans les glossaires des chapitres [-@sec-test-acceptation], [-@sec-ci-publication], [-@sec-securite-audit] et [-@sec-ai-act-rssi].

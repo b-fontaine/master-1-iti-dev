@@ -75,21 +75,17 @@
   <div class="cols c2" style="flex:0 0 auto;gap:5rem;align-items:start">
     <div class="step">
       <h3 style="font-size:4.4rem">Audit croisé · X audite Y</h3>
-      <p class="cap mt">8 équipes</p>
-      <p class="chain" style="margin-top:1rem">01<i>→</i>04<i>→</i>07<i>→</i>02<i>→</i>05<i>→</i>08<i>→</i>03<i>→</i>06<i>→</i>01</p>
-      <p class="cap mt">7 équipes</p>
-      <p class="chain" style="margin-top:1rem">01<i>→</i>04<i>→</i>02<i>→</i>06<i>→</i>03<i>→</i>05<i>→</i>07<i>→</i>01</p>
-      <p class="mt" style="font-size:3rem">Toujours un <strong>autre thème</strong> ; on n'audite pas l'équipe qui vous audite.</p>
+      <p class="cap mt">8 équipes · A de 01 à 05 · B de 06 à 08</p>
+      <p class="chain" style="margin-top:1rem">01<i>→</i>03<i>→</i>07<i>→</i>05<i>→</i>06<i>→</i>02<i>→</i>04<i>→</i>08<i>→</i>01</p>
+      <p class="mt" style="font-size:3rem">Un <strong>autre thème</strong>, sauf 01→03 et 02→04 (inévitable) ; on n'audite ni l'équipe qui vous audite, ni votre équipe jumelée de S3.</p>
     </div>
     <div class="step">
       <h3 style="font-size:4.4rem">Passage devant le RSSI</h3>
-      <p class="cap mt">8 équipes · 3-3-2</p>
-      <div class="tables" style="margin-top:1.4rem"><div class="tbl"><small>table 1</small><b>01 04 07</b></div><div class="tbl"><small>table 2</small><b>02 05 08</b></div><div class="tbl"><small>table 3</small><b>03 06</b></div></div>
-      <p class="cap mt">7 équipes · 3-2-2</p>
-      <div class="tables" style="margin-top:1.4rem"><div class="tbl"><small>table 1</small><b>01 04 06</b></div><div class="tbl"><small>table 2</small><b>02 05</b></div><div class="tbl"><small>table 3</small><b>03 07</b></div></div>
+      <p class="cap mt">une équipe B par table</p>
+      <div class="tables" style="margin-top:1.4rem"><div class="tbl"><small>table 1</small><b>01 04 06</b></div><div class="tbl"><small>table 2</small><b>02 05 07</b></div><div class="tbl"><small>table 3</small><b>03 08</b></div></div>
     </div>
   </div>
-  <p class="cap mt2 step" style="text-align:center">les paires de même thème, tolérées en séance 3, sont évitées en séance 4</p>
+  <p class="cap mt2 step" style="text-align:center">même thème : on audite par les preuves, on ne reprend aucun code</p>
 </section>
 
 <section class="slide divider" data-id="div-acceptation">
@@ -388,7 +384,7 @@ INF 3 commits scanned.
     </div>
     <div class="side">
       <div class="done"><b>Fini quand</b><p>Chaque équipe est passée, a posé la question «&nbsp;système d'IA ?&nbsp;», proposé un classement et un rôle.</p></div>
-      <div class="rule plain"><b>Tables</b><p class="mono">8 · 01 04 07 · 02 05 08 · 03 06<br>7 · 01 04 06 · 02 05 · 03 07</p></div>
+      <div class="rule plain"><b>Tables</b><p class="mono">01 04 06 · 02 05 07 · 03 08</p></div>
       <div class="rule info"><b>Fiche S</b><p>Passage devant le RSSI. Chapitre 4.</p></div>
     </div>
   </div>
@@ -412,7 +408,7 @@ INF 3 commits scanned.
 </section>
 
 <section class="slide atelier" data-id="atelier-audit">
-  <div class="label"><em>Atelier</em> Audit croisé en 5 points · le dépôt public d'une équipe d'un autre thème</div>
+  <div class="label"><em>Atelier</em> Audit croisé en 5 points · le dépôt public d'une autre équipe</div>
   <div class="row grow" style="gap:4rem;align-items:flex-start">
     <div class="todo grow">
       <div class="it"><b>1</b><div><h3>Cloner dans un dossier vide, chronomètre lancé</h3><p>les commandes du README, dans l'ordre où il les donne</p></div></div>
@@ -422,7 +418,7 @@ INF 3 commits scanned.
     </div>
     <div class="side">
       <div class="done"><b>Fini quand</b><p>Chaque équipe a audité une équipe et <strong>reçu un audit</strong>, en issues.</p></div>
-      <div class="rule plain"><b>Qui audite qui</b><p class="mono">8 · 01→04→07→02→05→08→03→06→01<br>7 · 01→04→02→06→03→05→07→01</p></div>
+      <div class="rule plain"><b>Qui audite qui</b><p class="mono">01→03→07→05→06→02→04→08→01</p></div>
       <div class="rule info"><b>Fiche T</b><p>Audit croisé en 5 points. Chapitre 3. Un constat reçu se corrige dans le sprint, test d'abord.</p></div>
     </div>
   </div>

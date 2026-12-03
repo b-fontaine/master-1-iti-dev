@@ -1,4 +1,4 @@
-<!-- source: cours/presentations/day-3/index.html, cours/presentations/day-3/notes.html · synchro: 2026-11-29 -->
+<!-- source: cours/presentations/day-3/index.html, cours/presentations/day-3/notes.html · synchro: 2026-12-02 -->
 
 # La séance 3 en bref {#sec-s3}
 
@@ -49,12 +49,14 @@ Quatre habitudes : des **petites PR** (une PR annonce une seule chose : elle se 
 « Don't file pull requests with code you haven't reviewed yourself » (Simon Willison) : n'ouvrez pas une pull request sur du code que vous n'avez pas relu vous-même. Avant de demander la relecture, l'auteur a vu sa PR fonctionner et sait l'expliquer. C'est vrai du code qu'on écrit, et plus encore de celui qu'un agent a écrit pour vous.
 :::
 
-Les paires de la revue croisée dépendent du nombre d'équipes.
+Les paires de la revue croisée suivent la répartition décidée en séance 2 : pour la promotion 2026-2027, thème A pour les équipes 01 à 05, thème B pour les équipes 06 à 08, aucune équipe sur le thème C.
 
-| Promotion | Qui relit qui |
+| Paire | Thèmes |
 |---|---|
-| 8 équipes | 01–04, 02–05, 03–06, 07–08 (cette dernière paire a le même thème : toléré en séance 3, évité en séance 4) |
-| 7 équipes | 02–05, 03–06, et un trio circulaire : 07 relit 01, 01 relit 04, 04 relit 07 |
+| 01–06, 02–07, 03–08 | A et B |
+| 04–05 | A et A : toléré, inévitable avec cinq équipes A pour trois B |
+
+Dans une paire, chaque équipe relit l'autre. Deux équipes du même thème connaissent la règle métier : elles relisent comme un lecteur extérieur, par les preuves, et ne reprennent aucun code l'une de l'autre.
 
 L'équipe jumelée commente ; elle n'a pas d'accès en écriture. L'approbation qui débloque la fusion vient d'un coéquipier de l'auteur. Détails : @sec-equipe-7 et la fiche L.
 

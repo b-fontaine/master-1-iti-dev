@@ -188,13 +188,13 @@ Une validation « go sous conditions » doit lister des actions datées. Sans r�
 
 **Portée d'un « go »** : il vaut uniquement pour le périmètre pédagogique à données fictives. Tout passage à des données réelles impose une nouvelle fiche et une nouvelle validation.
 
-**Format du passage devant le RSSI (S4)** : 3 tables en parallèle (8 équipes réparties 3-3-2), 10 à 12 min par équipe : environ 4 min de présentation de la fiche, 5 min de questions, 2 min de décision. Chaque table a son RSSI : l'enseignant à l'une, un étudiant volontaire muni de la grille go/no-go à chacune des deux autres (un volontaire ne juge pas sa propre équipe ; la décision rendue à une table est provisoire, la réponse écrite est celle de l'enseignant) ; les équipes non présentantes tiennent le rôle d'observateurs ou avancent l'audit croisé. Durée totale : 3 passages de 12 min au plus par table, soit 36 min, plus 4 min de rotation et de consignes : **bloc de 40 min en S4**, jeu de rôle intégré (voir §8.2).
+**Format du passage devant le RSSI (S4)** : 3 tables en parallèle (8 équipes réparties 3-3-2 ; pour la promotion 2026-2027, tables 01-04-06, 02-05-07 et 03-08, une équipe du thème B par table), 10 à 12 min par équipe : environ 4 min de présentation de la fiche, 5 min de questions, 2 min de décision. Chaque table a son RSSI : l'enseignant à l'une, un étudiant volontaire muni de la grille go/no-go à chacune des deux autres (un volontaire ne juge pas sa propre équipe ; la décision rendue à une table est provisoire, la réponse écrite est celle de l'enseignant) ; les équipes non présentantes tiennent le rôle d'observateurs ou avancent l'audit croisé. Durée totale : 3 passages de 12 min au plus par table, soit 36 min, plus 4 min de rotation et de consignes : **bloc de 40 min en S4**, jeu de rôle intégré (voir §8.2).
 
 ## 7. Application aux trois thèmes du projet fil rouge
 
 Rappel : tous les thèmes de la formation sont en données **fictives**. L'analyse ci-dessous porte sur ce qui se passerait en usage réel : c'est précisément ce que la fiche doit faire apparaître.
 
-**Répartition des thèmes** : 8 équipes : 3-3-2 ; 7 équipes : 3-2-2 ou 3-3-1 ; tirage au sort si un thème dépasse 3 candidats. Le thème C demande plus de travail de conformité. Les mesures décrites ci-dessous sont incluses dans les 15 à 20 h du projet ; elles ne s'ajoutent pas.
+**Répartition des thèmes** : 8 équipes : 3-3-2 ; 7 équipes : 3-2-2 ou 3-3-1 ; tirage au sort si un thème dépasse 3 candidats. Décidé en séance le 2 décembre 2026 : l'enseignant a dérogé à cette règle pour respecter le premier choix de chaque équipe ; thème A pour les équipes 01 à 05, thème B pour les équipes 06 à 08, aucune équipe sur le thème C. Le thème C demande plus de travail de conformité. Les mesures décrites ci-dessous sont incluses dans les 15 à 20 h du projet ; elles ne s'ajoutent pas.
 
 ### Thème A : registre d'un comptoir de Passeurs (mise en situation fantastique)
 Le monde est inventé, ses utilisateurs ne le sont pas : la fiche de conformité se rédige hors de la fiction.
@@ -225,7 +225,7 @@ Le monde est inventé, ses utilisateurs ne le sont pas : la fiche de conformité
 
 ### 8.2 Jeu de rôle « passage devant le RSSI » (bloc de 40 min en S4)
 Le jeu de rôle est le passage devant le RSSI lui-même (pas une activité en plus).
-- **Dispositif** : 3 tables en parallèle (8 équipes réparties 3-3-2), un RSSI par table (l'enseignant à l'une, un étudiant volontaire muni de la grille à chacune des deux autres), observateurs avec la grille go/no-go (les équipes non présentantes).
+- **Dispositif** : 3 tables en parallèle (8 équipes réparties 3-3-2 ; pour la promotion 2026-2027, 3-3-2 avec une équipe du thème B par table, voir le programme, séance 4), un RSSI par table (l'enseignant à l'une, un étudiant volontaire muni de la grille à chacune des deux autres), observateurs avec la grille go/no-go (les équipes non présentantes).
 - **Déroulé par équipe (10 à 12 min)** : environ 4 min de présentation de la fiche ; 5 min de questions du RSSI (« où partent les prompts ? » ; « qui peut contester ? » ; « que se passe-t-il le jour de la fin de vie ? ») ; 2 min de décision (retour des observateurs inclus dans les questions ou la décision).
 - **Temps total** : 3 passages de 12 min au plus par table = 36 min, plus 4 min de rotation et de consignes = 40 min.
 - **Règle** : le RSSI peut décider un no-go ; l'équipe doit alors dire quoi corriger et sous quel délai. Le « go » ne vaut que pour le périmètre pédagogique à données fictives.

@@ -2,7 +2,7 @@
 
 *Séance 4 « Qualité, CI/CD, sécurité, AI Act et validation RSSI » · Master ITI, Nantes Université, 2026-2027. Chapitre à lire avant ou après la séance. Extraits de code, commandes et sorties exécutés le 27 novembre 2026 sous Linux, sur une copie du dépôt-modèle, avec Flutter 3.50.1 (Dart 3.14.0), drift 2.35.4, git 2.53.0 et gh 2.100.0. Rien n'a été exécuté sur GitHub. La documentation d'Antigravity a été lue le 29 novembre 2026 (application v2.36.0) ; Antigravity n'a pas été essayé.*
 
-Ce chapitre accompagne deux blocs de la séance. Le bloc 7, un exposé avec démonstration, donne les réflexes de sécurité essentiels : cinq risques courants, l'import et l'export CSV, le risque d'injection de prompt, et le cycle « trouver, reproduire par un test, corriger ». Le bloc 11, un atelier, vous fait auditer le dépôt d'une équipe d'un autre thème sur cinq points, et ouvrir vos constats en issues. L'exemple suivi est le thème B (le TRS de la ligne 4) ; les équipes des thèmes A et C trouveront leurs propres points en section 10.
+Ce chapitre accompagne deux blocs de la séance. Le bloc 7, un exposé avec démonstration, donne les réflexes de sécurité essentiels : cinq risques courants, l'import et l'export CSV, le risque d'injection de prompt, et le cycle « trouver, reproduire par un test, corriger ». Le bloc 11, un atelier, vous fait auditer le dépôt d'une autre équipe (d'un autre thème, sauf deux audits A sur A) sur cinq points, et ouvrir vos constats en issues. L'exemple suivi est le thème B (le TRS de la ligne 4) ; les équipes des thèmes A et C trouveront leurs propres points en section 10.
 
 Deux principes tiennent tout le chapitre. Vous n'avez pas à lire le code pour repérer un risque ou pour auditer un dépôt : vous regardez des **preuves** (une recherche dans le dépôt, un test rouge ou vert, une pastille de CI, l'application lancée, un rapport d'outil), comme pour la relecture de la séance 3. Et c'est l'agent qui écrit le code : vous fixez ce qu'il doit garantir, et vous vérifiez qu'il le garantit.
 
@@ -15,7 +15,7 @@ Deux principes tiennent tout le chapitre. Vous n'avez pas à lire le code pour r
 - **Un secret qui fuit se révoque** ; le supprimer du dépôt ne suffit pas.
 - **Import CSV** (obligatoire, fait pendant le sprint) : `file_picker`, taille maximale, encodage, rejet motivé, parseur dans la couche data. **Export CSV** : une cellule qui commence par `=`, `+`, `-` ou `@` est neutralisée.
 - **Tout texte que lit l'agent peut contenir des instructions** : un dépôt d'une autre équipe, une issue reçue. Principe de précaution sur ce que l'agent a le droit de faire.
-- **L'audit croisé** se fait en anneau, entre thèmes différents, sur cinq points fixés par le programme. On ne signale que ce qui existe dans le dépôt, et chaque constat devient une issue priorisée, que l'équipe auditée corrige pendant le sprint en commençant par un test qui le reproduit.
+- **L'audit croisé** se fait en anneau, entre thèmes différents autant que la répartition le permet, sur cinq points fixés par le programme. On ne signale que ce qui existe dans le dépôt, et chaque constat devient une issue priorisée, que l'équipe auditée corrige pendant le sprint en commençant par un test qui le reproduit.
 
 ---
 
@@ -25,7 +25,7 @@ Votre application sera publiée sur GitHub Pages (chapitre 2) : n'importe qui pe
 
 L'**OWASP** (Open Worldwide Application Security Project) est une fondation qui publie, entre autres, l'**OWASP Top 10** : la liste de référence des dix grandes catégories de failles des applications web. Le programme n'en garde que la **pratique** : cinq risques que vous pouvez rencontrer dans votre projet, et pour chacun un geste de vérification.
 
-L'audit croisé, lui, répond à une autre question : votre dépôt tient-il debout aux yeux de quelqu'un qui ne l'a pas écrit ? Une équipe d'un autre thème ne connaît ni vos règles métier ni vos habitudes. Si elle n'arrive pas à installer votre projet en suivant le `README`, ou si elle ne trouve pas le test qui prouve qu'un rôle est refusé, c'est un constat utile, et il arrive avant la soutenance, pas pendant.
+L'audit croisé, lui, répond à une autre question : votre dépôt tient-il debout aux yeux de quelqu'un qui ne l'a pas écrit ? Une équipe d'un autre thème ne connaît ni vos règles métier ni vos habitudes ; une équipe du même thème ne connaît pas vos habitudes. Si elle n'arrive pas à installer votre projet en suivant le `README`, ou si elle ne trouve pas le test qui prouve qu'un rôle est refusé, c'est un constat utile, et il arrive avant la soutenance, pas pendant.
 
 > **À retenir.** Sécurité et audit se vérifient par des preuves : une recherche, un test, une pastille, un rapport, l'application lancée. Pas par une lecture du code ligne à ligne.
 
@@ -371,51 +371,41 @@ L'**injection de prompt** est expliquée au chapitre 6 de la séance 1, section 
 
 ### 6.1 Qui audite qui
 
-Chaque équipe audite le dépôt public d'une équipe d'un **autre thème**, en **anneau** : chaque équipe audite une équipe et est auditée par une autre. Les numéros vont par thème, comme en séance 3 (chapitre 1 de la séance 3, section 7.1) : avec 8 équipes, 01 à 03 pour le thème A, 04 à 06 pour le B, 07 et 08 pour le C ; avec 7 équipes, 01 à 03 pour le A, 04 et 05 pour le B, 06 et 07 pour le C.
+Chaque équipe audite le dépôt public d'une autre équipe, en **anneau** : chaque équipe audite une équipe et est auditée par une autre. Les numéros sont ceux de la séance 3 (chapitre 1 de la séance 3, section 7.1) : les équipes 01 à 05 sont sur le thème A, les équipes 06 à 08 sur le thème B, aucune sur le thème C.
 
-**Avec 8 équipes** (« X audite Y ») :
+L'anneau (« X audite Y ») :
 
-| Équipe qui audite | Équipe auditée |
-|---|---|
-| 01 | 04 |
-| 04 | 07 |
-| 07 | 02 |
-| 02 | 05 |
-| 05 | 08 |
-| 08 | 03 |
-| 03 | 06 |
-| 06 | 01 |
+| Équipe qui audite | Équipe auditée | Thèmes |
+|---|---|---|
+| 01 | 03 | A audite A |
+| 03 | 07 | A audite B |
+| 07 | 05 | B audite A |
+| 05 | 06 | A audite B |
+| 06 | 02 | B audite A |
+| 02 | 04 | A audite A |
+| 04 | 08 | A audite B |
+| 08 | 01 | B audite A |
 
-**Avec 7 équipes** :
+La règle est d'auditer une équipe d'un **autre thème**. Avec cinq équipes A pour trois équipes B, c'est impossible pour tout le monde : il y a au moins deux audits entre équipes du thème A. L'anneau s'en tient à ce minimum : **01 audite 03** et **02 audite 04**. Aucune équipe n'audite l'équipe avec laquelle elle était jumelée en séance 3. En cas d'absence ou de changement, c'est l'annonce de l'enseignant en séance qui fait foi.
 
-| Équipe qui audite | Équipe auditée |
-|---|---|
-| 01 | 04 |
-| 04 | 02 |
-| 02 | 06 |
-| 06 | 03 |
-| 03 | 05 |
-| 05 | 07 |
-| 07 | 01 |
-
-Dans les deux cas, aucune paire de même thème. Si l'attribution réelle des numéros s'écarte de la numérotation par thème, c'est l'annonce de l'enseignant en séance qui fait foi.
+**Pour les équipes 01 et 02, qui auditent une équipe de leur thème.** Vous connaissez déjà la règle métier : ce n'est pas une raison d'auditer de mémoire. Suivez le `README` à la lettre, comme un lecteur extérieur, et ne notez que ce que les preuves montrent (commandes, onglet *Actions*, tests, site publié). La règle d'intégrité vaut dans les deux sens : vous constatez, vous ne reprenez aucun code, test ou texte du dépôt audité dans le vôtre, et l'équipe auditée ne reprend rien du vôtre en retour. Les équipes 03 et 04, auditées par une équipe de leur thème, ont la même obligation.
 
 ### 6.2 Ce qui change depuis la revue croisée de la séance 3
 
 | | Revue croisée, séance 3 | Audit croisé, séance 4 |
 |---|---|---|
-| Qui | Des **paires** (et un trio à 7 équipes), qui se relisent l'une l'autre ; même thème toléré | Un **anneau** : on n'audite pas l'équipe qui vous audite ; toujours un autre thème |
+| Qui | Des **paires**, qui se relisent l'une l'autre ; une paire de même thème tolérée | Un **anneau** : on n'audite pas l'équipe qui vous audite, ni votre équipe jumelée de la séance 3 ; un autre thème, sauf deux audits A sur A |
 | Quoi | Une PR | Le dépôt entier, sur cinq points |
 | Avec quoi | La checklist de revue de PR | La checklist d'audit en 5 points (section 7) |
 | Ce qui reste | Des commentaires sur la PR | Des **issues** priorisées, qui entrent dans le backlog du sprint |
 
-L'anneau évite l'arrangement entre deux équipes qui s'auditeraient mutuellement. L'autre thème vous oblige à vous fier au `README` et aux preuves, sans connaître la règle métier.
+L'anneau évite l'arrangement entre deux équipes qui s'auditeraient mutuellement. L'autre thème vous oblige à vous fier au `README` et aux preuves, sans connaître la règle métier ; si vous auditez votre propre thème, imposez-vous la même discipline.
 
 ### 6.3 Ce que l'équipe qui audite peut faire
 
 Les dépôts sont publics : vous pouvez cloner, lire l'onglet *Actions*, ouvrir le site publié et ouvrir des **issues**. Vous ne pouvez ni pousser ni fusionner. La liste des contrôles exigés pour fusionner sur `main`, elle, se lit de l'extérieur, par une commande (section 7.2). Vous ne corrigez rien vous-même : le constat appartient à l'équipe auditée.
 
-> **À retenir.** En anneau, entre thèmes différents, sur le dépôt entier. On constate, on n'intervient pas.
+> **À retenir.** En anneau, entre thèmes différents autant que possible, sur le dépôt entier. On constate, on n'intervient pas, on ne reprend rien.
 
 ---
 
@@ -575,7 +565,7 @@ README dans l'ordre (`flutter pub get`, `dart run build_runner build
 **Ce qui était attendu** : `All tests passed!` (README, tableau « Démarrer »).
 **Priorité proposée** : essentiel (l'installation à froid fait partie des
 cinq points ; elle conditionne la soutenance).
-Audit de l'équipe 01.
+Audit de l'équipe 02.
 ```
 
 Le titre commence par `[audit]`, pour que l'équipe retrouve ses constats d'un coup d'œil, puis par la **priorité proposée**. On reprend le vocabulaire du backlog du bilan (bloc 12) : **essentiel** ou **souhaitable**. C'est une proposition : l'équipe auditée décide de sa priorité au bilan, et peut classer un constat en « abandonné », à condition de le dire dans l'issue. La priorité va dans le titre plutôt que dans une étiquette (*label*), parce qu'un compte extérieur à l'équipe ne peut probablement pas poser d'étiquette (non vérifié).
@@ -621,7 +611,7 @@ La partie sécurité et la checklist sont communes aux trois thèmes. Ce qui cha
 | **B** · TRS de la ligne 4 | Injection : neutralisation des cellules à l'export (apostrophe devant `=`, `+`, `-`, `@`) et aucune requête concaténée ; aucun secret, gitleaks en CI | Les déclarations de production (section 4.1) | Consigne « aucun nom » affichée dans le formulaire de commentaire d'arrêt |
 | **C** · Vœux de projet | Envoi de fichier non maîtrisé : 200 Ko au plus, vérifié par extension et contenu (UTF-8 texte), lu en mémoire, nom de fichier jamais utilisé comme chemin ; minimisation | Les étudiants et leurs vœux (motifs `pseudonyme_invalide`, `rang_en_double`, `sujet_inconnu`, `voeu_en_double`, `parcours_inconnu` ou `colonnes_manquantes`) | Statut `brouillon` / `publie` de la répartition |
 
-Pour l'audit, ce tableau vous sert aussi dans l'autre sens : vous auditez un autre thème, et c'est la ligne de **ce** thème que vous lisez au point 5.
+Pour l'audit, ce tableau vous sert aussi dans l'autre sens : c'est la ligne du thème de l'équipe auditée que vous lisez au point 5 (la vôtre, si vous auditez une équipe de votre thème).
 
 ---
 
@@ -644,7 +634,7 @@ Et, pour que ces cases aient un sens, vérifiez aussi :
 
 ## Glossaire
 
-- **Audit croisé** : examen du dépôt d'une équipe par une équipe d'un autre thème, sur cinq points fixés, dont les constats deviennent des issues.
+- **Audit croisé** : examen du dépôt d'une équipe par une autre équipe, d'un autre thème autant que possible, sur cinq points fixés, dont les constats deviennent des issues.
 - **Bundle (web)** : ensemble des fichiers produits par `flutter build web` et servis au navigateur ; tout ce qu'il contient est public.
 - **Constat** : fait observé dans le dépôt audité, avec l'endroit où on l'a vu ; pas une hypothèse.
 - **Contrôle d'accès** : vérification qu'un utilisateur a le droit de faire une action ; dans le projet, la garde `RequireRole` du domaine.
@@ -695,7 +685,7 @@ Et, pour que ces cases aient un sens, vérifiez aussi :
 
 Documents du cours :
 
-- `cours/programme-detaille.md` : séance 4 (objectifs 4 et 6, blocs 7 et 11, ordre de coupe, appariements si 7 équipes, checklist d'audit croisé en 5 points, renvois au sprint, livrable, definition of done) ; section 5, « Le sprint final » (charge des corrections d'audit, backlog) ; grille d'évaluation (ligne « Qualité, sécurité et livraison »).
+- `cours/programme-detaille.md` : séance 4 (objectifs 4 et 6, blocs 7 et 11, ordre de coupe, appariements de la promotion, checklist d'audit croisé en 5 points, renvois au sprint, livrable, definition of done) ; section 5, « Le sprint final » (charge des corrections d'audit, backlog) ; grille d'évaluation (ligne « Qualité, sécurité et livraison »).
 - `cours/projets/themes.md` : socle commun (import CSV obligatoire, garde `RequireRole`) ; thèmes A, B et C, rubriques « Import/export » et « Sécurité et données ».
 - Supports de la séance 1 : chapitre 3 (`03-craft-depuis-l-ia.md`, section 3.8), chapitre 6 (`06-outils-developpement-agentique.md`, section 10), chapitre 8 (`08-ci-cd-devops.md`, sections 5.6 et 9). Séance 2 : chapitre 2 (`02-configurer-claude-code.md`, section 5). Séance 3 : chapitre 1 (`01-travailler-a-plusieurs.md`, sections 4, 5 et 7), chapitre 4 (`04-les-donnees.md`, sections 6 et 7).
 - Dépôt-modèle du projet (`depot-modele/`, relu le 27 novembre 2026) : `README.md`, `CLAUDE.md`, `.claude/settings.json`, `.gitignore`, `.env.example`, `docs/ARCHITECTURE.md` (section 8), `docs/fiche_conformite.md`, `docs/seance-4/ci.yml` (le workflow complet fourni : contrôles `analyse-et-tests`, `securite`, `site-web`, `publication`), `pubspec.yaml`, `lib/core/data/base_de_donnees.dart`, `lib/core/domain/roles/`, `lib/features/jets/data/jets_repository_drift.dart`, `lib/features/jets/domain/usecases/vider_historique.dart`, `test/core/domain/roles/require_role_test.dart`, `test/features/jets/data/jets_repository_drift_test.dart`.

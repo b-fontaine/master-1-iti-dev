@@ -1,4 +1,4 @@
-<!-- source: README.md · synchro: 2026-11-29 -->
+<!-- source: README.md · synchro: 2026-12-02 -->
 
 # Le programme {#sec-programme}
 
@@ -66,7 +66,7 @@ Les assistants de programmation fondés sur l'intelligence artificielle changent
 
 ## Projet commun
 
-Au début de la séance 2, les trois thèmes sont présentés, les équipes se constituent, puis chaque équipe classe les trois thèmes par préférence et se voit attribuer l'un d'eux (au plus trois équipes par thème, tirage au sort si besoin). Chacun correspond à un **besoin ponctuel** : un outil de courte durée de vie. Les trois thèmes sont des cas d'école **fictifs** : aucun n'est déployé dans l'établissement, aucune donnée réelle n'y est utilisée, et tous les personnages et organisations sont inventés. La pile technique est commune : une application Flutter (Dart) en Clean Architecture, avec injection de dépendances (get_it), gestion d'état par BLoC (flutter_bloc), développement guidé par les tests et par le comportement (bdd_widget_test), et persistance dans une base SQLite gérée avec drift. Le dépôt-modèle fourni par l'enseignant contient un squelette et un premier contexte pour l'assistant.
+Au début de la séance 2, les trois thèmes sont présentés, les équipes se constituent, puis chaque équipe classe les trois thèmes par préférence et se voit attribuer l'un d'eux (au plus trois équipes par thème, tirage au sort si besoin). Le 2 décembre 2026, l'enseignant a dérogé à cette règle pour respecter le premier choix de chaque équipe : cinq équipes sur le thème A, trois sur le thème B, aucune sur le thème C. Chacun correspond à un **besoin ponctuel** : un outil de courte durée de vie. Les trois thèmes sont des cas d'école **fictifs** : aucun n'est déployé dans l'établissement, aucune donnée réelle n'y est utilisée, et tous les personnages et organisations sont inventés. La pile technique est commune : une application Flutter (Dart) en Clean Architecture, avec injection de dépendances (get_it), gestion d'état par BLoC (flutter_bloc), développement guidé par les tests et par le comportement (bdd_widget_test), et persistance dans une base SQLite gérée avec drift. Le dépôt-modèle fourni par l'enseignant contient un squelette et un premier contexte pour l'assistant.
 
 | Thème | Situation | Difficulté propre |
 |---|---|---|
